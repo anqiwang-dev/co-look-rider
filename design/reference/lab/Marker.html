@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script><script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "light");</script><meta charset="utf-8"><title>Marker</title></head>
+<body>
+<div id="root"></div>
+<script>
+var C = window.CoLook, h = React.createElement, S = C.sample;
+function Demo() {
+  var xs = [60, 190, 320, 450, 580], lab = ['system alert', 'rider confirmation', 'shared hazard', 'selected', 'playhead'];
+  return h('svg', { width: 660, height: 110, style: { display: 'block', margin: '8px 16px' } },
+    h('line', { x1: 20, y1: 44, x2: 640, y2: 44, className: 'cl-route' }),
+    h(C.Marker, { kind: 'alert', x: xs[0], y: 44 }), h(C.Marker, { kind: 'confirm', x: xs[1], y: 44 }),
+    h(C.Marker, { kind: 'hazard', x: xs[2], y: 44, count: 41 }), h(C.Marker, { kind: 'confirm', x: xs[3], y: 44, selected: true }),
+    h(C.Marker, { kind: 'playhead', x: xs[4], y: 44, angle: 0 }),
+    lab.map(function (l, i) { return h('text', { key: i, x: xs[i], y: 88, textAnchor: 'middle', className: 'meta', style: { fill: 'var(--ink-muted)' } }, l); }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>
+</body>
+</html>

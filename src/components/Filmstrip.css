@@ -1,0 +1,15 @@
+/* filmstrip: the whole ride in time */
+.cl-film { position: relative; outline: none; user-select: none; -webkit-user-select: none; display: flex; flex-direction: column; gap: 2px; }
+.cl-film svg { display: block; overflow: visible; cursor: ew-resize; }
+.cl-tick-hit { fill: transparent; cursor: pointer; }
+.cl-tick-alert { stroke: var(--ink-muted); stroke-width: 1px; }
+.cl-tick-confirm { stroke: var(--ink); stroke-width: 2px; }
+.cl-tick--selected { stroke: var(--ink); }
+.cl-tick-num { fill: var(--ink); font-family: var(--font-sans); font-size: 10px; font-weight: 700; pointer-events: none; }
+.cl-film-playhead { stroke: var(--playhead); stroke-width: 2.5px; pointer-events: none; }
+.cl-film-speed { fill: none; stroke: var(--stop-60); stroke-width: 0.5px; pointer-events: none; }
+.cl-film:hover .cl-film-speed { stroke: var(--stop-100); stroke-width: 1px; }
+.cl-film-time { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 10px; }
+.cl-film-preview { position: absolute; bottom: 100%; margin-bottom: var(--space-2); display: flex; flex-direction: column; gap: 2px; pointer-events: none; background: var(--ground); }
+.cl-film-preview .meta { color: var(--ink-muted); }
+.cl-film-frame { display: block; width: 240px; height: 135px; object-fit: cover; }

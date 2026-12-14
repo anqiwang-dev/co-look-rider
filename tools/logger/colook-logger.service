@@ -1,0 +1,16 @@
+[Unit]
+Description=co-look ride logger (button-controlled)
+After=multi-user.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/colook
+# buttonless for now: recording runs from boot until shutdown or power cut.
+# once the handlebar button is wired, remove --auto to get hold-to-start/stop.
+ExecStart=/usr/bin/python3 /home/pi/colook/colook_logger.py --auto
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

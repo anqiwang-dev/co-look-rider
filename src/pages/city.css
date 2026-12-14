@@ -1,0 +1,33 @@
+/* the hazard families' colours, for the maps that show many reports at once: the phone's
+   community map and the city's dashboard (CityDash.tsx), both under .cl-crowd. */
+
+/* ---- the families ----
+   colour here says which family a hazard belongs to, and so who fixes it: the one thing
+   a planner sorts by. a deliberate exception to "type never by hue" and to the six
+   stops (anqi's call): four hues that stay apart for a red-green colour blind reader,
+   checked with the data-viz validator rather than by eye, and stepped separately for
+   each plate instead of flipped. "something else" stays ink, so colour only ever means
+   a known family. every pin is also named in the key and in the figures at the left, so
+   nothing is carried by colour alone.
+   checked against the light plate's ground and the dark plate's ground: worst pair
+   deltaE 7.0 deutan and 18.7 normal on light, 8.4 and 15.6 on dark. */
+.cl-crowd {
+  --fam-surface: #e69f00; /* brand-ok: hazard family colour, validated for colour blindness */
+  --fam-blocked: #c2338c; /* brand-ok: hazard family colour, validated for colour blindness */
+  --fam-passing: #0072b2; /* brand-ok: hazard family colour, validated for colour blindness */
+  --fam-layout: #009e73; /* brand-ok: hazard family colour, validated for colour blindness */
+  --fam-other: var(--ink);
+  --city-street: #c7ccd3; /* brand-ok: the plate's greys, so the pins are the only colour */
+  --city-figure: #e3e6ea; /* brand-ok: the plate greys */
+  --city-area: #edf0f3; /* brand-ok: water and parks, barely off the ground */
+}
+[data-theme='dark'] .cl-crowd {
+  --fam-surface: #bf8500; /* brand-ok: hazard family colour on the dark plate */
+  --fam-blocked: #bd4a95; /* brand-ok: hazard family colour on the dark plate */
+  --fam-passing: #3b9ad6; /* brand-ok: hazard family colour on the dark plate */
+  --fam-layout: #13a87c; /* brand-ok: hazard family colour on the dark plate */
+  --fam-other: var(--ink);
+  --city-street: #4a4a55; /* brand-ok: the plate's greys on the dark plate */
+  --city-figure: #3a3a45; /* brand-ok: the plate greys on the dark plate */
+  --city-area: #23232f; /* brand-ok: water and parks on the dark plate */
+}

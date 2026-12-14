@@ -1,0 +1,6 @@
+/* mini route locator: where on the ride this moment is */
+.cl-miniroute { display: block; margin-top: var(--space-4); }
+.cl-miniroute--seek { cursor: pointer; }
+.cl-miniroute__path { fill: none; stroke: var(--inspector-ink-muted); stroke-width: 1.5px; stroke-linejoin: round; }
+.cl-miniroute__start { fill: var(--inspector-ink-muted); }
+.cl-miniroute__here { fill: var(--inspector-ink); }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script><script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "light");</script><meta charset="utf-8"><title>RidesScreen</title></head>
+<body>
+<div id="root"></div>
+<script>
+var C = window.CoLook, h = React.createElement, S = C.sample;
+function Demo() {
+  var ride = S.ride, k = C.rideKit(ride);
+  var t = React.useState(ride.events[7].t), sel = React.useState(ride.events[7].id), lay = React.useState([]), plate = React.useState(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark plate' : 'light plate'), drawer = React.useState(false), nav = React.useState('rides');
+  var ev = ride.events.find(function (e) { return e.id === sel[0]; });
+  var L = { lidar: lay[0].indexOf('lidar sweep') >= 0, speed: lay[0].indexOf('speed') >= 0, heading: lay[0].indexOf('heading') >= 0 };
+  var mapH = 900 - 50 - 40 - 176;
+  return h('div', { 'data-theme': plate[0] === 'dark plate' ? 'dark' : 'light', style: { width: 1440, height: 900, position: 'relative', background: 'var(--ground)', overflow: 'hidden' } },
+    h(C.Nav, { active: nav[0], onNavigate: nav[1], right: 'roman' }),
+    h('div', { className: 'cl-row-inline', style: { height: 40, padding: '0 32px', alignItems: 'baseline', gap: '0 32px' } },
+      h(C.TextLink, { active: drawer[0], onClick: function () { drawer[1](!drawer[0]); } }, 'rides'),
+      h('span', { className: 'small', style: { color: 'var(--ink-muted)' } }, ride.date + ' · ' + ride.label),
+      h(C.OptionList, { direction: 'row', multiple: true, options: ['lidar sweep', 'speed', 'heading'], value: lay[0], onChange: lay[1], label: 'layers' }),
+      h(C.OptionList, { direction: 'row', size: 'small', separator: '·', options: ['light plate', 'dark plate'], value: plate[0], onChange: plate[1], label: 'plate' })),
+    h('div', { style: { position: 'relative', height: mapH } },
+      h(C.MapPlate, { height: mapH, time: t[0], onScrub: t[1], selectedId: sel[0], onSelect: function (e) { sel[1](e.id); }, layers: L, insetRight: 320 }),
+      h(C.Inspector, { style: { position: 'absolute', top: 0, right: 0, height: mapH } },
+        ev ? h('div', null, h('p', { style: { marginBottom: 12 } }, h(C.TextLink, { quiet: true, onClick: function () { sel[1](null); } }, 'ride summary')), h(C.EventInspector, { event: ev, onScrub: t[1] })) : h(C.RideSummary)),
+      drawer[0] ? h('div', { style: { position: 'absolute', top: 0, left: 0, bottom: 0 } }, h(C.RideList, { currentId: ride.id, uploading: true, onSelect: function () { drawer[1](false); } })) : null),
+    h('div', { style: { padding: '16px 32px 0' } },
+      h(C.Filmstrip, { time: t[0], onScrub: t[1], selectedId: sel[0], onSelect: function (e) { sel[1](e.id); } })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>
+</body>
+</html>

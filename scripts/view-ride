@@ -1,0 +1,9 @@
+#!/bin/sh
+# open a ride recording in the rerun viewer. usage:
+#   scripts/view-ride                      latest default ride
+#   scripts/view-ride rides-raw/<folder>   that ride's ride.rrd
+#   scripts/view-ride <file.rrd>           a specific recording
+cd "$(dirname "$0")/.." || exit 1
+target="${1:-rides-raw/ride-2026-11-15T14-09-05}"
+[ -d "$target" ] && target="$target/ride.rrd"
+exec /Applications/Rerun.app/Contents/MacOS/Rerun "$target"

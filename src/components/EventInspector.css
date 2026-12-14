@@ -1,0 +1,18 @@
+.cl-evi { display: flex; flex-direction: column; gap: var(--space-2); }
+.cl-evi__head { display: flex; justify-content: space-between; align-items: baseline; color: var(--ink); }
+.cl-evi__time { color: var(--ink-muted); }
+.cl-evi__place { color: var(--ink-muted); margin-top: -6px; }
+.cl-evi__frame { margin-top: var(--space-1); }
+.cl-evi__scrub { display: flex; gap: var(--space-3); align-items: baseline; }
+.cl-evi__scrub .cl-link { font-size: 11px; line-height: 15px; }
+.cl-evi__det { margin-left: auto; }
+.cl-evi__sense { display: flex; gap: var(--space-4); align-items: center; margin: var(--space-1) 0; }
+.cl-evi__label { color: var(--ink-muted); margin-top: var(--space-2); }
+.cl-evi__note { margin-top: var(--space-2); }
+.cl-evi__actions { display: flex; flex-wrap: wrap; gap: 2px var(--space-4); margin-top: var(--space-2); }
+.cl-evi__quiet { color: var(--ink-muted); }
+.cl-evi__shared { color: var(--ink); }
+.cl-evi__shared b { font-weight: 700; }
+
+/* real footage frame: fills the inspector column, larger than the placeholder */
+.cl-evi__photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }

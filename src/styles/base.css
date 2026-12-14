@@ -1,0 +1,18 @@
+/* co-look globals, ported from design/reference/bundle.css. colours, spacing and type come from tokens.css; no borders, radii, shadows or translucency. */
+body { margin: 0; background: var(--ground); color: var(--ink-body); font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+.cl-pad { padding: var(--space-5) var(--space-6); }
+.cl-stack { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+.cl-row-inline { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: baseline; }
+.cl-caption { margin: 0; font-size: 10px; line-height: 13px; color: var(--ink-muted); }
+p { margin: 0; }
+.title, .heading, .subheading { color: var(--ink); }
+
+/* page shells: ledger and letter pages share one gutter (space-8 at the 1440 reference) */
+.cl-page { padding: 24px 64px 64px; }
+.cl-letter { display: grid; grid-template-columns: minmax(380px, 1.2fr) minmax(320px, 1fr); gap: 0 64px; max-width: 1100px; }
+
+/* ledger rows: bare buttons shared by ride, report and activity lists */
+.cl-row { appearance: none; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; font-family: var(--font-sans); text-align: left; color: inherit; cursor: pointer; width: 100%; }
+
+/* keyboard focus, shared by every interactive component (brief amendment a3) */
+.cl-link:focus-visible, .cl-button:focus-visible, .cl-opt:focus-visible, .cl-film:focus-visible, .cl-row:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }

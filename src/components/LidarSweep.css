@@ -1,0 +1,7 @@
+/* lidar sweep thumbnail: a measured drawing, no sweeping arm, range rings or fade */
+.cl-sweep { display: block; flex: none; }
+.cl-sweep-dot { fill: var(--ink); }
+.cl-sweep-bike { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.cl-sweep-line { stroke: var(--ink); stroke-width: 1px; }
+.cl-sweep-num { fill: var(--ink); font-family: var(--font-sans); font-size: 9px; font-weight: 700; }
+.cl-sweep-scale { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 9px; }

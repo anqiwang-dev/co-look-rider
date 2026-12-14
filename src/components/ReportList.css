@@ -1,0 +1,2 @@
+.cl-reports { display: flex; flex-direction: column; gap: var(--space-6); }
+.cl-reports__group { display: flex; flex-direction: column; gap: var(--space-3); }

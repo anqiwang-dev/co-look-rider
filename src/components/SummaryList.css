@@ -1,0 +1,6 @@
+/* label and value pairs */
+.cl-sum { display: grid; grid-template-columns: max-content 1fr; gap: 3px var(--space-4); margin: 0; align-items: baseline; }
+.cl-sum dt { font-size: 11px; line-height: 18px; font-weight: 400; color: var(--ink-muted); }
+.cl-sum dd { margin: 0; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink); }
+.cl-sum--tight { gap: 1px var(--space-3); }
+.cl-sum--tight dt, .cl-sum--tight dd { font-size: 11px; line-height: 15px; }

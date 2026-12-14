@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script><script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "light");</script><meta charset="utf-8"><title>Duotone</title></head>
+<body>
+<div id="root"></div>
+<script>
+var C = window.CoLook, h = React.createElement, S = C.sample;
+function Demo() {
+  return h('div', { className: 'cl-pad cl-row-inline', style: { gap: 32, alignItems: 'flex-start' } },
+    h(C.Duotone, { src: '../../../public/imagery/illustration.png', alt: 'rider drawing', width: 340 }),
+    h(C.Duotone, { src: '../../../public/imagery/brakes.png', alt: 'brakes', width: 440 }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>
+</body>
+</html>

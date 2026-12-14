@@ -1,0 +1,115 @@
+:root, [data-theme="light"] {
+  --stop-0: #1d1d44;
+  --stop-20: #373377;
+  --stop-40: #4c5aa2;
+  --stop-60: #597ac1;
+  --stop-80: #8bcbf6;
+  --stop-100: #f6fcfe;
+  --ground: var(--stop-100);
+  --ink: var(--stop-0);
+  --ink-body: var(--stop-20);
+  --ink-muted: var(--stop-40);
+  --link-hover: var(--stop-40);
+  --highlight: var(--stop-80);
+  --playhead: var(--highlight);
+  --focus: var(--stop-0);
+  --action-fill: var(--stop-0);
+  --on-action: var(--stop-100);
+  --inspector-ground: #f2f4f7;
+  --inspector-ink: var(--stop-0);
+  --inspector-ink-muted: #848e9b;
+  --map-ground: var(--ground);
+  --map-figure: var(--stop-100);
+  --gram-0: #707a87;
+  --gram-1: #a3abb6;
+  --gram-2: #d2d7dd;
+  --gram-3: #eff1f4;
+  --map-street-line: #d6dbe0;
+  --map-figure-line: #e2e5e9;
+  --map-water: #dcedf9;
+  --map-park: #eaf2f8;
+  --map-park-hatch: #cfdfeb;
+  --map-route: var(--stop-20);
+  --map-marker: var(--stop-0);
+  --map-label: var(--stop-20);
+  --map-label-on-water: var(--stop-100);
+  --map-rule: var(--stop-20);
+  --frame-empty: var(--stop-60);
+  --feature-ground: var(--stop-20);
+  --on-feature: var(--stop-100);
+  --on-feature-muted: var(--stop-80);
+}
+[data-theme="dark"] {
+  --ground: var(--stop-0);
+  --ink: var(--stop-100);
+  --ink-body: var(--stop-100);
+  --ink-muted: var(--stop-80);
+  --link-hover: var(--stop-80);
+  --highlight: var(--stop-80);
+  --playhead: var(--highlight);
+  --focus: var(--stop-100);
+  --action-fill: var(--stop-100);
+  --on-action: var(--stop-0);
+  --inspector-ground: var(--stop-20);
+  --inspector-ink: var(--stop-100);
+  --inspector-ink-muted: var(--stop-80);
+  --map-ground: var(--ground);
+  --map-figure: var(--stop-0);
+  --gram-0: var(--stop-20);
+  --gram-1: var(--stop-40);
+  --gram-2: var(--stop-60);
+  --gram-3: var(--stop-80);
+  --map-street-line: var(--stop-20);
+  --map-figure-line: var(--stop-40);
+  --map-water: var(--stop-20);
+  --map-park: var(--stop-0);
+  --map-park-hatch: var(--stop-20);
+  --map-route: var(--stop-100);
+  --map-marker: var(--stop-80);
+  --map-label: var(--stop-80);
+  --map-label-on-water: var(--stop-80);
+  --map-rule: var(--stop-80);
+  --frame-empty: var(--stop-60);
+  --feature-ground: var(--stop-20);
+  --on-feature: var(--stop-100);
+  --on-feature-muted: var(--stop-80);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-none: 0;
+  --radius-marker: 50%;
+  --stroke-hairline: 1px;
+  --stroke-route: 1.5px;
+  --stroke-selected: 2.5px;
+  --stroke-confirm: 2px;
+  --size-reference: 1440px;
+  --size-inspector: 320px;
+  --size-drawer: 280px;
+  --size-filmstrip: 184px;
+  --size-thumb: 72px;
+  --size-marker: 6px;
+  --size-hazard: 15px;
+  --size-ring-offset: 4px;
+  --size-tick-alert: 8px;
+  --size-tick-confirm: 16px;
+  --font-sans: Arial, "Liberation Sans", Arimo, Helvetica, sans-serif;
+}
+.title { font-family: var(--font-sans); font-size: 24px; line-height: 28px; font-weight: 700; }
+.heading { font-family: var(--font-sans); font-size: 18px; line-height: 22px; font-weight: 700; }
+.subheading { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 700; }
+.ui-strong { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 700; }
+.ui { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.small-strong { font-family: var(--font-sans); font-size: 11px; line-height: 15px; font-weight: 700; }
+.small { font-family: var(--font-sans); font-size: 11px; line-height: 15px; font-weight: 400; }
+.meta { font-family: var(--font-sans); font-size: 10px; line-height: 13px; font-weight: 400; }
+.meta-strong { font-family: var(--font-sans); font-size: 10px; line-height: 13px; font-weight: 700; }
+.map-street { font-family: var(--font-sans); font-size: 9px; line-height: 10px; font-weight: 700; letter-spacing: 0.14em; }
+.map-place { font-family: var(--font-sans); font-size: 11px; line-height: 13px; font-weight: 400; letter-spacing: 0.04em; }
+.map-numeral { font-family: var(--font-sans); font-size: 9px; line-height: 10px; font-weight: 700; }

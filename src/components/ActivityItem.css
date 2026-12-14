@@ -1,0 +1,2 @@
+.cl-activity__text { color: var(--ink); font-weight: 700; }
+.cl-activity:hover .cl-activity__text { color: var(--link-hover); }

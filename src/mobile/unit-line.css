@@ -1,0 +1,52 @@
+/* the exploded line drawing (dec 13, anqi: "the blue version, more like a line drawing,
+   no white ground"). the png holds only the lines' alpha; the colour comes from the page's
+   tokens, so it is the middle blue on the light plate and the pale blue on the dark one. */
+.cl-sv .cl-un-line {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 8px auto 4px;
+  aspect-ratio: 971 / 1710;
+}
+.cl-sv .cl-un-line__ink {
+  position: absolute;
+  inset: 0;
+  background: var(--stop-40);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+[data-theme='dark'] .cl-sv .cl-un-line__ink {
+  background: var(--stop-80);
+}
+.cl-sv .cl-un-line__nums {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* dec 14 (anqi: "small numbers, not big circles"): a bold figure about 11px on screen (the
+   drawing's 971 units show at up to 340px, so 32 units), with a thin halo of the card so it
+   reads over the lines */
+.cl-sv .cl-un-line__nums text {
+  fill: var(--sv-ink);
+  font: 700 32px var(--font-sans);
+  paint-order: stroke;
+  stroke: var(--glass-solid, var(--stop-100));
+  stroke-width: 9px;
+  stroke-linejoin: round;
+}
+.cl-sv .cl-un-parts--num {
+  list-style: none;
+  padding: 0;
+}
+/* the list's numbers match: a plain bold figure, no disc */
+.cl-sv .cl-un-num {
+  display: inline-block;
+  min-width: 14px;
+  margin-right: 4px;
+  color: var(--sv-accent-line);
+  font-size: 11px;
+  font-weight: 700;
+}

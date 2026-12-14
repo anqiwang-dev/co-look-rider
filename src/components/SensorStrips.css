@@ -1,0 +1,12 @@
+/* sensor strips: lidargram / imu / speed rows on the filmstrip's time axis */
+.cl-strips { position: relative; user-select: none; -webkit-user-select: none; margin-top: 6px; }
+.cl-strips-gram { position: absolute; left: 0; display: block; pointer-events: none; }
+.cl-strips-svg { position: relative; display: block; overflow: visible; cursor: ew-resize; }
+.cl-strip-label { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 10px; }
+.cl-strip-imu { fill: none; stroke: var(--stop-40); stroke-width: 1px; pointer-events: none; }
+.cl-strip-speed { fill: none; stroke: var(--stop-60); stroke-width: 1px; pointer-events: none; }
+.cl-strips-playhead { stroke: var(--playhead); stroke-width: 2.5px; pointer-events: none; }
+.cl-strip-zero { stroke: var(--stop-80); stroke-width: 0.5px; pointer-events: none; }
+.cl-seen-person { fill: var(--ink); }
+.cl-seen-veh { fill: var(--stop-60); }
+.cl-strip-sublabel { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 9px; }

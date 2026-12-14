@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script><script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "light");</script><meta charset="utf-8"><title>ProgressLine</title></head>
+<body>
+<div id="root"></div>
+<script>
+var C = window.CoLook, h = React.createElement, S = C.sample;
+function Demo() {
+  return h('div', { className: 'cl-stack', style: { padding: '0 0 24px', gap: 24 } }, h(C.ProgressLine, { value: 0.42 }), h(C.ProgressLine),
+    h('p', { className: 'cl-caption', style: { padding: '0 32px' } }, 'determinate at 42%, then indeterminate. a hairline at the top edge; no spinners.'));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>
+</body>
+</html>

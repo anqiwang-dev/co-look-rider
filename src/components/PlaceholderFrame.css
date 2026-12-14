@@ -1,0 +1,10 @@
+/* placeholder frames: imagery is always in the six stops, in either plate */
+.cl-frame { display: block; }
+.cl-fill-0 { fill: var(--stop-0); } .cl-fill-20 { fill: var(--stop-20); } .cl-fill-40 { fill: var(--stop-40); } .cl-fill-60 { fill: var(--stop-60); } .cl-fill-80 { fill: var(--stop-80); } .cl-fill-100 { fill: var(--stop-100); }
+.cl-frame-line { stroke: var(--stop-0); stroke-width: 0.4px; fill: none; }
+.cl-frame-stripe { stroke: var(--stop-100); stroke-width: 1px; fill: none; }
+.cl-frame-dash { stroke: var(--stop-100); stroke-width: 0.8px; stroke-dasharray: 4 4; fill: none; }
+.cl-frame-det { fill: none; stroke: var(--highlight); stroke-width: 0.6px; }
+.cl-frame-det-text { fill: var(--highlight); font-family: var(--font-sans); font-size: 5px; font-weight: 700; }
+.cl-frame-empty { fill: var(--frame-empty); }
+.cl-frame-empty-text { fill: var(--stop-100); font-family: var(--font-sans); font-size: 6px; }

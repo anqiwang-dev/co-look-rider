@@ -1,0 +1,9 @@
+.cl-ridesum { display: flex; flex-direction: column; gap: var(--space-4); }
+.cl-ridesum__title { color: var(--ink); }
+
+/* first frame + the rider's flagged moments */
+.cl-ridesum__frame { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; margin-bottom: var(--space-3); }
+.cl-ridesum__flags { margin-top: var(--space-4); }
+.cl-ridesum__flags-label { color: var(--inspector-ink-muted); margin-bottom: var(--space-2); }
+.cl-ridesum__flag { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.cl-ridesum__flag img { width: 56px; aspect-ratio: 16/9; object-fit: cover; display: block; cursor: pointer; }

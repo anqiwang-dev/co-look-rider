@@ -1,0 +1,37 @@
+{
+  "name": "co-look",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run --passWithNoTests",
+    "check:brand": "node scripts/check-brand.mjs src index.html",
+    "shots": "node scripts/shots.mjs",
+    "import:ride": "tsx scripts/import-ride.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.1",
+    "@types/leaflet": "^1.9.22",
+    "leaflet": "^1.9.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "roughjs": "^4.6.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.65.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

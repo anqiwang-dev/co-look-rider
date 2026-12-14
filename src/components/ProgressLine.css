@@ -1,0 +1,4 @@
+.cl-progress { position: relative; height: 1px; width: 100%; overflow: hidden; }
+.cl-progress__bar { height: 1px; background: var(--highlight); width: 0; transition: width 160ms linear; }
+.cl-progress--ind .cl-progress__bar { width: 24%; animation: cl-slide 1.4s linear infinite; }
+@keyframes cl-slide { from { transform: translateX(-100%); } to { transform: translateX(420%); } }

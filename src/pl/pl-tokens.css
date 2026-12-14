@@ -1,0 +1,92 @@
+/* the palantir version's system in co-look's colours (anqi, dec 14: "his looks more like a
+   finished product", then that evening: "not this pure black and white; keep our blue and
+   purple"). his structure, type and one-pixel rules; our navy for ink, our indigo for the
+   one action and the chosen, our blues for the data, v37's lilac-blue ground under white
+   cards. every colour here is named once; the rest of src/pl uses these names. */
+
+:root {
+  --font-sans: Inter, 'Helvetica Neue', Arial, sans-serif;
+  /* the ink and its greys, drawn from co-look's navy and indigo, not neutral grey (anqi, dec 14
+     evening: "not black and white; keep our blue and purple") */
+  --pl-ink: var(--stop-0);
+  --pl-body: #3a3d6b; /* brand-ok: anqi dec 14, navy-indigo body text, between stop 0 and stop 40 */
+  --pl-muted: #676c99; /* brand-ok: anqi dec 14, a lilac slate for labels */
+  --pl-faint: #9ea3c7; /* brand-ok: anqi dec 14, quiet labels and empty glyphs, lilac */
+  --pl-line: #c7cbe8; /* brand-ok: anqi dec 14, outlines of controls, lilac */
+  --pl-rule: #e1e4f4; /* brand-ok: anqi dec 14, rules, a lilac hairline */
+  --pl-fill: #eaedfa; /* brand-ok: anqi dec 14, tags, light lilac */
+  --pl-well: #f2f4fc; /* brand-ok: anqi dec 14, wells, the lightest lilac */
+  --pl-paper: #ffffff; /* brand-ok: anqi dec 14, the cards */
+  /* the page under the cards: v37's ground, cool near-white with blue washes and a little lilac */
+  --pl-ground: #eef6fd; /* brand-ok: anqi dec 14, v37's cool near-white ground (stop 100 with a touch of stop 80) */
+  --pl-field:
+    radial-gradient(75% 45% at 0% 0%, #8bcbf638, transparent 72%), /* brand-ok: anqi dec 14, a faint blue wash, as in v37 */
+    radial-gradient(60% 50% at 100% 55%, #c9c0f238, transparent 74%), /* brand-ok: anqi dec 14, a little lilac in the page, as in v37 */
+    radial-gradient(80% 40% at 15% 100%, #8bcbf624, transparent 72%); /* brand-ok: anqi dec 14, a faint blue wash, as in v37 */
+  --pl-accent: var(--stop-40);
+  --pl-accent-deep: var(--stop-20);
+  --pl-accent-wash: #e6e9fa; /* brand-ok: anqi dec 14, a chosen row, indigo at 12 percent */
+  --pl-primary: var(--stop-40);
+  --pl-primary-press: var(--stop-20);
+  --pl-primary-ink: var(--stop-100);
+  /* the heat: the brand's own ramp, sky blue to navy */
+  --pl-heat1: var(--stop-80);
+  --pl-heat2: var(--stop-60);
+  --pl-heat3: var(--stop-40);
+  --pl-heat4: var(--stop-20);
+  --pl-heat5: var(--stop-0);
+  --pl-accent-soft: var(--stop-80);
+  --pl-accent-mid: var(--stop-60);
+  /* dec 14, late (anqi: "not the yellow dots"): not sent yet is the light indigo, not yellow */
+  --pl-new: var(--stop-60);
+  --pl-new-ink: var(--stop-40);
+  --pl-hot: var(--stop-0);
+  --pl-scrim: #1d1d4414; /* brand-ok: anqi dec 14, an 8 percent navy for hairlines over photos and maps */
+  --pl-frost: #ffffffdb; /* brand-ok: anqi dec 14, an 86 percent white for labels over maps */
+  --pl-radius: 10px;
+  /* the street plate, one look on every map (dec 14, late, anqi: "fix the river colour, some
+     are fragmented"): the river a clear soft blue, the parks a lilac tint that never reads
+     as water, the streets and buildings quiet */
+  --pl-map-ground: #f6f8fd; /* brand-ok: anqi dec 14, the plate's ground */
+  --pl-map-outside: #eceff8; /* brand-ok: anqi dec 14, past the city line, a quiet lilac grey */
+  --pl-map-water: #c6dcf5; /* brand-ok: anqi dec 14, one blue for the river and the ponds */
+  --pl-map-park: #e9ecf8; /* brand-ok: anqi dec 14, parks, a lilac tint */
+  --pl-map-street: #d9deec; /* brand-ok: anqi dec 14, streets and bridges */
+  --pl-map-figure: #e6e9f3; /* brand-ok: anqi dec 14, buildings */
+  --pl-sketch: #2f73c0; /* brand-ok: anqi dec 14, the blue of her line drawings, for the kinds' sketches */
+  --pl-sketch-wash: #eef3fd; /* brand-ok: anqi dec 14, the paper under a sketch */
+}
+
+/* the dark plate, after the palantir version's dark skin: blueprint's dark greys, the same
+   indigo a step lighter so it reads on them */
+[data-theme='dark'] {
+  /* dec 14, anqi: the blue and purple back, on the dark plate too: indigo paper on the
+     night ground, as the phone's own dark panels */
+  --pl-ink: var(--stop-100);
+  --pl-body: #d5d8f2; /* brand-ok: anqi dec 14, body text on the indigo plate */
+  --pl-muted: #a3a8d8; /* brand-ok: anqi dec 14, labels on the indigo plate */
+  --pl-faint: #7a7eb8; /* brand-ok: anqi dec 14, quiet text on the indigo plate */
+  --pl-line: #6662a8; /* brand-ok: anqi dec 14, outlines of controls on the indigo plate */
+  --pl-rule: #4a4790; /* brand-ok: anqi dec 14, rules on the indigo plate */
+  --pl-fill: #2a2862; /* brand-ok: anqi dec 14, tags on the indigo plate */
+  --pl-well: #312e6e; /* brand-ok: anqi dec 14, wells on the indigo plate */
+  --pl-paper: var(--stop-20);
+  --pl-accent: var(--stop-80);
+  --pl-accent-deep: var(--stop-80);
+  --pl-primary: var(--stop-60);
+  --pl-primary-press: var(--stop-40);
+  --pl-primary-ink: var(--stop-100);
+  --pl-ground: var(--stop-0);
+  --pl-field: none;
+  --pl-accent-wash: #44449a; /* brand-ok: anqi dec 14, a chosen row on the indigo plate */
+  --pl-frost: #373377d6; /* brand-ok: anqi dec 14, labels over maps on the indigo plate */
+  --pl-scrim: #f6fcfe14; /* brand-ok: anqi dec 14, hairlines over photos on dark */
+  --pl-map-ground: #1f1f4e; /* brand-ok: anqi dec 14, the plate's ground at night */
+  --pl-map-outside: #1a1a42; /* brand-ok: anqi dec 14, past the city line at night */
+  --pl-map-water: #2c3f86; /* brand-ok: anqi dec 14, the river at night */
+  --pl-map-park: #25265a; /* brand-ok: anqi dec 14, parks at night */
+  --pl-map-street: #393a78; /* brand-ok: anqi dec 14, streets at night */
+  --pl-map-figure: #2a2b62; /* brand-ok: anqi dec 14, buildings at night */
+  --pl-sketch: #8bcbf6; /* brand-ok: anqi dec 14, sketches at night */
+  --pl-sketch-wash: #2a2862; /* brand-ok: anqi dec 14, the paper under a sketch at night */
+}

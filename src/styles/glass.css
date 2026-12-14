@@ -1,0 +1,400 @@
+/* frosted lilac glass (anqi's call, dec 13): the plain white cards read as unfinished, so
+   every card, panel, sheet, bar and the tabs become a very light lilac glass over a soft,
+   still field of the brand blues, after strava and the oura ring app. it is still a
+   dashboard: text and numbers stay at full ink, maps, photos and the halftone stay opaque.
+
+   one file, imported last from main.tsx. it keeps the layout and the markup; it overrides by
+   variable first (--sv-panel, --sv-page, --sv-label, --sv-fill) and by selector where a
+   surface needs the glass itself. selectors carry an html prefix so they outrank the
+   component css in any bundle order (street.css arrives later, in its own chunk), and an
+   html[data-theme] twin where the dark plate's own rule is stronger.
+
+   the brand rules hold except where this file says brand-ok: translucency, backdrop blur,
+   soft shadows and rounded cards are the designer's exception for this pass. colours are
+   the six stops plus the two defined once here, --glass-lilac and --glass-violet. */
+
+/* ---- the two colours this pass adds, defined once ---- */
+:root {
+  --glass-lilac: #f4f1fe; /* brand-ok: anqi dec 13, the one light lilac of the frosted glass (strava + oura) */
+  --glass-violet: #3a2a80; /* brand-ok: anqi dec 13, the one deep violet, for the field and the glass shadow */
+}
+
+/* ---- the glass, light plate ----
+   dec 14, anqi: "too purple, all one purple; the earlier white one was fresher. something
+   in between." so the light plate goes back toward white and air: a cool near-white ground
+   with faint blue light, near-white glass with only a whisper of lilac, a navy (not violet)
+   shadow, and slate labels. the lilac stays for chosen states and the city's own panel. */
+:root,
+[data-theme='light'] {
+  /* the ground: cool near-white, two faint blue washes and the barest lilac */
+  --glass-ground: color-mix(in srgb, var(--stop-100) 94%, var(--stop-80)); /* brand-ok: anqi dec 14, a cool near-white ground */
+  --glass-field:
+    radial-gradient(75% 45% at 0% 0%, color-mix(in srgb, var(--stop-80) 22%, transparent), transparent 72%), /* brand-ok: anqi dec 14, a faint blue wash behind the glass */
+    radial-gradient(60% 50% at 100% 55%, color-mix(in srgb, color-mix(in srgb, var(--glass-lilac) 80%, var(--glass-violet)) 22%, transparent), transparent 74%), /* brand-ok: anqi dec 14, a little lilac colour in the page */
+    radial-gradient(80% 40% at 15% 100%, color-mix(in srgb, var(--stop-80) 14%, transparent), transparent 72%); /* brand-ok: anqi dec 14, a faint blue wash behind the glass */
+  /* a card, a bar, a well inside a card: near-white glass */
+  --glass-fill: color-mix(in srgb, color-mix(in srgb, var(--stop-100) 60%, var(--glass-lilac)) 80%, transparent); /* brand-ok: anqi dec 14, near-white glass, a whisper of lilac */
+  --glass-bar: color-mix(in srgb, var(--stop-100) 78%, transparent); /* brand-ok: anqi dec 14, the frosted top bar and tabs */
+  --glass-well: color-mix(in srgb, var(--stop-60) 6%, transparent); /* brand-ok: anqi dec 14, an inset well in the glass */
+  --glass-tile: color-mix(in srgb, var(--stop-60) 9%, transparent); /* brand-ok: anqi dec 14, an empty photo's tile in the glass */
+  --glass-solid: var(--stop-100);
+  --glass-edge: inset 0 0 0 1px color-mix(in srgb, var(--stop-100) 80%, transparent), inset 0 1px 0 var(--stop-100); /* brand-ok: anqi dec 13, the glass's inner highlight */
+  --glass-shadow: 0 1px 2px color-mix(in srgb, var(--stop-0) 5%, transparent), 0 10px 28px -16px color-mix(in srgb, var(--stop-0) 22%, transparent); /* brand-ok: anqi dec 14, a soft navy shadow, not violet */
+  --glass-blur: blur(16px) saturate(1.1); /* brand-ok: anqi dec 13, frosted glass */
+  --glass-radius: 18px;
+  --glass-label: color-mix(in srgb, var(--stop-0) 62%, var(--stop-100)); /* brand-ok: anqi dec 14, slate labels instead of purple */
+}
+
+/* ---- the glass, dark plate: deep indigo glass on stop-0 with faint blue light ---- */
+[data-theme='dark'] {
+  --glass-ground: var(--stop-0);
+  --glass-field:
+    radial-gradient(70% 42% at 0% 0%, color-mix(in srgb, var(--stop-60) 30%, transparent), transparent 72%), /* brand-ok: anqi dec 13, faint blue light behind the glass */
+    radial-gradient(60% 50% at 100% 46%, color-mix(in srgb, var(--glass-violet) 75%, transparent), transparent 74%), /* brand-ok: anqi dec 13, a still violet wash */
+    radial-gradient(80% 40% at 20% 100%, color-mix(in srgb, var(--stop-40) 32%, transparent), transparent 72%); /* brand-ok: anqi dec 13, a still wash behind the glass */
+  --glass-fill: color-mix(in srgb, var(--stop-20) 58%, transparent); /* brand-ok: anqi dec 13, deep indigo glass */
+  --glass-bar: color-mix(in srgb, var(--stop-0) 62%, transparent); /* brand-ok: anqi dec 13, the frosted top bar and tabs */
+  --glass-well: color-mix(in srgb, var(--stop-0) 42%, transparent); /* brand-ok: anqi dec 13, an inset well in the glass */
+  --glass-tile: var(--stop-40);
+  --glass-solid: color-mix(in srgb, var(--stop-20) 70%, var(--stop-0)); /* brand-ok: anqi dec 13, opaque indigo for controls over maps */
+  --glass-edge: inset 0 0 0 1px color-mix(in srgb, var(--stop-80) 14%, transparent), inset 0 1px 0 color-mix(in srgb, var(--stop-100) 12%, transparent); /* brand-ok: anqi dec 13, the glass's inner highlight */
+  --glass-shadow: 0 1px 2px color-mix(in srgb, var(--stop-0) 40%, transparent), 0 14px 34px -16px color-mix(in srgb, var(--stop-0) 85%, transparent); /* brand-ok: anqi dec 13, a very soft shadow under the glass */
+  --glass-label: var(--stop-80);
+}
+
+/* =====================================================================================
+   the phone
+   ===================================================================================== */
+
+/* the field, fixed behind everything and still while the page scrolls */
+html .cl-m::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--glass-ground);
+  background-image: var(--glass-field);
+}
+html body:has(.cl-m) {
+  background: var(--glass-ground);
+}
+
+/* the section's own colours become glass; the page itself lets the field through */
+html .cl-sv,
+html[data-theme] .cl-sv {
+  --sv-panel: var(--glass-fill);
+  --sv-page: var(--glass-well);
+  --sv-label: var(--glass-label);
+  --sv-fill: var(--glass-tile);
+  background: transparent;
+}
+
+/* ---- cards: every block set in from the edges ---- */
+html .cl-sv > .cl-sv-panel,
+html .cl-sv > .cl-sv-mapblock,
+html .cl-sv--feed > .cl-sv-card {
+  border-radius: var(--glass-radius); /* brand-ok: anqi dec 13, rounded glass cards (strava + oura) */
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass */
+  backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass */
+  box-shadow: var(--glass-edge), var(--glass-shadow); /* brand-ok: anqi dec 13, hairline highlight and a very soft shadow */
+}
+/* a backdrop filter makes its box the frame of any fixed child: a card that holds an open
+   sheet (the medals' sheet opens inside its card) lets go of the glass while it is open, so
+   the sheet still covers the screen. the sheet hides the card meanwhile. */
+html .cl-sv > .cl-sv-panel:has([role='dialog']),
+html .cl-sv > .cl-sv-mapblock:has([role='dialog']),
+html .cl-sv--feed > .cl-sv-card:has([role='dialog']) {
+  -webkit-backdrop-filter: none; /* brand-ok: anqi dec 13, glass off while a sheet is open inside */
+  backdrop-filter: none; /* brand-ok: anqi dec 13, glass off while a sheet is open inside */
+}
+
+/* one padding for every card (a panel that sets its own keeps it) */
+html .cl-sv > :where(.cl-sv-panel) {
+  padding: 18px 20px;
+}
+html .cl-sv--feed > .cl-sv-card {
+  padding: 18px 20px;
+}
+html .cl-sv--feed .cl-sv-card__map {
+  margin: 14px -20px 0;
+}
+
+/* from the city, said plainly (anqi, dec 13: make it stand out): the purple stays, as a
+   frosted purple card; its replies sit on it as opaque tiles, so their small grey lines keep
+   their contrast */
+html .cl-sv > .cl-sv-panel.cl-cf {
+  background: color-mix(in srgb, var(--sv-accent) 90%, transparent); /* brand-ok: anqi dec 13, the city's answers as a frosted purple card */
+}
+html .cl-cf .cl-cf__row {
+  border-radius: 12px; /* brand-ok: anqi dec 13, the replies as rounded tiles on the purple card */
+  background: var(--glass-solid);
+}
+
+/* a page that opens on a card, not a head, keeps a little field above it */
+html .cl-sv > .cl-sv-panel:first-child:not(.cl-sv-head) {
+  margin-top: 8px;
+}
+
+/* a page's own head sits on the field, as oura sets its titles: no card */
+html .cl-sv > .cl-sv-head:first-child {
+  background: transparent;
+  -webkit-backdrop-filter: none; /* brand-ok: no glass on the page's own head */
+  backdrop-filter: none; /* brand-ok: no glass on the page's own head */
+  box-shadow: none;
+  padding-top: 20px;
+  padding-bottom: 14px;
+}
+
+/* ---- the top bar: frosted, the page scrolls under it ---- */
+html .cl-m-top {
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, the frosted top bar */
+  backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, the frosted top bar */
+}
+
+/* ---- the four tabs: a floating frosted bar ---- */
+html .cl-m {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+html .cl-m-nav {
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  max-width: 460px;
+  padding: 2px 8px;
+  border-radius: 22px; /* brand-ok: anqi dec 13, the tabs as a floating frosted bar */
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3); /* brand-ok: anqi dec 13, the tabs as a floating frosted bar */
+  backdrop-filter: blur(20px) saturate(1.3); /* brand-ok: anqi dec 13, the tabs as a floating frosted bar */
+  box-shadow: var(--glass-edge), var(--glass-shadow); /* brand-ok: anqi dec 13, hairline highlight and a very soft shadow */
+}
+
+/* ---- sheets: their own field, cards of glass on it ---- */
+html .cl-sv-sheet,
+html .cl-sv-fold,
+html[data-theme] .cl-sv-sheet,
+html[data-theme] .cl-sv-fold {
+  background-color: var(--glass-ground);
+  background-image: var(--glass-field);
+}
+html .cl-m .cl-sv-sheet__top {
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, the sheet's frosted top */
+  backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, the sheet's frosted top */
+}
+
+/* ---- opaque where something sits over a map or cuts out of a shape ---- */
+html .cl-sv-back,
+html .cl-pan__ctl button,
+html .cl-faces__one,
+html .cl-fm-pin__city,
+html .cl-sv-key__dot--theirs::after {
+  background: var(--glass-solid);
+}
+html .cl-fm-pin__city--thumbs {
+  background: var(--sv-ink, var(--ink));
+}
+
+/* ---- the dashboard: big numbers at full ink, small labels ---- */
+html .cl-sv-head .cl-sv-stat__v {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+/* ---- inside the cards: the same soft corners, a step smaller ---- */
+html .cl-sv-cta {
+  border-radius: 12px; /* brand-ok: anqi dec 13, buttons rounded inside the glass cards */
+}
+html .cl-st-pill,
+html .cl-crowd__fam {
+  border-radius: 6px; /* brand-ok: anqi dec 13, tags rounded inside the glass cards */
+}
+html .cl-sv-hz__pic,
+html .cl-sv-row__pic,
+html .cl-rb-pic,
+html .cl-sv-sheet__picto,
+html .cl-sv-hz__picto,
+html .cl-cf__mark,
+html .cl-sv-send__icon {
+  border-radius: 10px; /* brand-ok: anqi dec 13, thumbnails and icon tiles rounded inside the glass cards */
+}
+html .cl-sv-hz__pic .cl-sv-hz__picto {
+  border-radius: 0 8px 0 10px; /* brand-ok: anqi dec 13, the kind's tile tucked into the thumbnail's corner */
+}
+html .cl-me-unit,
+html .cl-sv-preview,
+html .cl-sv-letter,
+html .cl-rp-answer {
+  border-radius: 12px; /* brand-ok: anqi dec 13, wells rounded inside the glass cards */
+}
+
+/* the map's own buttons: opaque, softly rounded, on the phone and the city alike */
+html .cl-pan__ctl button {
+  border-radius: 10px; /* brand-ok: anqi dec 13, the map's buttons rounded like the cards */
+}
+
+/* a sheet with no photo opens on the field, as a page's head does */
+html .cl-sv-sheet__nophoto {
+  background: transparent;
+}
+
+/* the bars that stay at the foot of a list float over it, as the tabs do */
+html .cl-sv-sendbar {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  margin: 0 8px;
+  border-radius: var(--glass-radius); /* brand-ok: anqi dec 13, a floating frosted bar */
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, a floating frosted bar */
+  backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, a floating frosted bar */
+  box-shadow: var(--glass-edge), var(--glass-shadow); /* brand-ok: anqi dec 13, hairline highlight and a very soft shadow */
+}
+
+/* full screen over a ride: the map or a moment, on the field; room for the floating tabs */
+html .cl-sv-fullmap,
+html[data-theme] .cl-sv-fullmap {
+  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  background-color: var(--glass-ground);
+  background-image: var(--glass-field);
+}
+html .cl-m-seen-moment,
+html[data-theme] .cl-m-seen-moment,
+html[data-theme] .cl-sv-street {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  background-color: var(--glass-ground);
+  background-image: var(--glass-field);
+}
+
+/* =====================================================================================
+   the city's dashboard
+   ===================================================================================== */
+
+html .cl-cd,
+html[data-theme] .cl-cd {
+  --sv-panel: var(--glass-fill);
+  --sv-page: var(--glass-well);
+  --sv-label: var(--glass-label);
+  background-color: var(--glass-ground);
+  background-image: var(--glass-field);
+}
+
+/* the bar and the tabs: one frosted band */
+html .cl-cd__top,
+html .cl-cd__tabs {
+  position: relative;
+  background: var(--glass-bar);
+}
+html .cl-cd__tabs {
+  z-index: 2;
+  box-shadow: var(--glass-shadow); /* brand-ok: anqi dec 13, a very soft shadow under the frosted band */
+}
+
+/* the list and the map set in from the edges, as cards */
+html .cl-cd__body {
+  /* the list keeps its 480px inside the card's inset */
+  grid-template-columns: 494px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 12px 12px 0;
+}
+html .cl-cd__side {
+  gap: 10px;
+  padding: 0 2px 16px 12px;
+}
+html .cl-cd__side > .cl-cd__sec,
+html .cl-cd__side > .cl-cd__figs,
+html .cl-cd__side > .cl-cd__detail,
+html .cl-cd__side > .cl-cd__mine,
+html .cl-cd__side > .cl-cd__empty {
+  border-radius: var(--glass-radius); /* brand-ok: anqi dec 13, rounded glass cards (strava + oura) */
+  overflow: clip;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass */
+  backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass */
+  box-shadow: var(--glass-edge), var(--glass-shadow); /* brand-ok: anqi dec 13, hairline highlight and a very soft shadow */
+}
+html .cl-cd__side > .cl-cd__sec:has([role='dialog']),
+html .cl-cd__side > .cl-cd__detail:has([role='dialog']),
+html .cl-cd__map:has([role='dialog']) {
+  -webkit-backdrop-filter: none; /* brand-ok: anqi dec 13, glass off while a dialog is open inside */
+  backdrop-filter: none; /* brand-ok: anqi dec 13, glass off while a dialog is open inside */
+}
+html .cl-cd__side > .cl-cd__sec,
+html .cl-cd__side > .cl-cd__figs,
+html .cl-cd__side > .cl-cd__detail {
+  flex: none;
+  padding: 18px 20px;
+}
+html .cl-cd__sec .cl-cd__rows {
+  margin: 12px -20px -18px;
+}
+html .cl-cd__detail .cl-cd__rows {
+  margin: 0 -20px -18px;
+}
+
+/* the map: an opaque plate in a rounded card, its key in a glass line under it */
+html .cl-cd__map {
+  border-radius: var(--glass-radius); /* brand-ok: anqi dec 13, the map's card, its edges clean */
+  overflow: hidden;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass under the map's key */
+  backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass under the map's key */
+  box-shadow: var(--glass-edge), var(--glass-shadow); /* brand-ok: anqi dec 13, hairline highlight and a very soft shadow */
+}
+html .cl-cd__mapfoot {
+  background: transparent;
+  padding: 10px 16px;
+}
+
+/* the week's figures: big, bold, at full ink */
+html .cl-cd__fign {
+  font-size: 26px;
+  line-height: 1.1;
+}
+html .cl-cd__more {
+  background: transparent;
+}
+html .cl-cd__pick,
+html .cl-cd__find,
+html .cl-cd__acts .cl-rd__btn,
+html .cl-cd__sendbtn,
+html .cl-cd__bulkact,
+html .cl-cd__bulk {
+  border-radius: 12px; /* brand-ok: anqi dec 13, wells and buttons rounded inside the glass cards */
+}
+html .cl-cd__pick {
+  overflow: clip;
+}
+/* a chosen row is one tint, not a tint on a tint; the bar's buttons stay opaque on the ink */
+html .cl-cd__pickrow--on .cl-cd__row {
+  background: transparent;
+}
+html .cl-cd__bulk .cl-st-pill {
+  background: var(--glass-solid);
+}
+/* a desk's list of reports: a card of its own, its rows as tiles on it */
+html .cl-cd__side > .cl-cd__rows {
+  flex: none;
+  border-radius: var(--glass-radius); /* brand-ok: anqi dec 13, rounded glass cards (strava + oura) */
+  overflow: clip;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass */
+  backdrop-filter: var(--glass-blur); /* brand-ok: anqi dec 13, frosted glass */
+  box-shadow: var(--glass-edge), var(--glass-shadow); /* brand-ok: anqi dec 13, hairline highlight and a very soft shadow */
+}
+
+/* inside the phone, or a narrow window: one column, set in evenly */
+html .cl-cd--in .cl-cd__body {
+  padding: 10px 8px;
+}
+html .cl-cd--in .cl-cd__side {
+  padding: 0 0 16px;
+}
+@media (max-width: 900px) {
+  html .cl-cd:not(.cl-cd--in) .cl-cd__body {
+    padding: 12px;
+  }
+  html .cl-cd:not(.cl-cd--in) .cl-cd__side {
+    padding: 0 0 16px;
+  }
+}

@@ -1,0 +1,37 @@
+/* mobile adjustments. everything here lives under the one breakpoint, so the 1440 desktop
+   reference renders exactly as before. same tokens, same rules: no borders, radii or shadows.
+   selectors carry an html prefix so these overrides outrank the component rules regardless of
+   bundle order; grid tracks use minmax(0, 1fr) so measured children cannot widen the page. */
+@media (max-width: 700px) {
+  html .cl-page { padding: 16px 20px 48px; }
+
+  /* the inspector becomes a full-width section in the page flow */
+  html .cl-inspector { width: 100%; }
+
+  /* nav tightens */
+  html .cl-nav { padding: var(--space-4) 20px; gap: var(--space-4); }
+  html .cl-nav__mark { flex: none; }
+
+  /* report rows: tag and status lead, place and date beneath, counts step back */
+  html .cl-report { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+  html .cl-report__n, html .cl-report__to { display: none; }
+  html .cl-report__place { grid-row: 2; grid-column: 1; }
+  html .cl-report__date { grid-row: 2; grid-column: 2; justify-self: end; }
+
+  /* news: date over a single column of source and body */
+  html .cl-news { grid-template-columns: 48px minmax(0, 1fr); }
+  html .cl-news__src { grid-column: 2; }
+  html .cl-news__body { grid-column: 2; }
+  html .cl-activity { grid-template-columns: 48px minmax(0, 1fr); }
+
+  /* the letter stacks; the evidence packet follows it */
+  html .cl-letter { grid-template-columns: minmax(0, 1fr); gap: 32px 0; }
+
+  /* stats: one right-set column over the figure */
+  html .cl-stats { grid-template-columns: minmax(0, 1fr); padding: var(--space-7) 20px 260px; }
+  html .cl-stats__col { grid-column: 1; }
+  html .cl-stats__img { width: 72%; max-width: 360px; }
+
+  /* the ride list drawer fills the width when open */
+  html .cl-ridelist { width: 100%; }
+}

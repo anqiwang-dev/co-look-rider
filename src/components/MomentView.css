@@ -1,0 +1,60 @@
+/* moment view: footage + every sensor at the playhead, rotated as mounted */
+.cl-moment__stage { position: relative; overflow: hidden; background: var(--frame-empty); aspect-ratio: 4/3; }
+.cl-moment--r90 .cl-moment__stage, .cl-moment--r270 .cl-moment__stage { aspect-ratio: 3/4; }
+.cl-moment__stage > video, .cl-moment__stage > img, .cl-moment__overlay { position: absolute; top: 50%; left: 50%; width: 100%; transform: translate(-50%, -50%); display: block; }
+.cl-moment--r90 .cl-moment__stage > video, .cl-moment--r90 .cl-moment__stage > img, .cl-moment--r90 .cl-moment__overlay,
+.cl-moment--r270 .cl-moment__stage > video, .cl-moment--r270 .cl-moment__stage > img, .cl-moment--r270 .cl-moment__overlay { width: 133.334%; }
+.cl-moment--r90 .cl-moment__stage > video, .cl-moment--r90 .cl-moment__stage > img, .cl-moment--r90 .cl-moment__overlay { transform: translate(-50%, -50%) rotate(90deg); }
+.cl-moment--r180 .cl-moment__stage > video, .cl-moment--r180 .cl-moment__stage > img, .cl-moment--r180 .cl-moment__overlay { transform: translate(-50%, -50%) rotate(180deg); }
+.cl-moment--r270 .cl-moment__stage > video, .cl-moment--r270 .cl-moment__stage > img, .cl-moment--r270 .cl-moment__overlay { transform: translate(-50%, -50%) rotate(270deg); }
+.cl-moment__readout { margin-top: var(--space-1); }
+.cl-moment__toggles { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-1); }
+.cl-moment__toggles > * { white-space: nowrap; }
+
+/* the expand affordance lives in the frame, bottom right */
+.cl-moment__expand { position: absolute; right: var(--space-2); bottom: var(--space-2); border: 0; padding: 0;
+  background: none; cursor: pointer; font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+  color: var(--stop-100); }
+
+/* expanded: the inspector's card fullscreen, laid out like the main screen.
+   stage + side controls above, the filmstrip and sensor strips below. */
+.cl-moment--big { position: fixed; inset: 0; z-index: 40; background: var(--inspector-ground); color: var(--inspector-ink);
+  padding: var(--space-5) var(--space-6) var(--space-3); display: flex; flex-direction: column; }
+.cl-moment__bigmain { display: flex; gap: var(--space-5); flex: 1; min-height: 0; justify-content: center; }
+.cl-moment--big .cl-moment__stage { height: 100%; width: auto; aspect-ratio: 4/3; max-width: calc(100vw - 700px); }
+.cl-moment--r90.cl-moment--big .cl-moment__stage, .cl-moment--r270.cl-moment--big .cl-moment__stage { aspect-ratio: 3/4; }
+.cl-moment__side { width: 300px; flex: none; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; }
+.cl-moment__side .cl-moment__sidehead { flex-wrap: wrap; gap: 0 var(--space-2); }
+
+/* the incidents rail: cycle, describe, and re-time moments */
+.cl-moment__incidents { width: 250px; flex: none; display: flex; flex-direction: column; min-height: 0; }
+.cl-moment__inchead { display: flex; justify-content: space-between; align-items: baseline; }
+.cl-moment__incnav { display: flex; gap: var(--space-2); }
+.cl-moment__inclist { flex: 1; overflow-y: auto; overflow-x: hidden; margin: var(--space-2) 0 var(--space-3); }
+.cl-moment__inc { cursor: pointer; padding: 3px 0; color: var(--inspector-ink-muted); }
+.cl-moment__inc--sel { color: var(--inspector-ink); }
+.cl-moment__inc--sel b { font-weight: 700; }
+.cl-moment__incmoved { font-size: 10px; }
+.cl-moment__incnote { display: block; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-moment__incedit { flex: none; }
+.cl-moment__incactions { display: flex; gap: var(--space-3); margin-top: var(--space-2); }
+.cl-moment__side .cl-moment__readout { margin-top: 0; color: var(--inspector-ink); }
+.cl-moment__sidetag { margin-top: var(--space-4); }
+.cl-moment__sidehead { display: flex; justify-content: space-between; align-items: baseline; }
+.cl-moment__sideplace { margin: var(--space-1) 0 var(--space-3); color: var(--inspector-ink-muted); }
+.cl-moment__sidelabel { color: var(--inspector-ink-muted); margin-bottom: var(--space-1); }
+.cl-moment__sidehint { margin-top: var(--space-4); color: var(--inspector-ink-muted); }
+.cl-moment__x { position: absolute; top: var(--space-3); right: var(--space-4); border: 0; padding: 0; background: none;
+  cursor: pointer; font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--inspector-ink); }
+.cl-moment__bigfilm { width: 100%; margin-top: var(--space-3); }
+
+/* right-column stats, compass and the bottom cluster */
+.cl-moment__side .cl-sum--tight { color: var(--inspector-ink); }
+.cl-moment__statsrow { display: flex; gap: var(--space-4); align-items: flex-start; margin-top: var(--space-3); }
+.cl-moment__statsrow .cl-sum--tight { flex: 1; min-width: 0; }
+.cl-moment__compass { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.cl-compass-ring { fill: none; stroke: var(--inspector-ink-muted); stroke-width: 1px; }
+.cl-compass-n { fill: var(--inspector-ink-muted); font-family: var(--font-sans); font-size: 9px; font-weight: 700; }
+.cl-compass-needle { stroke: var(--inspector-ink); stroke-width: 1.5px; }
+.cl-compass-tip { fill: var(--inspector-ink); }
+.cl-moment__sidebottom { margin-top: auto; padding-top: var(--space-3); }

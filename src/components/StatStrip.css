@@ -1,0 +1,2 @@
+.cl-stat { margin: 0; font-size: 11px; line-height: 15px; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 2px var(--space-4); }
+.cl-stat b { color: var(--ink); font-weight: 700; }

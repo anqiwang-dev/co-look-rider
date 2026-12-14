@@ -1,0 +1,4 @@
+/* the one true button */
+.cl-button { appearance: none; border: 0; border-radius: var(--radius-none); background: var(--action-fill); color: var(--on-action); font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 700; text-transform: lowercase; padding: 7px var(--space-4); cursor: pointer; }
+.cl-button:hover { background: var(--link-hover); }
+.cl-button:disabled { background: var(--ink-muted); cursor: default; }

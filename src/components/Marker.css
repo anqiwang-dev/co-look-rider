@@ -1,0 +1,8 @@
+/* markers: one event language on the map, the filmstrip and the inspector */
+.cl-mk { cursor: pointer; }
+.cl-mk-open { fill: var(--map-ground); stroke: var(--map-marker); stroke-width: 1px; }
+.cl-mk-solid { fill: var(--map-marker); }
+.cl-mk-ring { fill: none; stroke: var(--highlight); stroke-width: 1px; }
+.cl-mk-num { fill: var(--map-marker); font-family: var(--font-sans); font-size: 9px; font-weight: 700; pointer-events: none; }
+.cl-mk-playhead { stroke: var(--playhead); stroke-width: 2.5px; }
+.cl-mk-hit { fill: transparent; }

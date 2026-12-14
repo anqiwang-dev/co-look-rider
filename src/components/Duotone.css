@@ -1,0 +1,4 @@
+/* duotone figure: imagery mapped onto the six-stop ramp; true colour on explicit click only */
+.cl-duo { position: relative; margin: 0; display: inline-flex; flex-direction: column; gap: var(--space-1); }
+.cl-duo img { display: block; max-width: 100%; height: auto; }
+.cl-duo figcaption .cl-link { font-size: 11px; line-height: 15px; }

@@ -1,0 +1,8 @@
+.cl-report { display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(150px, 1.4fr) 112px 92px minmax(110px, 1fr) 52px minmax(120px, 1fr); column-gap: var(--space-4); align-items: baseline; font-size: 13px; line-height: 18px; }
+.cl-report__tag { font-weight: 700; color: var(--ink); }
+.cl-report__place { color: var(--ink-body); }
+.cl-report__n, .cl-report__to, .cl-report__date, .cl-report__status { font-size: 11px; color: var(--ink-muted); }
+.cl-report__n b { color: var(--ink); }
+.cl-report:hover .cl-report__tag { color: var(--link-hover); }
+.cl-report--compact { grid-template-columns: 1fr auto; row-gap: 0; }
+.cl-report--compact .cl-report__place, .cl-report--compact .cl-report__n, .cl-report--compact .cl-report__to, .cl-report--compact .cl-report__date { display: none; }

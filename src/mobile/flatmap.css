@@ -1,0 +1,256 @@
+/* the flat hazard maps (FlatMap.tsx): the plate the ride pages use, with hazards as discs
+   carrying their drawing. circles are the one shape allowed a radius: they are map marks.
+   yours filled in the purple, other riders' as rings in ink; the chosen one ringed again. */
+
+.cl-fm {
+  display: flex;
+  flex-direction: column;
+}
+.cl-fm__areas {
+  padding: 10px 20px;
+}
+.cl-fm__map {
+  position: relative;
+}
+.cl-fm__map--pick {
+  cursor: crosshair;
+}
+.cl-fm__wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--sv-label, var(--ink));
+}
+.cl-fm__say {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  margin: 0;
+  padding: 4px 7px;
+  background: var(--ground);
+  color: var(--ink);
+  pointer-events: none;
+}
+.cl-fm__note {
+  margin: 0;
+  padding: 8px 20px 0;
+  color: var(--sv-label, var(--ink));
+}
+
+.cl-fm-pin {
+  --pin-ring: var(--ink);
+  --pin-fill: var(--map-ground);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-marker);
+  background: var(--pin-ring);
+  color: var(--ink);
+  cursor: pointer;
+  z-index: 1;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+/* the fill is a disc laid inside the ring: a mark, not a border */
+.cl-fm-pin::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: var(--radius-marker);
+  background: var(--pin-fill);
+  transition: background-color 0.6s ease;
+  transition-delay: inherit;
+}
+.cl-fm-pin .cl-m-pict {
+  position: relative;
+  width: 66%;
+  height: auto;
+}
+/* the pins are drawn small (dec 14); a tap a little round one still lands on it */
+.cl-fm-pin::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: var(--radius-marker);
+}
+.cl-fm-pin .cl-m-pict path {
+  stroke-width: 2.2px;
+}
+/* yours, sent: the blue, see-through like the ink on the community map (dec 13, anqi:
+   yellow and blue half see-through, one size, the way the map's dots read) */
+.cl-fm-pin--mine {
+  --pin-ring: transparent;
+  --pin-fill: color-mix(in srgb, var(--sv-accent-line, var(--stop-40)) 58%, transparent); /* brand-ok: anqi's call dec 13, see-through pins */
+  color: var(--ink);
+}
+/* yours, new: the yellow, see-through, until it is pushed */
+.cl-fm-pin--new {
+  --pin-ring: transparent;
+  --pin-fill: color-mix(in srgb, var(--sv-new) 72%, transparent); /* brand-ok: anqi's call dec 13, see-through pins */
+  color: var(--ink);
+  z-index: 2;
+}
+/* on the report screen, a suggestion left out: a quiet ring */
+.cl-fm-pin--off {
+  --pin-ring: var(--sv-label, var(--ink));
+  --pin-fill: var(--map-ground);
+  color: var(--sv-label, var(--ink));
+}
+/* other riders': a ring in ink */
+.cl-fm-pin--theirs {
+  --pin-ring: var(--ink);
+  --pin-fill: var(--map-ground);
+  color: var(--ink);
+}
+.cl-fm-pin--on {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  z-index: 3;
+}
+.cl-fm-pin:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-fm-pin,
+  .cl-fm-pin::before {
+    transition: none;
+  }
+}
+/* the pin being placed on the report form */
+.cl-fm-pin--drop {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  pointer-events: none;
+  z-index: 3;
+}
+/* what is already reported nearby, quiet */
+.cl-fm-mark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-label, var(--ink));
+  pointer-events: none;
+}
+/* on the report screen's map (dec 13 walk, after fixmystreet): what other riders already
+   sent, as a small grey ring carrying its drawing, under the pins and explained in the line
+   under the map */
+.cl-fm-mark--kind {
+  --mark-ink: var(--sv-label, var(--ink));
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: var(--mark-ink);
+  color: var(--mark-ink);
+  z-index: 0;
+}
+/* on the dark plate the label blue is too bright to be quiet */
+[data-theme='dark'] .cl-fm-mark--kind {
+  --mark-ink: var(--stop-60);
+}
+.cl-fm-mark--kind::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border-radius: var(--radius-marker);
+  background: var(--map-ground);
+}
+.cl-fm-mark--kind .cl-m-pict {
+  position: relative;
+  width: 11px;
+  height: 11px;
+}
+.cl-fm-mark--kind .cl-m-pict path {
+  stroke-width: 2px;
+}
+
+/* ---- the map you drag and pinch (PanMap.tsx, anqi's calls, nov 29 and 30): the big plate
+   on a canvas, its colours from these tokens; the ride plate's own colours by default
+   (the report tab), the city's greys on the community map so the dots are the only colour ---- */
+.cl-pan {
+  --pan-ground: var(--map-ground);
+  --pan-park: var(--map-park);
+  --pan-water: var(--map-water);
+  --pan-street: var(--map-street-line);
+  --pan-figure: var(--map-figure);
+  --pan-figure-line: var(--map-figure-line);
+  position: relative;
+  overflow: hidden;
+  background: var(--map-ground);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.cl-pan:active {
+  cursor: grabbing;
+}
+.cl-crowd .cl-pan {
+  --pan-park: var(--city-area);
+  --pan-water: var(--city-area);
+  --pan-street: var(--city-street);
+  --pan-figure: var(--city-figure);
+  --pan-figure-line: none;
+}
+.cl-pan--wait {
+  touch-action: auto;
+  cursor: default;
+}
+.cl-pan__plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+/* zoom: three square text buttons on the map */
+.cl-pan__ctl {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 5;
+}
+.cl-pan__ctl button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel, var(--ground));
+  color: var(--sv-ink, var(--ink));
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.cl-pan__ctl .cl-pan__all {
+  font-size: 11px;
+}
+.cl-pan__ctl button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-pan .cl-sv-map__credit {
+  z-index: 4;
+  pointer-events: none;
+}
+.cl-fm__pan.cl-fm__map--pick {
+  cursor: crosshair;
+}
+.cl-pan .cl-fm__say {
+  z-index: 4;
+}

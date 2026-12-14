@@ -1,0 +1,6 @@
+/* the engine-backed plate: the engine pans and zooms, our svg draws. no tiles, no engine chrome. */
+.cl-lmap { position: relative; overflow: hidden; background: var(--map-ground); }
+.cl-lmap__engine { position: absolute; inset: 0; }
+.cl-lmap__overlay { position: absolute; inset: 0; pointer-events: none; }
+.cl-lmap .leaflet-container { width: 100%; height: 100%; background: var(--map-ground); font-family: var(--font-sans); cursor: grab; } /* brand-ok: leaflet engine container restyled to the tokens; no tiles anywhere */
+.cl-lmap .leaflet-container:active { cursor: grabbing; } /* brand-ok: leaflet engine container */

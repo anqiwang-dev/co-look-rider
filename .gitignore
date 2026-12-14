@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# the ride photos stay out of the source: the built site carries their blurred copies
+public/rides/r-*/
+scripts/__pycache__/

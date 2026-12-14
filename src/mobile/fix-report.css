@@ -1,0 +1,514 @@
+/* the report screens after the dec 13 usability walk (against seeclickfix, bos:311,
+   fixmystreet and waze). this file loads before rides.css, so each rule that changes an
+   existing one is scoped under .cl-m to win; everything new is plain. same rules as
+   everywhere: six stops, square, no borders or shadows, actions as bold lowercase words,
+   every tap target at least 44px tall. */
+
+/* ---- reporting from a ride or by hand (ReportBatch.tsx) ---- */
+
+/* the kinds, right under the map, after a tap on it (waze's two taps) */
+.cl-rb-kinds {
+  padding: 8px 20px 2px;
+  /* never under the sticky bar and the tabs, nor the top bar */
+  scroll-margin-top: 64px;
+  scroll-margin-bottom: calc(170px + env(safe-area-inset-bottom));
+}
+.cl-rb-kinds__q {
+  margin: 0 0 2px;
+  color: var(--sv-ink);
+}
+.cl-rb-kinds__now {
+  color: var(--sv-ink);
+}
+.cl-rb-kinds__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin: 0 -10px;
+}
+.cl-rb-kinds__k {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sv-bar);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cl-rb-kinds__k--on {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+  text-decoration: none;
+}
+.cl-rb-kinds__k:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* already reported nearby, in a line under the map (after fixmystreet and seeclickfix) */
+.cl-rb-dup {
+  margin: 0;
+  padding: 6px 20px 4px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sv-ink);
+}
+.cl-rb-dup__fine {
+  display: block;
+}
+.cl-rb-near {
+  display: block;
+  margin-top: 2px;
+  color: var(--sv-ink);
+}
+.cl-rb-mapblock {
+  padding-bottom: 10px;
+}
+
+/* a chosen row is never under the sticky bar */
+.cl-m .cl-rb-row {
+  scroll-margin-top: 64px;
+  scroll-margin-bottom: calc(170px + env(safe-area-inset-bottom));
+}
+/* the box is a 44px target now: the same place in the row as before */
+.cl-m .cl-rb-row .cl-sv-hz__box {
+  margin-top: 6px;
+}
+
+/* in the dark, a button that cannot be pressed yet reads as words, not as a filled button */
+[data-theme='dark'] .cl-m .cl-sv-cta:disabled,
+[data-theme='dark'] .cl-m .cl-rp-way:disabled {
+  background: none;
+  color: var(--sv-label);
+  font-weight: 400;
+}
+
+/* the bold words that act, given a thumb's height without moving the line */
+.cl-m .cl-rb-dup .cl-link,
+.cl-m .cl-rb-near .cl-link,
+.cl-m .cl-rb-note .cl-link,
+.cl-m .cl-rp-done .cl-link,
+.cl-m .cl-rp-fine .cl-link,
+.cl-m .cl-rp-show .cl-sv-listhead .cl-link,
+.cl-m .cl-rp-chooseall {
+  position: relative;
+  padding: 13px 6px;
+  margin: -13px -6px;
+}
+
+/* ---- the report tab (ReportFlow.tsx) ---- */
+
+/* two answers side by side: did you send it? */
+.cl-rp-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+.cl-rp-answer {
+  min-height: 44px;
+  padding: 0 10px;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-rp-answer:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-rp-letter {
+  margin: 0 0 10px;
+}
+.cl-rp-letter__q {
+  margin: 6px 0 2px;
+  color: var(--sv-ink);
+}
+/* who receives it, on the check screen (fixmystreet's "will be sent to") */
+.cl-rp-to {
+  margin: 6px 0 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--sv-ink);
+}
+.cl-rp-samples {
+  margin: -4px 0 10px;
+  color: var(--sv-ink);
+}
+.cl-rp-foot {
+  padding-top: 4px;
+  padding-bottom: 12px;
+}
+/* the report tab's last panel clears the tabs (dec 13 walk) */
+.cl-m .cl-sv--report {
+  padding-bottom: 24px;
+}
+/* from the city, one row per report: the other steps and what the city wrote, under it */
+.cl-cf__steps {
+  display: block;
+}
+.cl-cf__said {
+  display: block;
+  margin-top: 2px;
+  color: var(--sv-ink);
+}
+.cl-sv-preview__none {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 120px;
+  background: var(--sv-panel);
+  color: var(--sv-label);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---- a report's sheet (HazardSheet) ---- */
+
+/* the top bar stays as you scroll, with close a thumb's size */
+.cl-m .cl-sv-sheet__top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  min-height: 44px;
+  padding-top: calc(2px + env(safe-area-inset-top));
+  padding-bottom: 2px;
+}
+.cl-m .cl-sv-sheet__close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  text-align: right;
+}
+/* still there, gone now, say thanks, as the city sees it: 44px each */
+.cl-m .cl-sv-sheet button.cl-st-pill {
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.cl-m .cl-rd--still .cl-rd__check {
+  margin-top: 0;
+}
+/* change kind · remove */
+.cl-sv-sheet__edit {
+  display: flex;
+  gap: 4px 22px;
+  margin: -6px 0 4px;
+}
+.cl-sv-sheet__edit .cl-link {
+  min-height: 44px;
+}
+.cl-sv-sheet .cl-rb-kinds__list {
+  margin: 0 -10px 10px;
+}
+/* no photo: said plainly, where the photo would be */
+.cl-sv-sheet__nophoto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 22px 20px 16px;
+  background: var(--sv-panel);
+  font-family: var(--font-sans);
+  color: var(--sv-ink);
+}
+/* add a photo: a bold word over a hidden file input */
+.cl-sv-addphoto {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cl-sv-addphoto__label {
+  white-space: nowrap;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sv-ink);
+}
+.cl-sv-addphoto__label:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-sv-addphoto__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* a comparison photo, tapped: large where it is, the full width of the panel */
+.cl-cmp__cell--big {
+  grid-column: 1 / -1;
+}
+.cl-cmp__cell--big .cl-cmp__photo {
+  aspect-ratio: auto;
+  cursor: zoom-out;
+}
+.cl-cmp__cell--big .cl-cmp__photo img {
+  height: auto;
+}
+
+/* ---- faces: a rider who keeps their name off ---- */
+:root .cl-face.cl-face--hidden {
+  background: var(--gram-1);
+  color: var(--stop-100);
+}
+/* the dark plate's greys are the faces' own blues: the darkest stop, which no face wears */
+[data-theme='dark'] .cl-face.cl-face--hidden {
+  background: var(--stop-0);
+  color: var(--stop-80);
+}
+.cl-face__anon {
+  width: 70%;
+  height: 70%;
+}
+.cl-face__anon circle,
+.cl-face__anon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.cl-rp-letters .cl-rp-letter:last-child {
+  margin-bottom: 0;
+}
+/* whose photo, and the day they took it, on two lines so neither is cut */
+.cl-cmp__whotext {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cl-m .cl-cmp__who {
+  align-items: flex-start;
+}
+
+/* ---- round 2 (dec 14, anqi): one tap to the city, a simpler tab, smaller icons, points ---- */
+
+/* the one filled button: send every new report to the city's dashboard */
+.cl-m .cl-rp-go {
+  width: 100%;
+  margin: 0;
+}
+.cl-m .cl-rp-go:disabled {
+  background: var(--sv-page);
+  color: var(--sv-label);
+  cursor: default;
+}
+/* who gets it, in one short line under the button */
+.cl-m .cl-rp-one .cl-rp-to,
+.cl-m .cl-rp-ways .cl-rp-to {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sv-label);
+}
+.cl-rp-one .cl-sv-saved {
+  margin: 0 0 10px;
+}
+/* the quiet ways, as bold words in a row: choose which · write an email · add one by hand */
+.cl-rp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 4px 0 -8px;
+}
+.cl-m .cl-rp-links .cl-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* sent: what went, with its undo, then the points */
+.cl-rp-sent {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--sv-ink);
+}
+.cl-m .cl-rp-sent .cl-link,
+.cl-m .cl-rp-pts .cl-link,
+.cl-m .cl-rp-one .cl-rp-fine .cl-link,
+.cl-m .cl-rp-sends .cl-sv-listhead .cl-link {
+  position: relative;
+  padding: 13px 6px;
+  margin: -13px -6px;
+}
+.cl-m .cl-rp-sent .cl-link {
+  font-size: 15px;
+}
+.cl-rp-one .cl-rp-fine {
+  margin: 12px 0 0;
+}
+.cl-rp-one .cl-rp-to + .cl-rp-fine {
+  margin-top: 2px;
+}
+/* the choice, folded away until asked for */
+.cl-rp-choose {
+  margin-top: 10px;
+}
+.cl-m .cl-rp-choose .cl-sv-hz--choose {
+  gap: 10px;
+}
+
+/* points toward the next medal (points.ts, shared with the me tab's medal wall) */
+.cl-rp-pts {
+  margin: 14px 0 0;
+}
+.cl-rp-pts__bar {
+  position: relative;
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  background: var(--sv-fill);
+}
+.cl-rp-pts__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--sv-accent-line);
+}
+.cl-rp-pts__line {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sv-ink);
+}
+.cl-rp-pts__plus {
+  color: var(--sv-accent-line);
+}
+.cl-rp-pts__more {
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+}
+.cl-m .cl-rp-pts .cl-rp-pts__go {
+  font-size: 13px;
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--sv-accent-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* in the header: the bar with its link, then one compact line, under the counts */
+.cl-rp-pts--compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  margin-top: 8px;
+}
+.cl-rp-pts--compact .cl-rp-pts__line {
+  grid-column: 1 / -1;
+}
+.cl-rp-pts--compact .cl-rp-pts__bar {
+  height: 4px;
+}
+.cl-rp-pts--compact .cl-rp-pts__line {
+  margin-top: 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--sv-label);
+}
+.cl-rp-pts--compact .cl-rp-pts__line b {
+  color: var(--sv-ink);
+}
+.cl-m .cl-rp-pts--compact .cl-rp-pts__go {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* a report's row: its kind as a 28px drawing, not a 64px tile (dec 14, anqi: too big) */
+.cl-m .cl-rp-row .cl-sv-hz__open {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  min-height: 44px;
+}
+.cl-rp-kind {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--sv-fill);
+  color: var(--sv-ink);
+}
+.cl-m .cl-rp-kind .cl-m-pict {
+  width: 20px;
+  height: 20px;
+}
+.cl-rp-kind--new {
+  background: color-mix(in srgb, var(--sv-new) 72%, transparent); /* brand-ok: anqi's call dec 13, the see-through yellow of the new pins */
+  color: var(--ink);
+}
+.cl-rp-kind--sent {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+.cl-rp-kind--theirs {
+  color: var(--sv-label);
+}
+
+/* your sends and the city's answers: the same 28px for their drawings */
+.cl-m .cl-sv-send {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  min-height: 44px;
+}
+.cl-m .cl-sv-send__icon {
+  width: 28px;
+  height: 28px;
+}
+.cl-m .cl-sv-send__icon svg {
+  width: 17px;
+  height: 17px;
+}
+.cl-m .cl-cf__row {
+  grid-template-columns: 28px minmax(0, 1fr);
+}
+.cl-m .cl-cf__mark {
+  width: 28px;
+  height: 28px;
+}
+.cl-rp-sends .cl-sv-listhead {
+  margin-bottom: 2px;
+}
+
+/* reporting from a ride: the frame a little smaller, and a row with no frame shows its kind
+   as the same 28px drawing as everywhere */
+.cl-m .cl-rb-pic {
+  width: 48px;
+  height: 48px;
+}
+.cl-m .cl-rb-pic:has(.cl-rb-picto) {
+  width: 28px;
+  height: 28px;
+  margin: 8px 10px 0;
+}
+.cl-m .cl-rb-picto .cl-m-pict {
+  width: 20px;
+  height: 20px;
+}
+.cl-m .cl-rb-row .cl-sv-hz__box {
+  margin-top: 2px;
+}

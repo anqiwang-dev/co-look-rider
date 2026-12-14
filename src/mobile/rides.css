@@ -1,0 +1,3199 @@
+/* the rides section after strava's activity screens (anqi's call, nov 27), in co-look's
+   purple and its six stops. strava's white blocks on a grey page become the plate's own
+   ground on a slightly darker page, and its orange becomes the purple. square corners, no
+   lines between things, no shadows: the blocks are told apart by the page between them. */
+
+.cl-sv {
+  --sv-page: var(--gram-3);
+  --sv-panel: var(--stop-100);
+  --sv-ink: var(--stop-0);
+  --sv-label: var(--inspector-ink-muted);
+  --sv-accent: var(--stop-40);
+  --sv-accent-line: var(--stop-40);
+  --sv-on-accent: var(--stop-100);
+  --sv-fill: var(--gram-3);
+  --sv-grid: var(--gram-2);
+  --sv-bar: var(--stop-80);
+  /* a report not yet sent, in fluorescent yellow (anqi's call, nov 29): the one colour
+     outside the six stops, for new things only. it always carries ink on it */
+  --sv-new: #eaff1f; /* brand-ok: anqi's call nov 29, new reports in fluorescent yellow */
+  --sv-on-new: var(--stop-0);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100vh;
+  padding-bottom: 8px;
+  background: var(--sv-page);
+}
+[data-theme='dark'] .cl-sv {
+  --sv-page: var(--stop-0);
+  --sv-panel: var(--stop-20);
+  --sv-ink: var(--stop-100);
+  --sv-label: var(--stop-80);
+  --sv-accent: var(--stop-60);
+  --sv-accent-line: var(--stop-80);
+  --sv-on-accent: var(--stop-100);
+  --sv-fill: var(--stop-40);
+  --sv-grid: var(--stop-40);
+  --sv-bar: var(--stop-40);
+}
+
+/* the section you are in, in the purple, as strava marks its own in orange */
+.cl-m-nav__item--on {
+  color: var(--stop-40);
+}
+[data-theme='dark'] .cl-m-nav__item--on {
+  color: var(--stop-80);
+}
+
+/* ---- blocks ---- */
+
+.cl-sv-panel {
+  padding: 16px 20px;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+}
+.cl-sv-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 400;
+  color: var(--sv-label);
+}
+.cl-sv-accent {
+  color: var(--sv-accent-line);
+}
+.cl-sv-title {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--sv-ink);
+}
+.cl-sv-sub {
+  margin: -8px 0 12px;
+}
+.cl-sv-h2 {
+  margin: 0 0 10px;
+  color: var(--sv-ink);
+}
+.cl-sv-links {
+  margin: 12px 0 0;
+}
+.cl-sv-links--center {
+  text-align: center;
+}
+
+/* you, and when */
+.cl-sv-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.cl-sv-who__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cl-sv-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-accent);
+}
+
+/* the figures: a small grey name over a large value, as strava sets them */
+.cl-sv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+.cl-sv-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cl-sv-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-sv-stat__v {
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sv-ink);
+}
+.cl-sv-stat__v--accent {
+  color: var(--sv-accent-line);
+}
+
+/* ---- the map at the top of a ride ---- */
+
+.cl-sv-map__wrap {
+  position: relative;
+}
+.cl-sv-map,
+.cl-sv-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--map-ground);
+}
+.cl-sv-plate {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cl-sv-route-case {
+  fill: none;
+  stroke: var(--map-ground);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cl-sv-route {
+  fill: none;
+  stroke: var(--sv-accent-line);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cl-sv-start {
+  fill: var(--map-ground);
+  stroke: var(--sv-accent-line);
+  stroke-width: 2.5px;
+}
+.cl-sv-end {
+  fill: var(--sv-accent-line);
+  stroke: var(--map-ground);
+  stroke-width: 2px;
+}
+.cl-sv-map__credit {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  color: var(--ink-muted);
+}
+.cl-sv-back {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* every other moment: a small mark on the line */
+.cl-sv-mark {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.cl-sv-mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-ink);
+}
+
+/* the second the charts are on */
+.cl-sv-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: var(--radius-marker);
+  background: var(--map-ground);
+  pointer-events: none;
+}
+.cl-sv-dot::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-ink);
+}
+
+/* your flags: the camera's frame where it happened, as strava pins a photo */
+.cl-sv-photo {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+.cl-sv-photo::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-accent-line);
+}
+.cl-sv-photo__frame {
+  position: absolute;
+  left: 8px;
+  top: -25px;
+  display: block;
+  width: 50px;
+  height: 50px;
+  padding: 3px;
+  box-sizing: border-box;
+  background: var(--sv-panel);
+}
+.cl-sv-photo--left .cl-sv-photo__frame {
+  left: -58px;
+}
+.cl-sv-photo__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- the analysis ---- */
+
+.cl-sv-charts {
+  position: relative;
+}
+.cl-sv-readout {
+  min-height: 16px;
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sv-ink);
+}
+.cl-sv-chart {
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cl-sv-chart__title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--sv-ink);
+}
+.cl-sv-chart__scale {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  fill: var(--sv-label);
+}
+.cl-sv-chart__grid {
+  stroke: var(--sv-grid);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.cl-sv-chart__base {
+  stroke: var(--sv-grid);
+  stroke-width: 1;
+}
+.cl-sv-chart__area {
+  fill: var(--sv-fill);
+}
+.cl-sv-chart__line {
+  fill: none;
+  stroke: var(--sv-accent-line);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.cl-sv-chart__avg {
+  stroke: var(--sv-label);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.cl-sv-chart__bar {
+  fill: var(--sv-bar);
+}
+.cl-sv-chart__bar--close {
+  fill: var(--sv-accent-line);
+}
+.cl-sv-chart__flag {
+  stroke: var(--sv-accent-line);
+  stroke-width: 1.2;
+}
+.cl-sv-chart__flaghead {
+  fill: var(--sv-accent-line);
+}
+.cl-sv-chart__now {
+  stroke: var(--sv-ink);
+  stroke-width: 1;
+}
+.cl-sv-chart__nowdot {
+  fill: var(--sv-ink);
+}
+
+/* ---- the moments, as strava lists segments ---- */
+
+.cl-sv-listhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.cl-sv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cl-sv-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.cl-sv-row__pic {
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--sv-fill);
+}
+.cl-sv-row__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cl-sv-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cl-sv-row__read {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 700;
+  color: var(--sv-ink);
+}
+.cl-sv-row__fig {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.cl-sv-row__n {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--sv-ink);
+}
+.cl-sv-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 5px;
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 700;
+}
+
+/* the way to the city: the one filled button on the page */
+.cl-sv-cta {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---- the list of rides ---- */
+
+.cl-sv-card {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.cl-sv-card__map {
+  display: block;
+  margin: 14px -20px 0;
+}
+.cl-sv-card__foot {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--sv-label);
+}
+
+.cl-sv-back svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+.cl-sv-back:focus-visible,
+.cl-sv-card:focus-visible,
+.cl-sv-row:focus-visible,
+.cl-sv-cta:focus-visible,
+.cl-sv-photo:focus-visible,
+.cl-sv-mark:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- shared by the report tab, its two ways to the city, the forms and the street ---- */
+
+.cl-sv-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cl-sv-grid--gap {
+  margin-top: 14px;
+}
+.cl-sv-stat__v--wrap {
+  overflow: visible;
+  font-size: 13px;
+  line-height: 17px;
+  white-space: normal;
+}
+.cl-sv-links--split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.cl-sv-cta + .cl-sv-cta {
+  margin-top: 8px;
+}
+.cl-sv-cta--quiet {
+  background: var(--sv-page);
+  color: var(--sv-accent-line);
+}
+.cl-sv-cta--half {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: 0 12px;
+}
+.cl-sv-cta:disabled {
+  cursor: default;
+}
+
+/* the three steps: the one you are on in the purple, the ones done ticked off in it */
+.cl-sv-steps {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-sv-steps__s {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--sv-label);
+}
+.cl-sv-steps__n {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  background: var(--sv-page);
+  color: var(--sv-label);
+  font-weight: 700;
+}
+.cl-sv-steps__s--on {
+  font-weight: 700;
+  color: var(--sv-ink);
+}
+.cl-sv-steps__s--on .cl-sv-steps__n {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+.cl-sv-steps__s--done {
+  color: var(--sv-accent-line);
+}
+.cl-sv-steps__s--done .cl-sv-steps__n {
+  color: var(--sv-accent-line);
+}
+
+/* the map block: which reports to show, the map, the key */
+.cl-sv-mapblock {
+  background: var(--sv-panel);
+}
+.cl-sv-kinds {
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 12px 20px 10px;
+}
+.cl-sv-kind {
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sv-label);
+  cursor: pointer;
+}
+.cl-sv-kind__n {
+  font-weight: 700;
+}
+.cl-sv-kind--on {
+  font-weight: 700;
+  color: var(--sv-accent-line);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.cl-sv-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 10px 20px 14px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--sv-label);
+}
+.cl-sv-key__i {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cl-sv-key__dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-marker);
+}
+.cl-sv-key__dot--mine {
+  background: var(--m3-route, var(--sv-accent-line));
+}
+.cl-sv-key__dot--sent {
+  background: var(--sv-panel);
+}
+.cl-sv-key__dot--sent::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--radius-marker);
+  background: var(--m3-route, var(--sv-accent-line));
+}
+.cl-sv-key__dot--theirs {
+  background: var(--sv-ink);
+}
+.cl-sv-key__dot--new {
+  background: var(--sv-ink);
+}
+.cl-sv-key__dot--new::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-new);
+}
+/* other riders' pins are rings in ink: the same here */
+.cl-sv-key__dot--theirs::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-panel);
+}
+
+/* a report in a list: its street, with its drawing on it, then what, where, how many */
+.cl-sv-hz {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cl-sv-hz__open {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--font-sans);
+  color: var(--sv-ink);
+  cursor: pointer;
+}
+span.cl-sv-hz__open {
+  cursor: default;
+}
+.cl-sv-hz__pic {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  background: var(--sv-fill);
+}
+.cl-sv-hz__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the drawing the pin wears, in the corner of its street */
+.cl-sv-hz__picto {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 22px;
+  background: var(--sv-accent);
+}
+.cl-sv-hz__picto .cl-m-pict {
+  width: 24px;
+  height: 18px;
+  color: var(--sv-on-accent);
+}
+.cl-sv-hz__picto--new {
+  background: var(--sv-new);
+}
+.cl-sv-hz__picto--new .cl-m-pict {
+  color: var(--sv-on-new);
+}
+.cl-sv-hz__picto--sent {
+  background: var(--sv-panel);
+}
+.cl-sv-hz__picto--sent .cl-m-pict {
+  color: var(--sv-accent-line);
+}
+.cl-sv-hz__picto--theirs {
+  background: var(--sv-panel);
+}
+.cl-sv-hz__picto--theirs .cl-m-pict {
+  color: var(--sv-label);
+}
+/* a 44px target round a 26px box (dec 13 walk: unticked, the box was the row's own grey
+   and vanished). the box is the panel's colour with an edge in the label grey, so it shows
+   on any row; ticked, it fills in the purple */
+.cl-sv-hz__box {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+.cl-sv-hz__box::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  background: var(--sv-panel);
+  outline: 2px solid var(--sv-label);
+  outline-offset: -2px;
+}
+.cl-sv-hz__box:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+.cl-sv-hz__box svg {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--sv-on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cl-sv-hz__box--on::before {
+  background: var(--sv-accent);
+  outline-color: var(--sv-accent);
+}
+.cl-sv-hz--chosen .cl-sv-row__read {
+  color: var(--sv-accent-line);
+}
+/* pushed: the rows leave one after another, so the set visibly goes */
+.cl-sv-hz--leaving {
+  animation: cl-sv-leave 0.5s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes cl-sv-leave {
+  to {
+    transform: translate(110%, -24px);
+  }
+}
+.cl-sv-checkrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+.cl-sv-checkrow > .cl-sv-hz {
+  flex: 1;
+  min-width: 0;
+}
+
+/* the bar that appears once something is chosen */
+.cl-sv-sendbar {
+  position: sticky;
+  bottom: calc(52px + env(safe-area-inset-bottom));
+  z-index: 20;
+  padding: 10px 20px 12px;
+  background: var(--sv-panel);
+}
+.cl-sv-sendbar__n {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sv-ink);
+}
+.cl-sv-sendbar__ways {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+.cl-sv-sendbar__ways .cl-sv-cta + .cl-sv-cta {
+  margin-top: 0;
+}
+
+.cl-sv-waiting {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.cl-sv-waiting__draw .cl-w__draw {
+  width: 92px;
+  height: auto;
+}
+
+/* ---- tapping a pin: the street it was, and everything known about it ---- */
+
+.cl-sv-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow-y: auto;
+  background: var(--sv-page, var(--gram-3));
+}
+[data-theme='dark'] .cl-sv-sheet {
+  background: var(--stop-0);
+}
+.cl-sv-sheet__in {
+  max-width: 480px;
+  min-height: 100%;
+  margin: 0 auto;
+  /* room for the four tabs, which stay over the sheet (dec 13 walk: 24px left the last links under them) */
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+.cl-sv-sheet__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: calc(12px + env(safe-area-inset-top)) 20px 10px;
+  background: var(--sv-panel);
+}
+.cl-sv-sheet__close {
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sv-ink);
+  cursor: pointer;
+}
+.cl-sv-sheet__photo {
+  background: var(--stop-0);
+}
+.cl-sv-sheet__photo img {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  object-fit: cover;
+}
+.cl-sv-sheet__note {
+  margin: -8px 0 0;
+  padding: 6px 20px 8px;
+  background: var(--sv-panel);
+  color: var(--sv-label);
+}
+.cl-sv-sheet__picto {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 36px;
+  background: var(--sv-accent);
+}
+.cl-sv-sheet__picto .cl-m-pict {
+  width: 36px;
+  height: 27px;
+  color: var(--sv-on-accent);
+}
+.cl-sv-sheet__picto--theirs {
+  background: var(--sv-page);
+}
+.cl-sv-sheet__picto--theirs .cl-m-pict {
+  color: var(--sv-label);
+}
+.cl-sv-sheet__read {
+  margin: 12px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sv-ink);
+}
+.cl-sv-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.cl-sv-strip__f {
+  display: block;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-fill);
+  cursor: pointer;
+}
+.cl-sv-strip__f img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cl-sv-strip__f--on {
+  outline: 3px solid var(--sv-accent-line);
+  outline-offset: -3px;
+}
+
+/* where a report is at the city: a line of points, the reached ones in the purple */
+.cl-sv-track {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-sv-track__s {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sv-label);
+}
+.cl-sv-track__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-page);
+}
+.cl-sv-track__s--done {
+  color: var(--sv-ink);
+}
+.cl-sv-track__s--done .cl-sv-track__dot {
+  background: var(--sv-accent-line);
+}
+.cl-sv-track__s--on {
+  font-weight: 700;
+}
+
+/* ---- the two ways to the city ---- */
+
+.cl-sv--flow,
+.cl-sv--form {
+  padding-bottom: 24px;
+}
+.cl-sv-flowback {
+  margin: 0 0 8px;
+}
+.cl-sv-head .cl-sv-steps {
+  margin-bottom: 10px;
+}
+.cl-sv-preview {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px;
+  background: var(--sv-page);
+}
+.cl-sv-preview img {
+  display: block;
+  width: 96px;
+  height: 120px;
+  object-fit: cover;
+}
+.cl-sv-preview__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-sans);
+  color: var(--sv-ink);
+}
+
+/* the letter, set as a letter */
+.cl-sv-letter {
+  padding: 16px 16px 12px;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+}
+.cl-sv-letter__head {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.cl-sv-letter__to {
+  color: var(--sv-label);
+}
+.cl-sv-letter__subj {
+  font-weight: 700;
+}
+.cl-sv-letter__body {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 19px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cl-sv-letter__frames {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+.cl-sv-letter__frames img {
+  display: block;
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+}
+
+/* sending the letter: it folds in thirds, the envelope closes over it, it flies off */
+.cl-sv-fold {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--sv-page, var(--gram-3));
+  perspective: 900px;
+}
+[data-theme='dark'] .cl-sv-fold {
+  background: var(--stop-0);
+}
+.cl-sv-fold__stage {
+  position: relative;
+  width: 240px;
+  height: 330px;
+  transform-style: preserve-3d;
+}
+.cl-sv-fold__sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+}
+.cl-sv-fold__third {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px 18px;
+  background: var(--stop-100);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.3, 1);
+}
+/* the back of the paper is blank: the writing turns away as a third folds over */
+.cl-sv-fold__third > * {
+  backface-visibility: hidden;
+}
+.cl-sv-fold__third--top {
+  z-index: 2;
+}
+.cl-sv-fold__third--bottom {
+  z-index: 1;
+  transition-delay: 0.22s;
+}
+.cl-sv-fold__third--top {
+  transform-origin: 50% 100%;
+}
+.cl-sv-fold__third--bottom {
+  transform-origin: 50% 0;
+}
+.cl-sv-fold__line {
+  display: block;
+  height: 5px;
+  background: var(--gram-2);
+}
+.cl-sv-fold__line--strong {
+  height: auto;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  color: var(--stop-0);
+}
+.cl-sv-fold__line--short {
+  width: 60%;
+}
+.cl-sv-fold__stage--fold .cl-sv-fold__third--top,
+.cl-sv-fold__stage--seal .cl-sv-fold__third--top,
+.cl-sv-fold__stage--fly .cl-sv-fold__third--top {
+  transform: rotateX(-178deg);
+}
+.cl-sv-fold__stage--fold .cl-sv-fold__third--bottom,
+.cl-sv-fold__stage--seal .cl-sv-fold__third--bottom,
+.cl-sv-fold__stage--fly .cl-sv-fold__third--bottom {
+  transform: rotateX(178deg);
+}
+.cl-sv-fold__env {
+  position: absolute;
+  left: 0;
+  top: 90px;
+  width: 240px;
+  height: 150px;
+  visibility: hidden;
+}
+.cl-sv-fold__body {
+  fill: var(--stop-100);
+  stroke: var(--stop-40);
+  stroke-width: 2.5;
+}
+.cl-sv-fold__seam {
+  fill: none;
+  stroke: var(--stop-40);
+  stroke-width: 2;
+}
+.cl-sv-fold__flap {
+  fill: var(--stop-100);
+  stroke: var(--stop-40);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transform-origin: 50% 0;
+  transform-box: view-box;
+  transform: scaleY(-1);
+  transition: transform 0.45s ease-in;
+}
+.cl-sv-fold__stage--seal .cl-sv-fold__env,
+.cl-sv-fold__stage--fly .cl-sv-fold__env {
+  visibility: visible;
+}
+.cl-sv-fold__stage--seal .cl-sv-fold__sheet,
+.cl-sv-fold__stage--fly .cl-sv-fold__sheet {
+  visibility: hidden;
+}
+.cl-sv-fold__stage--seal .cl-sv-fold__flap,
+.cl-sv-fold__stage--fly .cl-sv-fold__flap {
+  transform: scaleY(1);
+}
+.cl-sv-fold__stage--fly {
+  animation: cl-sv-fly 0.7s cubic-bezier(0.55, 0, 0.8, 0.2) forwards;
+}
+@keyframes cl-sv-fly {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translate(-10px, 14px) rotate(4deg);
+  }
+  100% {
+    transform: translate(140vw, -90vh) rotate(-26deg) scale(0.5);
+  }
+}
+.cl-sv-fold__say {
+  min-height: 15px;
+}
+
+/* ---- the report forms and the flag queue on the same page ---- */
+
+.cl-sv--form > .cl-m-pad,
+.cl-sv--form > .cl-m-back,
+.cl-sv--form > .cl-m-flags {
+  margin: 0;
+  background: var(--sv-panel);
+}
+.cl-sv--form > .cl-m-back {
+  padding-top: 14px;
+}
+.cl-sv--form > .cl-m-back + .cl-m-pad {
+  margin-top: -8px;
+  padding-bottom: 16px;
+}
+.cl-sv--form > .cl-m-pad:not(.cl-m-back + .cl-m-pad) {
+  padding-top: 4px;
+  padding-bottom: 16px;
+}
+.cl-sv-savebar {
+  margin-top: 0;
+  background: var(--sv-panel);
+}
+
+/* ---- the street ---- */
+
+.cl-sv--street {
+  min-height: 0;
+  padding-bottom: 0;
+}
+.cl-sv-street__fine {
+  margin-top: 12px;
+}
+
+/* ---- the report tab as your record: what you sent, climbing, and every send kept ---- */
+
+.cl-sv-stat__v--big {
+  font-size: 24px;
+  line-height: 28px;
+}
+.cl-sv-saved {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+}
+.cl-sv-climb {
+  margin-top: 16px;
+}
+.cl-sv-climb__title {
+  margin: 0 0 4px;
+}
+.cl-sv-climb svg {
+  display: block;
+  overflow: visible;
+}
+.cl-sv-climb__line {
+  fill: none;
+  stroke: var(--sv-accent-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.cl-sv-climb__dot {
+  fill: var(--sv-accent-line);
+}
+.cl-sv-climb__n {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--sv-accent-line);
+}
+.cl-sv-mapnote {
+  margin: 0;
+  padding: 12px 20px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sv-ink);
+}
+.cl-sv-list--gap {
+  margin-top: 12px;
+}
+.cl-sv-bikes .cl-m-block {
+  margin-top: 0;
+}
+
+/* your sends, listed as a chat list lists its conversations: when, then a short title */
+.cl-sv-sends {
+  display: flex;
+  flex-direction: column;
+}
+.cl-sv-sends__when {
+  margin: 10px 0 4px;
+  font-weight: 700;
+}
+.cl-sv-send {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--font-sans);
+  color: var(--sv-ink);
+  cursor: pointer;
+}
+.cl-sv-send:hover .cl-sv-send__title {
+  color: var(--sv-accent-line);
+}
+.cl-sv-send__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--sv-accent);
+}
+.cl-sv-send__icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--sv-on-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cl-sv-send__icon--letter {
+  background: var(--sv-page);
+}
+.cl-sv-send__icon--letter svg {
+  stroke: var(--sv-accent-line);
+}
+.cl-sv-send__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-sv-send__title {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cl-sv-send__line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cl-sv-send__date {
+  align-self: start;
+  padding-top: 2px;
+  text-align: right;
+  white-space: nowrap;
+}
+.cl-sv-send:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- the community map: everyone's sends, sorted by kind ---- */
+
+.cl-sv-kindrow {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 20px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cl-sv-kindrow::-webkit-scrollbar {
+  display: none;
+}
+.cl-sv-kindpick {
+  display: grid;
+  flex: none;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-page);
+  font-family: var(--font-sans);
+  color: var(--sv-ink);
+  cursor: pointer;
+}
+.cl-sv-kindpick .cl-m-pict {
+  grid-row: span 2;
+  width: 30px;
+  height: 22px;
+  color: var(--sv-ink);
+}
+.cl-sv-kindpick__n {
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 700;
+}
+.cl-sv-kindpick__l {
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--sv-label);
+}
+.cl-sv-kindpick--on {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+.cl-sv-kindpick--on .cl-m-pict,
+.cl-sv-kindpick--on .cl-sv-kindpick__l {
+  color: var(--sv-on-accent);
+}
+.cl-sv-kindpick:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-sv-key__dot--theirs {
+  background: var(--sv-ink);
+}
+.cl-sv-key__dot--new {
+  background: var(--sv-ink);
+}
+.cl-sv-key__dot--new::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-new);
+}
+.cl-sv-community__fine {
+  margin-top: 12px;
+}
+
+/* ---- what the camera saw, in two dimensions ---- */
+
+.cl-sv-street {
+  justify-content: flex-start;
+  gap: 8px;
+  background: var(--gram-3);
+}
+[data-theme='dark'] .cl-sv-street {
+  background: var(--stop-0);
+}
+.cl-sv-street > .cl-m-seen-moment__top {
+  padding: 0 20px;
+}
+.cl-sv-2d {
+  padding-top: 12px;
+}
+.cl-sv-2d__cap {
+  margin: 0 0 8px;
+}
+.cl-sv-2d__cap b {
+  color: var(--sv-ink);
+}
+.cl-sv-shot {
+  position: relative;
+  margin: 0 -20px;
+  background: var(--stop-0);
+}
+.cl-sv-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cl-sv-shot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cl-sv-box__case {
+  fill: none;
+  stroke: var(--stop-100);
+  stroke-width: 11;
+}
+.cl-sv-box__line {
+  fill: none;
+  stroke: var(--stop-40);
+  stroke-width: 6;
+}
+.cl-sv-box--near .cl-sv-box__line {
+  stroke: var(--stop-20);
+  stroke-width: 9;
+}
+.cl-sv-box__tag {
+  fill: var(--stop-40);
+}
+.cl-sv-box--near .cl-sv-box__tag {
+  fill: var(--stop-20);
+}
+.cl-sv-box__text {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  font-weight: 700;
+  fill: var(--stop-100);
+}
+.cl-sv-above svg {
+  display: block;
+  background: var(--sv-panel);
+}
+.cl-sv-above__fov {
+  fill: var(--sv-fill);
+}
+.cl-sv-above__ring {
+  fill: none;
+  stroke: var(--sv-grid);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.cl-sv-above__pt {
+  fill: var(--sv-label);
+}
+.cl-sv-above__pt--close {
+  fill: var(--sv-accent-line);
+}
+.cl-sv-above__thing {
+  fill: none;
+  stroke: var(--sv-ink);
+  stroke-width: 1.6;
+}
+.cl-sv-above__label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--sv-ink);
+}
+.cl-sv-above__near {
+  stroke: var(--sv-accent-line);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.cl-sv-above__nearlabel {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--sv-accent-line);
+}
+.cl-sv-above__me path {
+  fill: none;
+  stroke: var(--sv-accent-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.cl-sv-above__me circle {
+  fill: var(--sv-accent-line);
+}
+.cl-sv-above__key {
+  margin: 8px 0 0;
+}
+.cl-sv-street > * {
+  flex-shrink: 0;
+}
+
+/* ---- the callouts on a ride's map: the camera's frame in a purple box, a tail to the point ---- */
+
+.cl-sv-bub {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 1;
+}
+span.cl-sv-bub {
+  cursor: inherit;
+}
+.cl-sv-bub__box {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 56px;
+  height: 44px;
+  padding: 2px;
+  overflow: hidden;
+  box-sizing: border-box;
+  appearance: none;
+  border: 0;
+  background: var(--sv-accent);
+  cursor: pointer;
+  /* a speech bubble with the photo in it (anqi's call, nov 29): the one rounded box */
+  border-radius: 12px; /* brand-ok: anqi's call nov 29, photo callouts are speech bubbles */
+}
+.cl-sv-bub__box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px; /* brand-ok: the photo inside the speech bubble */
+}
+.cl-sv-bub__box:hover,
+.cl-sv-bub__box:focus-visible {
+  background: var(--sv-ink);
+  outline: none;
+}
+/* the tails, one layer under the bubbles, each a wedge from a bubble to its point */
+.cl-sv-tails {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.cl-sv-tail {
+  fill: var(--sv-accent);
+}
+.cl-sv-bub__dot {
+  position: absolute;
+  z-index: 3;
+  margin: -4px 0 0 -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-accent-line);
+}
+.cl-sv-bub:focus-visible {
+  outline: none;
+}
+
+/* ---- pills (anqi's call, nov 29): small filled labels that sort what a moment is, and pick
+   which moments a list shows. square, filled, no borders, in the six stops ---- */
+.cl-st-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.cl-st-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+}
+.cl-st-pill--ink {
+  background: var(--sv-ink);
+  color: var(--sv-panel);
+}
+.cl-st-pill--accent {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+/* how sure: by weight, never by hue */
+.cl-st-pill--unsure {
+  font-weight: 400;
+  color: var(--sv-label);
+}
+
+.cl-st-pills--pick {
+  margin: 4px 0 12px;
+}
+button.cl-st-pill {
+  appearance: none;
+  border: 0;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+button.cl-st-pill--on {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+button.cl-st-pill:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-st-pill__n {
+  margin-left: 5px;
+  font-weight: 400;
+}
+.cl-sv-row .cl-st-pill {
+  margin-right: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+/* a ride without the camera: one line under its map */
+.cl-sv-nocam {
+  margin: -8px 0 0;
+  padding: 8px 20px 10px;
+  background: var(--sv-panel);
+  color: var(--sv-label);
+}
+
+/* the report tab's top (anqi's call, nov 29): the count, the big map, and the two ways out
+   in the same weight, one under the other */
+.cl-rp-n {
+  color: var(--sv-ink);
+}
+.cl-rp-board .cl-fm__map {
+  height: 46vh;
+  min-height: 300px;
+}
+.cl-rp-ways {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cl-rp-ways .cl-sv-saved {
+  margin: 0 0 4px;
+}
+.cl-rp-way {
+  width: 100%;
+  margin: 0;
+}
+.cl-rp-way:disabled {
+  background: var(--sv-page);
+  color: var(--sv-label);
+  cursor: default;
+}
+.cl-rp-fine {
+  margin: 4px 0 0;
+}
+
+/* ---- reporting from a ride on one screen (ReportBatch.tsx, anqi's call, nov 29) ---- */
+.cl-rb-head .cl-sv-title {
+  margin-top: 2px;
+}
+.cl-rb-back {
+  margin: 0 0 6px;
+}
+.cl-rb-how {
+  margin: 8px 0 0;
+}
+.cl-rb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cl-rb-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: var(--sv-page);
+}
+.cl-rb-row--sel {
+  outline: 2px solid var(--sv-accent-line);
+  outline-offset: -2px;
+}
+.cl-rb-row--off .cl-rb-pic,
+.cl-rb-row--off .cl-rb-why {
+  filter: grayscale(1);
+  color: var(--sv-label);
+}
+.cl-rb-row .cl-sv-hz__box {
+  margin-top: 14px;
+}
+.cl-rb-pic {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  background: var(--sv-panel);
+}
+.cl-rb-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cl-rb-picto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--sv-ink);
+}
+.cl-rb-picto .cl-m-pict {
+  width: 44px;
+  height: auto;
+}
+.cl-rb-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+/* the kind, as a list to pick from (anqi's call, nov 29), with a small drawn caret */
+.cl-rb-kind {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+}
+.cl-rb-kind select {
+  appearance: none;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 26px 5px 9px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-rb-kind--empty select {
+  background: var(--sv-new);
+  color: var(--sv-on-new);
+}
+.cl-rb-kind::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  width: 8px;
+  height: 5px;
+  margin-top: -2px;
+  background: var(--sv-on-accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+.cl-rb-kind--empty::after {
+  background: var(--sv-on-new);
+}
+.cl-rb-kind select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-rb-where {
+  overflow-wrap: anywhere;
+}
+.cl-rb-tags {
+  display: flex;
+  gap: 6px;
+}
+.cl-rb-why {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--sv-ink);
+}
+.cl-rb-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cl-rb-note {
+  margin: 0;
+}
+
+/* ---- me, the fourth tab (MePage.tsx, anqi's call, nov 29: after strava's "you") ---- */
+.cl-me-name {
+  font-size: 17px;
+}
+.cl-me-unit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-me-unit__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cl-me-go {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+}
+.cl-me-unit:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* the settings as strava lists them: a label, then what it is; the page shows between rows */
+.cl-me-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -20px;
+  background: var(--sv-page);
+}
+.cl-me-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 10px 20px;
+  background: var(--sv-panel);
+}
+.cl-me-row__k {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--sv-ink);
+}
+.cl-me-row__v {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sv-ink);
+  text-align: right;
+}
+/* a place you follow: the street, the kind, where the city is */
+button.cl-me-follow {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+button.cl-me-follow:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.cl-me-follow__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-me-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 12px;
+}
+.cl-me-line {
+  display: block;
+}
+.cl-me-note {
+  margin: 0 0 4px;
+}
+.cl-me-clear {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--sv-page);
+}
+.cl-me-clear .cl-sv-label {
+  margin: 0;
+}
+.cl-me-about {
+  margin: 14px 0 0;
+}
+
+/* ---- medals on the me tab (Medals.tsx, anqi's call, nov 29) ---- */
+.cl-md-sub {
+  margin: 0 0 12px;
+}
+.cl-md-n {
+  color: var(--sv-ink);
+}
+.cl-md-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.cl-md-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px 12px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.cl-md-cell:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* not yet earned: the medal in grey until it is */
+.cl-md-cell--locked .cl-md-art {
+  filter: grayscale(1);
+}
+.cl-md-name {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.cl-md-when {
+  font-size: 11px;
+  text-align: center;
+}
+.cl-md-open {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: var(--sv-page);
+}
+.cl-md-open__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.cl-md-how {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sv-ink);
+}
+
+/* ---- the community map (CrowdMap.tsx, MapPage.tsx, anqi's call, nov 29): a real map to
+   drag and pinch, everyone's reports as coloured dots that merge where they crowd ---- */
+.cl-crowd__block {
+  padding: 0;
+}
+/* the halftone field (dec 13): one canvas over the plate, drawn by CrowdMap's Bloom */
+.cl-crowd__bloom {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.cl-crowd__dots {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.cl-crowd__dot circle {
+  fill: var(--fam-mark, var(--ink));
+  stroke: var(--map-ground);
+  stroke-width: 1.5;
+}
+.cl-crowd__dot .cl-crowd__ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.cl-crowd__dot--surface {
+  --fam-mark: var(--fam-surface);
+}
+.cl-crowd__dot--blocked {
+  --fam-mark: var(--fam-blocked);
+}
+.cl-crowd__dot--passing {
+  --fam-mark: var(--fam-passing);
+}
+.cl-crowd__dot--layout {
+  --fam-mark: var(--fam-layout);
+}
+.cl-crowd__n {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--stop-100);
+}
+/* the families: key and filter, with the count in view */
+.cl-crowd__fams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 20px 12px;
+}
+.cl-crowd__fam {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+}
+.cl-crowd__fam--on {
+  background: var(--sv-ink);
+  color: var(--sv-panel);
+  font-weight: 700;
+}
+.cl-crowd__fam-n {
+  font-weight: 700;
+}
+.cl-crowd__sw {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-marker);
+  background: var(--fam-mark, var(--ink));
+}
+.cl-crowd__sw--surface {
+  --fam-mark: var(--fam-surface);
+}
+.cl-crowd__sw--blocked {
+  --fam-mark: var(--fam-blocked);
+}
+.cl-crowd__sw--passing {
+  --fam-mark: var(--fam-passing);
+}
+.cl-crowd__sw--layout {
+  --fam-mark: var(--fam-layout);
+}
+.cl-crowd__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cl-crowd__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-crowd__row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-crowd__row-n {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.cl-crowd__row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- riders round a report (RidersPanel.tsx, anqi's call, nov 30): i saw it too, follow,
+   still there?, thanks. square, filled, the same weight side by side ---- */
+.cl-rd__two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cl-rd__btn {
+  height: 44px;
+  padding: 0 10px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-rd__btn--on {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+.cl-rd__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-rd__say {
+  margin: 8px 0 0;
+}
+.cl-rd__check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cl-rd__thanks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.cl-rd__fine {
+  margin: 12px 0 0;
+}
+.cl-crowd__following {
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+/* ---- on your way (OnYourWay.tsx, anqi's call, nov 30): other riders' reports where you
+   rode, still there or gone ---- */
+.cl-oy__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -20px;
+  background: var(--sv-page);
+}
+.cl-oy__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: var(--sv-panel);
+}
+.cl-oy__text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-oy__text:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-oy__pills {
+  flex-wrap: nowrap;
+}
+.cl-oy__fine {
+  margin: 10px 0 0;
+}
+
+/* ---- the rides list as cards (anqi's call, nov 30): each ride its own rounded card, set
+   in from the edges, a little closer together than the page's panels ---- */
+.cl-sv--feed {
+  gap: 6px;
+}
+.cl-sv--feed > .cl-sv-head {
+  margin-bottom: 2px;
+}
+.cl-sv--feed > .cl-sv-card {
+  width: auto;
+  margin: 0 8px;
+  padding: 14px 16px;
+  border-radius: 14px; /* brand-ok: anqi's call nov 30, the ride cards are rounded */
+  overflow: hidden;
+}
+.cl-sv--feed .cl-sv-card__map {
+  margin: 12px -16px 0;
+}
+.cl-sv--feed .cl-sv-card:focus-visible {
+  outline-offset: 0;
+}
+.cl-sv-feed__foot {
+  padding: 6px 20px 0;
+}
+
+/* the ride's own map, on the big plate you drag (RideMap.tsx, nov 30) */
+.cl-sv-plate--over {
+  pointer-events: none;
+}
+
+/* ---- the city's side on the phone (anqi's call, nov 30): seen, thumbs up, a reply ---- */
+.cl-cg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cl-cf__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -20px;
+  background: var(--sv-page);
+}
+.cl-cf__row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 20px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-cf__row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.cl-cf__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+}
+.cl-cf__mark--thumbs,
+.cl-cf__mark--fixed {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+.cl-cf__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-cf__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  color: var(--sv-accent-line);
+}
+.cl-cf__send .cl-cg {
+  margin-left: 4px;
+}
+.cl-cf__send .cl-cg:first-child {
+  margin-left: 0;
+}
+.cl-cf__inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+.cl-cf__inline .cl-cf__mark {
+  width: 28px;
+  height: 28px;
+}
+/* on a pin: what the city did, a small disc at its shoulder */
+.cl-fm-pin__city {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-panel, var(--ground));
+  color: var(--sv-ink, var(--ink));
+}
+.cl-fm-pin__city--thumbs {
+  background: var(--sv-ink, var(--ink));
+  color: var(--sv-panel, var(--ground));
+}
+
+/* ---- every page as cards (anqi's call, nov 30: the rides list's rounded cards, on every
+   page): each block set in 8px from the edges, rounded, 6px apart; a page's own head at the
+   top stays full width, as it does on the rides list ---- */
+.cl-sv {
+  gap: 6px;
+}
+.cl-sv > .cl-sv-panel,
+.cl-sv > .cl-sv-mapblock {
+  margin-left: 8px;
+  margin-right: 8px;
+  border-radius: 14px; /* brand-ok: anqi's call nov 30, cards are rounded */
+  overflow: hidden;
+}
+.cl-sv > .cl-sv-head:first-child {
+  margin-left: 0;
+  margin-right: 0;
+  border-radius: 0;
+}
+
+/* ---- riders as people (Faces.tsx, people.ts, anqi's call, nov 30): a username and a face
+   made from its initials in one of the four stops; never a photo ---- */
+.cl-face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--radius-marker);
+  background: var(--stop-40);
+  color: var(--stop-100);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1;
+}
+.cl-face--t0 {
+  background: var(--stop-20);
+}
+.cl-face--t1 {
+  background: var(--stop-40);
+}
+.cl-face--t2 {
+  background: var(--stop-60);
+}
+.cl-face--t3 {
+  background: var(--stop-80);
+  color: var(--stop-0);
+}
+.cl-face--hidden {
+  background: var(--sv-page, var(--gram-3));
+}
+[data-theme='dark'] .cl-face--t0 {
+  background: var(--stop-100);
+  color: var(--stop-0);
+}
+[data-theme='dark'] .cl-face--hidden {
+  background: var(--stop-0);
+}
+.cl-faces {
+  display: inline-flex;
+  align-items: center;
+}
+.cl-faces__one {
+  position: relative;
+  display: inline-flex;
+  margin-left: -7px;
+  padding: 2px;
+  border-radius: var(--radius-marker);
+  background: var(--sv-panel, var(--ground));
+}
+.cl-faces__one:first-child {
+  margin-left: 0;
+}
+/* in a report's sheet: who saw it, a tap from everyone */
+.cl-pp__seen {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  appearance: none;
+  border: 0;
+  border-radius: 10px; /* brand-ok: anqi's call nov 30, rounded like the cards */
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-pp__seentext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-sv-sheet--over {
+  z-index: 46;
+}
+.cl-pp__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -20px;
+  background: var(--sv-page);
+}
+.cl-pp__row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 20px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-pp__row:disabled,
+.cl-pp__row--report {
+  cursor: default;
+}
+.cl-pp__row:focus-visible,
+.cl-pp__chip:focus-visible,
+.cl-pp__seen:focus-visible,
+.cl-sv-stat--go:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-pp__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-pp__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cl-pp__who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cl-pp__medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.cl-pp__medal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cl-pp__by {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cl-pp__thanked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.cl-pp__for {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 10px;
+}
+.cl-pp__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cl-pp__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px; /* brand-ok: anqi's call nov 30, a rider's name as a rounded chip */
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-pp__more {
+  align-self: center;
+}
+.cl-pp__fine {
+  margin: 4px 20px;
+}
+.cl-rd__thanks {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.cl-rd__thankstext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-oy__words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-crowd__row-n .cl-faces {
+  margin-bottom: 3px;
+}
+/* a figure that opens what it counts */
+.cl-sv-stat--go {
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-sv-stat--go .cl-sv-label::after {
+  content: ' \203A';
+}
+.cl-sv-stat--go:hover .cl-sv-stat__v {
+  color: var(--sv-accent-line);
+}
+.cl-me-name__edit .cl-input {
+  width: 9em;
+}
+.cl-pp__place {
+  margin: 0 0 4px;
+}
+.cl-pp__list--top {
+  margin-top: 12px;
+}
+
+/* under a report's photo: whose frame, and for your own, the copy the city gets */
+.cl-sv-sheet__note--row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ---- dec 13: no text on maps or photos ---- */
+/* the map's sources, once, at the foot of a page with a map */
+.cl-sv-credit {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--sv-label, var(--ink));
+}
+/* back to the list, at the left of the top bar (a ride opens on its map) */
+.cl-m-top__back {
+  justify-self: start;
+  appearance: none;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--stop-40);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+[data-theme='dark'] .cl-m-top__back {
+  color: var(--stop-80);
+}
+.cl-m-top__back:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* a bubble on a ride with no camera: the drawing of what the unit read, on the ground */
+.cl-sv-bub__none {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 7px; /* brand-ok: the inside of the speech bubble, as the photo's */
+  background: var(--sv-page);
+  color: var(--sv-ink);
+}
+.cl-sv-bub__none .cl-m-pict {
+  width: 34px;
+  height: 26px;
+}
+
+/* from the city, said plainly (dec 13, anqi: make it stand out): the section in the purple,
+   each reply on the ground */
+.cl-sv-panel.cl-cf {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+.cl-cf .cl-sv-h2,
+.cl-cf .cl-sv-listhead .cl-link {
+  color: var(--sv-on-accent);
+}
+.cl-cf .cl-sv-h2 {
+  font-size: 18px;
+  line-height: 22px;
+}
+.cl-cf .cl-cf__list {
+  gap: 6px;
+  margin: 0;
+  background: none;
+}
+.cl-cf .cl-cf__row {
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+}
+.cl-cf .cl-cf__mark {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+}
+/* dec 13 (anqi): the yellow and the blue see-through and calm everywhere, as on the map */
+.cl-sv-hz__picto--new {
+  background: color-mix(in srgb, var(--sv-new) 72%, transparent); /* brand-ok: anqi's call dec 13, see-through like the pins */
+}
+.cl-sv-hz__picto--new .cl-m-pict {
+  color: var(--ink);
+}
+.cl-sv-key__dot--new {
+  background: transparent;
+}
+.cl-sv-key__dot--new::after {
+  inset: 0;
+  background: color-mix(in srgb, var(--sv-new) 72%, transparent); /* brand-ok: anqi's call dec 13 */
+}
+.cl-sv-key__dot--sent {
+  background: color-mix(in srgb, var(--sv-accent-line) 58%, transparent); /* brand-ok: anqi's call dec 13 */
+}
+.cl-sv-key__dot--sent::after {
+  display: none;
+}
+/* where the hazard is in its photo (HazardMark): a halftone patch and a ring in the
+   family's ink, the same dots as the community map */
+.cl-hm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cl-hm--surface {
+  --fam-mark: var(--fam-surface);
+}
+.cl-hm--blocked {
+  --fam-mark: var(--fam-blocked);
+}
+.cl-hm--passing {
+  --fam-mark: var(--fam-passing);
+}
+.cl-hm--layout {
+  --fam-mark: var(--fam-layout);
+}
+.cl-hm__dot {
+  fill: var(--fam-mark, var(--ink));
+}
+.cl-hm__ring {
+  fill: none;
+  stroke: var(--fam-mark, var(--ink));
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+.cl-sv-sheet__photo {
+  position: relative;
+}
+
+/* ---- compare what each rider saw (dec 13) ---- */
+.cl-cmp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+  margin-top: 4px;
+}
+.cl-cmp__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cl-cmp__photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--stop-0);
+  cursor: zoom-in;
+}
+.cl-cmp__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cl-cmp__cell--on .cl-cmp__photo {
+  outline: 3px solid var(--sv-accent-line);
+  outline-offset: 2px;
+}
+.cl-cmp__who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.cl-cmp__name {
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+/* the community map's inks (dec 13, anqi's risograph reference): thin to thick, green,
+   blue, orange, and a deep red hoop round the places most reported */
+.cl-crowd,
+.cl-cd {
+  --bloom-1: #7ed67f; /* brand-ok: anqi's call dec 13, the map's halftone inks after her reference */
+  --bloom-2: #4f9fe0; /* brand-ok: the map's halftone inks */
+  --bloom-3: #ef5a26; /* brand-ok: the map's halftone inks */
+  --bloom-4: #b3321b; /* brand-ok: the map's halftone inks */
+}
+[data-theme='dark'] .cl-crowd,
+[data-theme='dark'] .cl-cd {
+  --bloom-1: #63c56b; /* brand-ok: the map's halftone inks on the dark plate */
+  --bloom-2: #5aaef0; /* brand-ok: the map's halftone inks on the dark plate */
+  --bloom-3: #ff6a30; /* brand-ok: the map's halftone inks on the dark plate */
+  --bloom-4: #ffd23f; /* brand-ok: the hoop on the dark plate, a yellow that stands apart from the orange of 6 to 9 */
+}
+/* the key under a map drawn in those inks */
+.cl-bloomkey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--sv-label, var(--ink));
+}
+.cl-bloomkey__i {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cl-bloomkey__sw {
+  width: 22px;
+  height: 10px;
+  background-image: radial-gradient(circle, var(--sw) 38%, transparent 42%); /* brand-ok: a swatch of halftone dots */
+  background-size: 5px 5px;
+}
+.cl-bloomkey__ring {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-marker);
+  box-shadow: inset 0 0 0 2.5px var(--bloom-4); /* brand-ok: the hoop, as a key swatch */
+}
+.cl-crowd__keyrow {
+  padding: 10px 16px 0;
+}
+/* the kinds are a filter now; the map's colours say how many, so no colour dots here */
+.cl-crowd__fams .cl-crowd__sw,
+.cl-crowd__row > .cl-crowd__sw {
+  display: none;
+}
+
+/* ---- the medal wall (dec 13): medals hung on two wooden rods, no tiles ---- */
+.cl-md-rack {
+  position: relative;
+  padding-top: 6px;
+  margin-bottom: 18px;
+}
+.cl-md-rod {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 0;
+  height: 9px;
+  border-radius: 5px; /* brand-ok: a turned wooden rod */
+  background: #b9824f; /* brand-ok: anqi's call dec 13, wood */
+  background-image: repeating-linear-gradient(90deg, rgba(90, 52, 24, 0.22) 0 2px, transparent 2px 23px, rgba(255, 236, 210, 0.25) 23px 24px, transparent 24px 41px); /* brand-ok: the wood's grain */
+  z-index: 2;
+}
+.cl-md-peg {
+  position: absolute;
+  top: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%; /* brand-ok: the rod's wooden end */
+  background: #8f5f35; /* brand-ok: wood, darker at the ends */
+}
+.cl-md-peg--l {
+  left: -4px;
+}
+.cl-md-peg--r {
+  right: -4px;
+}
+.cl-md-rack .cl-md-grid {
+  gap: 4px;
+}
+.cl-md-rack .cl-md-cell {
+  padding: 0 2px 4px;
+  background: none;
+}
+/* the ribbon reaches up behind the rod, so the medal hangs from it */
+.cl-md-rack .cl-md-art {
+  margin-top: -4px;
+  transform-origin: 50% 0;
+  animation: cl-md-sway 4.5s ease-in-out infinite;
+}
+.cl-md-rack .cl-md-cell:nth-child(2) .cl-md-art {
+  animation-delay: -1.5s;
+}
+.cl-md-rack .cl-md-cell:nth-child(3) .cl-md-art {
+  animation-delay: -3s;
+}
+@keyframes cl-md-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-md-rack .cl-md-art {
+    animation: none;
+  }
+}
+
+/* ---- with the city, as steps (dec 13) ---- */
+.cl-me-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.cl-me-funnel__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px 128px;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-me-funnel__track {
+  display: block;
+  height: 14px;
+  background: var(--sv-page);
+}
+.cl-me-funnel__bar {
+  display: block;
+  height: 100%;
+  background: var(--stop-80);
+  transition: width 0.8s ease;
+}
+.cl-me-funnel__row--1 .cl-me-funnel__bar {
+  background: var(--stop-60);
+}
+.cl-me-funnel__row--2 .cl-me-funnel__bar {
+  background: var(--stop-40);
+}
+.cl-me-funnel__row--3 .cl-me-funnel__bar {
+  background: var(--stop-20);
+}
+.cl-me-funnel__n {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: right;
+}
+.cl-me-funnel__l {
+  font-size: 12px;
+  line-height: 15px;
+}
+.cl-me-funnel__more {
+  margin: 0 0 10px;
+}
+.cl-me-funnel__thanks {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sv-accent-line);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-me-funnel__row:focus-visible,
+.cl-me-funnel__thanks:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- your unit (dec 13): renders, moving steps, the camera's film ---- */
+.cl-un-turn {
+  margin-top: 10px;
+}
+.cl-un-turn__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fff; /* brand-ok: the renders' own white ground */
+}
+.cl-un-turn__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0; /* brand-ok: the crossfade between the two sides */
+  transform: translateX(14%) scale(0.96);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cl-un-turn__img--gone {
+  transform: translateX(-14%) scale(0.96);
+}
+.cl-un-turn__img--on {
+  opacity: 1;
+  transform: none;
+}
+.cl-un-turn__pick {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0 0;
+}
+.cl-un-turn__opt {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--sv-label);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+}
+.cl-un-turn__opt--on {
+  color: var(--sv-ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--sv-accent-line); /* brand-ok: the underline of the side shown */
+}
+.cl-un-img {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: #fff; /* brand-ok: the renders' own white ground */
+}
+.cl-un-img--bar {
+  max-width: 320px;
+  margin: 6px auto 4px;
+}
+.cl-un-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-un-step {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  opacity: 0; /* brand-ok: each step slides in as it scrolls into view */
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cl-un-step--l {
+  transform: translateX(-28px);
+}
+.cl-un-step--r {
+  grid-template-columns: minmax(0, 1fr) 120px;
+  transform: translateX(28px);
+}
+.cl-un-step--r .cl-un-bar {
+  order: 2;
+}
+.cl-un-step--in {
+  opacity: 1;
+  transform: none;
+}
+.cl-un-step__text {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.cl-un-step__n {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+}
+.cl-un-bar {
+  width: 120px;
+  height: 64px;
+  overflow: visible;
+}
+.cl-un-bar__line {
+  fill: none;
+  stroke: var(--sv-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.cl-un-bar__unit {
+  fill: var(--sv-page);
+  stroke: var(--sv-ink);
+  stroke-width: 1.6;
+}
+.cl-un-bar__lidar {
+  fill: var(--sv-ink);
+}
+.cl-un-bar__btn {
+  fill: var(--sv-page);
+  stroke: var(--sv-ink);
+  stroke-width: 1.6;
+}
+.cl-un-bar__ring {
+  fill: none;
+  stroke: var(--sv-accent-line);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+/* the button in use darkens; a hold draws its ring round, a press sends out ripples */
+.cl-un-step--in .cl-un-bar--left .cl-un-bar__btn--left,
+.cl-un-step--in .cl-un-bar--right .cl-un-bar__btn--right {
+  animation: cl-un-btn 2.4s ease-in-out infinite;
+}
+.cl-un-step--in .cl-un-bar--hold .cl-un-bar__ring {
+  animation: cl-un-hold 2.4s ease-in-out infinite;
+}
+.cl-un-step--in .cl-un-bar--press .cl-un-bar__ring {
+  stroke-dashoffset: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cl-un-press 1.2s ease-out infinite;
+}
+@keyframes cl-un-btn {
+  0%,
+  15% {
+    fill: var(--sv-page);
+  }
+  25%,
+  70% {
+    fill: var(--sv-accent-line);
+  }
+  80%,
+  100% {
+    fill: var(--sv-page);
+  }
+}
+@keyframes cl-un-hold {
+  0%,
+  20% {
+    stroke-dashoffset: 1;
+  }
+  70%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0; /* brand-ok: the ring lets go */
+  }
+}
+@keyframes cl-un-press {
+  0% {
+    transform: scale(0.4);
+    opacity: 1; /* brand-ok: a ripple from the press */
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0; /* brand-ok: a ripple from the press */
+  }
+}
+.cl-un-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 6px 0 8px;
+  background: var(--stop-0);
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-un-step,
+  .cl-un-turn__img {
+    transition: none;
+  }
+  .cl-un-step--in .cl-un-bar__btn--left,
+  .cl-un-step--in .cl-un-bar__btn--right,
+  .cl-un-step--in .cl-un-bar__ring {
+    animation: none;
+  }
+}
+.cl-me-unit__img {
+  width: 92px;
+  height: 69px;
+  object-fit: contain;
+  background: #fff; /* brand-ok: the render's own white ground */
+}
+/* whatever is scrolled to or focused clears the top bar and the tabs */
+html {
+  scroll-padding-top: 64px;
+  scroll-padding-bottom: 70px;
+}

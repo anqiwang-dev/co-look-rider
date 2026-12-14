@@ -1,0 +1,319 @@
+/* the rides fixes from the dec 13 walk (against strava, komoot and ride with gps): the
+   ride map that lets the page scroll, its full screen, a picked kind's numbered marks, the
+   highlights under a ride's name, the list's numbers, the moment viewer's steps, and the
+   chart's key. its own file so the other areas' fixes merge clean. */
+
+/* ---- the ride's map inline: a swipe up or down scrolls the page (the map moves
+   sideways, zooms with its buttons, and opens full screen for the rest) ---- */
+.cl-pan.cl-sv-map--inline {
+  touch-action: pan-y;
+}
+
+/* the line under the map: the full map, and what the marks are */
+.cl-sv-under {
+  margin: -8px 0 0;
+  padding: 0 20px 6px;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+}
+.cl-sv-under__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin: 0;
+  min-height: 44px;
+}
+.cl-sv-under__line .cl-link {
+  min-height: 44px;
+  color: var(--sv-accent-line);
+}
+.cl-sv-under__cam {
+  margin: 0 0 6px;
+}
+
+/* the map full screen (?map=1): over the app, the bar with close at the top, the sources in
+   a line under it */
+.cl-sv-fullmap {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 calc(52px + env(safe-area-inset-bottom));
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+}
+.cl-sv-fullmap__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 20px;
+}
+.cl-sv-fullmap__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sv-label);
+}
+.cl-sv-fullmap__close {
+  min-height: 44px;
+  color: var(--sv-ink);
+}
+.cl-sv-fullmap__map {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.cl-sv-fullmap__map > .cl-sv-map {
+  height: 100%;
+}
+.cl-sv-fullmap__foot {
+  margin: 0;
+  padding: 8px 20px;
+}
+
+/* ---- a picked kind's places on the map, and their numbers in the list ---- */
+/* the families' colours, as the community map and the city's dashboard have them
+   (city.css .cl-crowd), for this page only */
+.cl-sv--ride {
+  --kfam-surface: #e69f00; /* brand-ok: hazard family colour, the same as city.css */
+  --kfam-blocked: #c2338c; /* brand-ok: hazard family colour, the same as city.css */
+  --kfam-passing: #0072b2; /* brand-ok: hazard family colour, the same as city.css */
+  --kfam-layout: #009e73; /* brand-ok: hazard family colour, the same as city.css */
+  --kfam-other: var(--sv-ink);
+}
+[data-theme='dark'] .cl-sv--ride {
+  --kfam-surface: #bf8500; /* brand-ok: hazard family colour on the dark plate, as city.css */
+  --kfam-blocked: #bd4a95; /* brand-ok: hazard family colour on the dark plate, as city.css */
+  --kfam-passing: #3b9ad6; /* brand-ok: hazard family colour on the dark plate, as city.css */
+  --kfam-layout: #13a87c; /* brand-ok: hazard family colour on the dark plate, as city.css */
+}
+.cl-sv-kmark--surface {
+  --kmark: var(--kfam-surface);
+}
+.cl-sv-kmark--blocked {
+  --kmark: var(--kfam-blocked);
+}
+.cl-sv-kmark--passing {
+  --kmark: var(--kfam-passing);
+}
+.cl-sv-kmark--layout {
+  --kmark: var(--kfam-layout);
+}
+.cl-sv-kmark--other {
+  --kmark: var(--kfam-other);
+}
+/* a mark: a 44 px tap round a small see-through disc with its number */
+.cl-sv-kmark {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.cl-sv-kmark__n {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-marker);
+  background: color-mix(in srgb, var(--kmark, var(--sv-ink)) 55%, transparent); /* brand-ok: see-through like the map's pins (anqi, dec 13) */
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+}
+.cl-sv-kmark--on .cl-sv-kmark__n {
+  width: 26px;
+  height: 26px;
+  background: var(--kmark, var(--sv-ink));
+}
+.cl-sv-kmark:focus-visible,
+.cl-sv-rownum:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+/* in the list: the number at the left of the row, a tap shows it on the map */
+.cl-sv-rowwrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cl-sv-rowwrap > .cl-sv-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cl-sv-rownum {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 56px;
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.cl-sv-row--nofig {
+  grid-template-columns: 56px minmax(0, 1fr);
+}
+
+/* ---- under a ride's name: what it held, by place, and the next step ---- */
+.cl-sv-title--tight {
+  margin-bottom: 2px;
+}
+.cl-sv-hl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 4px 0;
+  color: var(--sv-label);
+}
+/* a 44 px tap, drawn 36 px apart when the line wraps */
+.cl-sv-hl__k {
+  min-height: 44px;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+  cursor: pointer;
+}
+.cl-sv-hl__k:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cl-sv-hl__k:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-sv-hl__i {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.cl-sv-hl__sep {
+  padding: 0 2px;
+  white-space: pre;
+}
+/* in the feed the card is the tap: the same line, as words */
+.cl-sv-hl--card {
+  display: block;
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+}
+.cl-sv-next {
+  margin: 0 0 10px;
+}
+.cl-sv-next .cl-link {
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--sv-ink);
+}
+.cl-sv-explain {
+  margin: 12px 0 0;
+}
+.cl-sv-listnote {
+  margin: -4px 0 12px;
+}
+.cl-sv-listnote--foot {
+  margin: 12px 0 0;
+}
+
+/* ---- the moment viewer's top bar: previous · 3 of 12 · next, and close; when and where
+   under them ---- */
+.cl-sv-street > .cl-sv-steptop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+}
+.cl-sv-steptop__when {
+  grid-column: 1 / -1;
+}
+.cl-sv-steptop__close {
+  min-height: 44px;
+}
+.cl-sv-steps {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: pre;
+}
+.cl-sv-steps__go {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cl-sv-steps__go:disabled {
+  font-weight: 400;
+  color: var(--ink-muted);
+  cursor: default;
+}
+.cl-sv-steps__go:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* a swipe across the photo steps; the page still scrolls up and down */
+.cl-st-view--swipe {
+  touch-action: pan-y;
+}
+.cl-st-view--swipe img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ---- the chart's key, under it ---- */
+.cl-sv-chartkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--sv-label);
+}
+.cl-sv-chartkey__i {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

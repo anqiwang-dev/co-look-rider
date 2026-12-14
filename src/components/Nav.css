@@ -1,0 +1,6 @@
+/* nav */
+.cl-nav { display: flex; align-items: baseline; gap: var(--space-5); padding: var(--space-4) var(--space-6); }
+.cl-nav__mark { font-size: 14px; line-height: 18px; font-weight: 700; color: var(--ink); margin-right: var(--space-3); }
+.cl-nav .cl-link { color: var(--ink-muted); }
+.cl-nav .cl-link--active, .cl-nav .cl-link:hover { color: var(--ink); }
+.cl-nav__right { margin-left: auto; font-size: 11px; color: var(--ink-muted); }

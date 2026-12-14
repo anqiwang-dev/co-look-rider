@@ -1,0 +1,30 @@
+/* map plate: a figure-ground drawing, never a consumer basemap */
+.cl-map { position: relative; overflow: hidden; background: var(--map-ground); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.cl-map:active { cursor: grabbing; }
+.cl-map svg { display: block; }
+.cl-map-ground { fill: var(--map-ground); }
+.cl-map-figure { fill: var(--map-figure); stroke: var(--map-figure-line); stroke-width: 0.75px; stroke-linejoin: miter; }
+.cl-map-water { fill: var(--map-water); }
+.cl-map-park { fill: var(--map-park); }
+.cl-map-hatch-line { stroke: var(--map-park-hatch); }
+.cl-map-bridge { fill: var(--map-ground); }
+.cl-route { fill: none; stroke: var(--map-route); stroke-width: 1.5px; stroke-linejoin: round; }
+.cl-route-hit { fill: none; stroke: transparent; stroke-width: 14px; cursor: pointer; pointer-events: stroke; }
+.cl-route-ramp { fill: none; stroke-width: 2.5px; }
+.cl-ramp-0 { stroke: var(--stop-0); } .cl-ramp-1 { stroke: var(--stop-20); } .cl-ramp-2 { stroke: var(--stop-40); } .cl-ramp-3 { stroke: var(--stop-60); } .cl-ramp-4 { stroke: var(--stop-80); }
+[data-theme="dark"] .cl-ramp-0 { stroke: var(--stop-100); } [data-theme="dark"] .cl-ramp-1 { stroke: var(--stop-80); } [data-theme="dark"] .cl-ramp-2 { stroke: var(--stop-60); } [data-theme="dark"] .cl-ramp-3 { stroke: var(--stop-40); } [data-theme="dark"] .cl-ramp-4 { stroke: var(--stop-20); }
+.cl-route-tick { fill: none; stroke: var(--map-route); stroke-width: 1px; }
+.cl-map-street { fill: var(--map-label); font-family: var(--font-sans); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; pointer-events: none; }
+.cl-map-place { fill: var(--map-label); font-family: var(--font-sans); font-size: 11px; font-weight: 400; letter-spacing: 0.04em; pointer-events: none; }
+.cl-map-place--water { fill: var(--map-label-on-water); }
+.cl-map-rule { stroke: var(--map-rule); stroke-width: 1px; }
+.cl-map-rule-text { fill: var(--map-rule); font-family: var(--font-sans); font-size: 9px; font-weight: 700; }
+.cl-map-info { fill: var(--ink); font-family: var(--font-sans); font-size: 10px; font-weight: 700; }
+.cl-lidar-dot { fill: var(--map-marker); }
+.cl-lidar-line { stroke: var(--map-marker); stroke-width: 1px; }
+.cl-lidar-num { fill: var(--map-marker); font-family: var(--font-sans); font-size: 9px; font-weight: 700; }
+
+/* street centrelines: the roadway itself, under the buildings. widths are
+   plate metres so they scale with the city like everything else. */
+.cl-map-streetline { stroke: var(--map-street-line); stroke-width: 5px; stroke-linecap: round; }
+.cl-map-streetline--major { stroke-width: 9px; }

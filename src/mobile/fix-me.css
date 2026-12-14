@@ -1,0 +1,770 @@
+/* the me tab and the unit page, dec 13 fix round (a walk against strava's profile and
+   trophy case, garmin connect's device page, the wahoo elemnt app and hammerhead). loaded
+   after rides.css by MePage.tsx and Unit.tsx, so its rules win where they meet. */
+
+/* ---------------- you, and four figures (dec 14: tighter) ---------------- */
+
+.cl-sv .cl-me-top .cl-sv-who {
+  margin-bottom: 12px;
+}
+.cl-sv .cl-me-stats {
+  gap: 8px 6px;
+}
+.cl-sv .cl-me-stats .cl-sv-stat__v {
+  font-size: 16px;
+  line-height: 20px;
+}
+.cl-sv .cl-me-stats .cl-sv-label {
+  font-size: 11px;
+  line-height: 14px;
+}
+.cl-sv .cl-me-stat__line {
+  font-size: 10px;
+  line-height: 13px;
+}
+.cl-sv .cl-sv-stat--go .cl-me-stat__line::after {
+  content: none;
+}
+.cl-sv .cl-me-sample {
+  margin: 8px 0 0;
+}
+
+/* ---------------- with the city: one row of its four steps ---------------- */
+
+.cl-sv .cl-me-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 2px -20px 0;
+  background: var(--sv-page);
+}
+.cl-sv .cl-me-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 56px;
+  padding: 6px 2px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.cl-sv .cl-me-step:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.cl-sv .cl-me-step__n {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+}
+.cl-sv .cl-me-step__w {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+}
+.cl-sv .cl-me-step--none .cl-me-step__n,
+.cl-sv .cl-me-step--none .cl-me-step__w {
+  color: var(--sv-label);
+}
+.cl-sv .cl-me-city__more {
+  margin: 4px 0 0;
+}
+.cl-sv .cl-me-city__more + .cl-me-sample {
+  margin: 0 0 4px;
+}
+.cl-sv .cl-me-funnel__b {
+  color: var(--sv-ink);
+}
+.cl-sv .cl-me-funnel__thanks {
+  min-height: 44px;
+  vertical-align: middle;
+}
+.cl-sv .cl-me-city__links {
+  margin: 2px 0 0;
+}
+.cl-sv .cl-me-city__links .cl-link {
+  min-height: 44px;
+}
+.cl-sv .cl-md-sheet .cl-sv-sheet__close,
+.cl-sv .cl-md-all .cl-sv-sheet__close {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ---------------- the unit, one row with a small line drawing ---------------- */
+
+.cl-sv .cl-me-unit {
+  align-items: center;
+  margin: 0;
+  padding: 4px 0;
+  background: none;
+}
+.cl-sv .cl-me-unitp {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.cl-sv .cl-me-unit__glyph {
+  flex: none;
+  width: 48px;
+  height: 34px;
+  fill: none;
+  stroke: var(--sv-accent-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cl-sv .cl-me-unit__setup {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+}
+
+/* ---------------- settings, in three groups, folded until asked for ---------------- */
+
+.cl-sv .cl-me-set--shut {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.cl-sv .cl-me-set__open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-sv .cl-me-set__open:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-sv .cl-me-set__k {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl-sv .cl-me-set__k .cl-sv-h2 {
+  margin: 0;
+}
+.cl-sv .cl-me-set__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+.cl-sv .cl-me-set__head .cl-sv-h2 {
+  margin: 0;
+}
+.cl-sv .cl-me-set__close {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--sv-ink);
+  text-align: right;
+}
+
+.cl-sv .cl-me-group {
+  margin: 18px 0 6px;
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+  color: var(--sv-label);
+}
+.cl-sv .cl-me-set .cl-sv-h2 + .cl-me-group {
+  margin-top: 4px;
+}
+.cl-sv .cl-me-set .cl-me-row {
+  min-height: 56px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.cl-sv .cl-me-row__k {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cl-sv .cl-me-row__line {
+  display: block;
+}
+.cl-sv .cl-me-set .cl-me-row__v {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+/* a choice of two: each a 44px target; the one set in ink, bold and underlined, the
+   other plain grey (not the accent, which reads as the active one) */
+.cl-sv .cl-me-pick {
+  display: inline-flex;
+  align-items: center;
+  margin-right: -8px;
+}
+.cl-sv .cl-me-pick__opt {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sv-label);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.cl-sv .cl-me-pick__opt--on {
+  color: var(--sv-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sv-accent-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  cursor: default;
+}
+.cl-sv .cl-me-pick__opt:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+/* the actions in a row, 44px tall */
+.cl-sv .cl-me-set .cl-me-row__v .cl-link,
+.cl-sv .cl-me-name__acts .cl-link {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--sv-ink);
+}
+.cl-sv .cl-me-set .cl-me-row__v .cl-link--quiet,
+.cl-sv .cl-me-name__acts .cl-link--quiet {
+  color: var(--sv-label);
+}
+.cl-sv .cl-me-set .cl-link:disabled {
+  color: var(--sv-label);
+  font-weight: 400;
+}
+.cl-sv .cl-me-set .cl-me-row__v .cl-sv-label {
+  white-space: nowrap;
+}
+/* your name, being changed: the box, a hint, why it was refused, save or cancel */
+.cl-sv .cl-me-set .cl-me-name__edit {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 0;
+  padding-top: 10px;
+  padding-bottom: 4px;
+}
+.cl-sv .cl-me-name__edit .cl-input {
+  width: 100%;
+  color: var(--sv-ink);
+  border-bottom-color: var(--sv-label); /* brand-ok: the input focus underline, shown while the name is being changed */
+}
+.cl-sv .cl-me-name__edit .cl-field__label {
+  color: var(--sv-label);
+}
+.cl-sv .cl-me-why {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--sv-ink);
+}
+.cl-sv .cl-me-name__acts {
+  display: flex;
+  gap: 20px;
+}
+
+/* ---------------- medals (dec 14: counted, smaller, only what is earned and next) ---------------- */
+
+.cl-sv .cl-me-medals .cl-sv-h2 {
+  margin-bottom: 2px;
+}
+.cl-sv .cl-md-count {
+  margin: 0 0 6px;
+  color: var(--sv-label);
+  font-size: 13px;
+  line-height: 18px;
+}
+.cl-sv .cl-md-count .cl-md-n {
+  color: var(--sv-ink);
+  font-size: 18px;
+}
+.cl-sv .cl-md-of {
+  font-weight: 700;
+  color: var(--sv-ink);
+}
+.cl-sv .cl-md-bar {
+  height: 8px;
+  background: var(--sv-fill);
+}
+.cl-sv .cl-md-bar__fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--sv-accent-line);
+}
+.cl-sv .cl-md-to {
+  margin: 6px 0 16px;
+}
+.cl-sv .cl-md-to__n {
+  color: var(--sv-ink);
+}
+/* the wall at about 60%: up to four medals to a rod, centred under it */
+.cl-sv .cl-me-medals .cl-md-rack {
+  margin-bottom: 10px;
+}
+.cl-sv .cl-md-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.cl-sv .cl-md-row .cl-md-cell {
+  flex: 0 0 calc(25% - 3px);
+  min-width: 0;
+  min-height: 44px;
+  justify-content: flex-start;
+  gap: 2px;
+}
+.cl-sv .cl-md-row .cl-md-name {
+  font-size: 11px;
+  line-height: 13px;
+}
+.cl-sv .cl-md-row .cl-md-when {
+  font-size: 10px;
+  line-height: 12px;
+}
+.cl-sv .cl-md-rack .cl-md-cell:nth-child(4) .cl-md-art {
+  animation-delay: -2.2s;
+}
+.cl-sv .cl-md-when--earned {
+  font-weight: 700;
+  color: var(--sv-ink);
+}
+.cl-sv .cl-md-all__go {
+  margin: 0;
+  text-align: center;
+}
+.cl-sv .cl-md-all__open {
+  min-height: 44px;
+  color: var(--sv-ink);
+  font-weight: 700;
+}
+
+/* every medal, compact, in a sheet */
+.cl-sv .cl-md-all .cl-sv-sheet__in {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+.cl-sv .cl-md-all__rule {
+  margin: 0 0 8px;
+}
+.cl-sv .cl-md-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -20px;
+  padding: 0;
+  list-style: none;
+  background: var(--sv-page);
+}
+.cl-sv .cl-md-line {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 20px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-sv .cl-md-line:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.cl-sv .cl-md-line--locked .cl-md-art {
+  filter: grayscale(1);
+}
+.cl-sv .cl-md-line__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cl-sv .cl-md-line__name {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+}
+.cl-sv .cl-md-line__state {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--sv-label);
+  white-space: nowrap;
+}
+.cl-sv .cl-md-line__state--earned {
+  font-weight: 700;
+  color: var(--sv-ink);
+}
+
+/* one medal, over the page */
+.cl-sv .cl-md-sheet .cl-sv-sheet__in {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+.cl-sv .cl-md-sheet__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 24px;
+  padding-bottom: 28px;
+  text-align: center;
+}
+.cl-sv .cl-md-sheet__art {
+  display: block;
+  margin-bottom: 6px;
+}
+/* not yet earned: grey in the sheet too */
+.cl-sv .cl-md-sheet__art--locked .cl-md-art {
+  filter: grayscale(1);
+}
+.cl-sv .cl-md-sheet__name,
+.cl-sv .cl-md-sheet__status,
+.cl-sv .cl-md-sheet__progress,
+.cl-sv .cl-md-sheet__fine {
+  margin: 0;
+}
+.cl-sv .cl-md-sheet__name {
+  color: var(--sv-ink);
+}
+.cl-sv .cl-md-sheet__status {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sv-label);
+}
+.cl-sv .cl-md-sheet__status--earned {
+  font-weight: 700;
+  color: var(--sv-ink);
+}
+.cl-sv .cl-md-sheet .cl-md-how {
+  max-width: 280px;
+  margin: 4px 0 0;
+}
+.cl-sv .cl-md-sheet__progress,
+.cl-sv .cl-md-sheet__fine {
+  max-width: 280px;
+  margin-top: 8px;
+}
+
+/* ---------------- your unit ---------------- */
+
+.cl-sv .cl-un-versions {
+  margin: 8px 0 0;
+}
+
+/* the unit in 3d (dec 14): on a clear ground, square, as wide as the card allows; the stills
+   of the same model stand in until three.js and the model are in */
+.cl-sv .cl-un3d {
+  margin: 4px 0 0;
+}
+.cl-sv .cl-un3d__box {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+.cl-sv .cl-un3d__stage,
+.cl-sv .cl-un3d__stills {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cl-sv .cl-un3d__stage:focus-visible,
+.cl-sv .cl-un3d__stills:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.cl-sv .cl-un3d__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cl-sv .cl-un3d__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s ease;
+}
+.cl-sv .cl-un3d__still--open {
+  opacity: 0;
+  transform: scale(0.9);
+}
+.cl-sv .cl-un3d--open .cl-un3d__still--open {
+  opacity: 1;
+  transform: none;
+}
+.cl-sv .cl-un3d--open .cl-un3d__still--shut {
+  opacity: 0;
+  transform: scale(1.08);
+}
+/* the numbers on the parts: small bold figures with a thin halo of the card, no discs */
+.cl-sv .cl-un3d__nums {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  visibility: hidden;
+}
+.cl-sv .cl-un3d__nums.cl-un3d__nums--on {
+  visibility: visible;
+}
+.cl-sv .cl-un3d__n {
+  fill: var(--sv-ink);
+  font: 700 11px var(--font-sans);
+  paint-order: stroke;
+  stroke: var(--glass-solid, var(--stop-100));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.cl-sv .cl-un3d__acts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+.cl-sv .cl-un3d__acts .cl-link {
+  min-height: 44px;
+  color: var(--sv-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-sv .cl-un3d__still {
+    transition: none;
+  }
+}
+
+/* r01 on the bar, cut out of its white ground */
+.cl-sv .cl-un-onbar {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 6px auto 0;
+}
+.cl-sv .cl-un-caption {
+  margin: 8px 0 0;
+}
+
+/* status rows, as garmin's device page lists them */
+.cl-sv .cl-un-status .cl-me-row {
+  min-height: 44px;
+}
+.cl-sv .cl-un-status .cl-me-row__v.cl-sv-label {
+  font-size: 12px;
+}
+
+/* the set up checklist: a number, what to do and how to tell it worked, and "done" */
+.cl-sv .cl-un-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -20px;
+  padding: 0;
+  list-style: none;
+  background: var(--sv-page);
+}
+.cl-sv .cl-un-setup__step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--sv-panel);
+}
+.cl-sv .cl-un-setup__n {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--sv-accent-line);
+}
+.cl-sv .cl-un-setup__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cl-sv .cl-un-setup__text .ui-strong {
+  color: var(--sv-ink);
+}
+.cl-sv .cl-un-setup__act {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: -12px;
+}
+.cl-sv .cl-un-setup__act .cl-link {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--sv-ink);
+  text-align: right;
+}
+.cl-sv .cl-un-setup__act .cl-link--quiet {
+  color: var(--sv-label);
+}
+/* a step done: struck through and stepped back, with "undo" in place of "done" */
+.cl-sv .cl-un-setup__step--done .cl-un-setup__n {
+  color: var(--sv-label);
+}
+.cl-sv .cl-un-setup__step--done .cl-un-setup__text .ui-strong {
+  font-weight: 400;
+  color: var(--sv-label);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* the steps on the bike, seen from the saddle */
+.cl-sv .cl-un-step {
+  grid-template-columns: 136px minmax(0, 1fr);
+}
+.cl-sv .cl-un-step--r {
+  grid-template-columns: minmax(0, 1fr) 136px;
+}
+.cl-sv .cl-un-bar {
+  width: 136px;
+  height: 79px;
+}
+.cl-sv .cl-un-bar__grip {
+  fill: none;
+  stroke: var(--sv-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.cl-sv .cl-un-bar__clamp {
+  fill: var(--sv-ink);
+}
+.cl-sv .cl-un-bar__waves {
+  fill: none;
+  stroke: var(--sv-accent-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cl-sv .cl-un-bar__flag polygon {
+  fill: var(--sv-accent-line);
+}
+.cl-sv .cl-un-bar__pole {
+  fill: none;
+  stroke: var(--sv-ink);
+  stroke-width: 1.6;
+}
+/* starting: the lidar's sweep comes on once the hold is done; stopping: it goes off */
+.cl-sv .cl-un-step--in .cl-un-bar--start .cl-un-bar__waves {
+  animation: cl-un-waves-on 2.4s step-end infinite;
+}
+.cl-sv .cl-un-step--in .cl-un-bar--stop .cl-un-bar__waves {
+  animation: cl-un-waves-off 2.4s step-end infinite;
+}
+/* a flag drops beside the case at the press */
+.cl-sv .cl-un-step--in .cl-un-bar--flag .cl-un-bar__flag {
+  animation: cl-un-flag 1.2s ease-out infinite;
+}
+@keyframes cl-un-waves-on {
+  0% {
+    visibility: hidden;
+  }
+  70% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes cl-un-waves-off {
+  0% {
+    visibility: visible;
+  }
+  70% {
+    visibility: hidden;
+  }
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes cl-un-flag {
+  0%,
+  20% {
+    transform: translateY(-14px);
+    visibility: hidden;
+  }
+  21% {
+    visibility: visible;
+  }
+  45%,
+  100% {
+    transform: none;
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-sv .cl-un-step--in .cl-un-bar__waves,
+  .cl-sv .cl-un-step--in .cl-un-bar--flag .cl-un-bar__flag {
+    animation: none;
+  }
+  /* still pictures: started shows the sweep, stopped shows none */
+  .cl-sv .cl-un-bar--stop .cl-un-bar__waves {
+    visibility: hidden;
+  }
+  .cl-sv .cl-un-bar--hold .cl-un-bar__ring {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* the parts inside, as text under the render */
+.cl-sv .cl-un-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-sv .cl-un-parts li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.cl-sv .cl-un-parts .ui-strong {
+  color: var(--sv-ink);
+}

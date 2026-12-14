@@ -1,0 +1,8 @@
+/* stats field: a flat feature ground, after the deck's stats slide. no gradient. */
+.cl-stats { position: relative; box-sizing: border-box; min-height: 600px; overflow: hidden; display: grid; grid-template-columns: 1fr minmax(360px, 46%); padding: var(--space-7) var(--space-6); background: var(--feature-ground); --ink: var(--on-feature); --ink-muted: var(--on-feature-muted); }
+.cl-stats__img { position: absolute; left: 0; bottom: 0; width: 44%; max-width: 560px; height: auto; display: block; pointer-events: none; }
+.cl-stats__col { grid-column: 2; position: relative; display: flex; flex-direction: column; gap: var(--space-5); text-align: right; }
+.cl-stats__title { color: var(--on-feature); margin-bottom: var(--space-6); }
+.cl-statement { display: flex; flex-direction: column; gap: var(--space-1); }
+.cl-statement .heading { color: var(--ink); }
+.cl-statement__src { color: var(--ink-muted); }

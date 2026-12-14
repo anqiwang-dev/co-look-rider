@@ -1,0 +1,1086 @@
+/* the city's dashboard (CityDash.tsx, anqi's call, nov 30): a desktop screen, 1440 wide.
+   a bar, four tabs, then the list on the left and the big map filling the rest. the same
+   purple, six stops and square corners as the phone, cards and pills as the phone has them;
+   the family colours on the map are the deliberate exception (city.css). */
+
+.cl-cd {
+  --sv-page: var(--gram-3);
+  --sv-panel: var(--stop-100);
+  --sv-ink: var(--stop-0);
+  --sv-label: var(--inspector-ink-muted);
+  --sv-accent: var(--stop-40);
+  --sv-accent-line: var(--stop-40);
+  --sv-on-accent: var(--stop-100);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100vh;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+}
+[data-theme='dark'] .cl-cd {
+  --sv-page: var(--stop-0);
+  --sv-panel: var(--stop-20);
+  --sv-ink: var(--stop-100);
+  --sv-label: var(--stop-80);
+  --sv-accent: var(--stop-60);
+  --sv-accent-line: var(--stop-80);
+  --sv-on-accent: var(--stop-100);
+}
+
+/* ---- the bar ---- */
+.cl-cd__top {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 16px 28px 12px;
+  background: var(--sv-panel);
+}
+.cl-cd__mark {
+  font-size: 15px;
+  font-weight: 700;
+}
+.cl-cd__for {
+  font-weight: 400;
+  color: var(--sv-accent-line);
+}
+.cl-cd__who,
+.cl-cd__when {
+  font-size: 12px;
+  color: var(--sv-label);
+}
+.cl-cd__top > :last-child {
+  margin-left: auto;
+}
+.cl-cd__right {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 24px;
+}
+.cl-cd__back,
+.cl-cd__backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-cd__back svg path,
+.cl-cd__backlink svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+/* ---- the tabs ---- */
+.cl-cd__tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0 24px;
+  background: var(--sv-panel);
+  overflow-x: auto;
+}
+.cl-cd__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  appearance: none;
+  border: 0;
+  background: none;
+  box-shadow: inset 0 -3px 0 transparent; /* brand-ok: the tab's underline, not a shadow */
+  color: var(--sv-label);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cl-cd__tab--on {
+  color: var(--sv-ink);
+  box-shadow: inset 0 -3px 0 var(--sv-accent-line); /* brand-ok: the tab's underline, not a shadow */
+}
+.cl-cd__tabn {
+  font-size: 11px;
+  font-weight: 400;
+}
+.cl-cd__tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* ---- the list and the map ---- */
+.cl-cd__body {
+  display: grid;
+  grid-template-columns: 480px minmax(0, 1fr);
+  min-height: 0;
+  padding-top: 6px;
+  gap: 6px;
+}
+.cl-cd__side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.cl-cd__map {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+.cl-cd__mapbox {
+  position: relative;
+  min-height: 0;
+}
+.cl-cd__map .cl-pan {
+  height: 100%;
+}
+/* the key and the map's sources in a bar under the map (dec 13: nothing written on the map) */
+.cl-cd__mapfoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 8px 12px;
+  background: var(--sv-panel);
+}
+.cl-cd__mapfoot .cl-sv-credit {
+  margin: 0;
+}
+.cl-cd__wait {
+  padding: 20px;
+}
+.cl-cd__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 12px;
+}
+.cl-cd__key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- blocks on the left ---- */
+.cl-cd__sec,
+.cl-cd__figs,
+.cl-cd__detail {
+  padding: 16px 20px;
+  background: var(--sv-panel);
+}
+.cl-cd__sec--head {
+  padding-bottom: 12px;
+}
+.cl-cd__h {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cl-cd__h--sm {
+  margin: 18px 0 8px;
+  font-size: 13px;
+}
+.cl-cd__sub {
+  margin: 4px 0 12px;
+}
+.cl-cd__muted {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--sv-label);
+}
+.cl-cd__what {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cl-cd__line {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.cl-cd__title {
+  margin: 8px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* the week's figures */
+.cl-cd__figs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.cl-cd__figs--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px -20px 0;
+  padding: 12px 20px;
+  background: var(--sv-page);
+}
+.cl-cd__fig {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cl-cd__fign {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.cl-cd__fign--accent {
+  color: var(--sv-accent-line);
+}
+
+/* the week's picks: cards with the photo */
+.cl-cd__picks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cl-cd__pick {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 12px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-cd__pick img {
+  width: 128px;
+  height: 100%;
+  max-height: 132px;
+  min-height: 100px;
+  object-fit: cover;
+  display: block;
+}
+.cl-cd__picktext {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px 10px 0;
+}
+.cl-cd__pick:hover .cl-cd__what,
+.cl-cd__row:hover .cl-cd__what {
+  color: var(--sv-accent-line);
+}
+
+/* rows: pushes, reports, places */
+.cl-cd__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--sv-page);
+}
+.cl-cd__sec .cl-cd__rows {
+  margin: 10px -20px -16px;
+}
+.cl-cd__detail .cl-cd__rows {
+  margin: 0 -20px -16px;
+}
+.cl-cd__push,
+.cl-cd__row {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 20px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.cl-cd__push {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+}
+.cl-cd__by {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+}
+.cl-cd__row {
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+}
+.cl-cd__row img {
+  width: 72px;
+  height: 56px;
+  object-fit: cover;
+  display: block;
+}
+.cl-cd__pushtext,
+.cl-cd__rowtext {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cl-cd__rowtext .cl-cd__line {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.cl-cd__rowend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 15px;
+}
+.cl-cd__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cl-cd__push:focus-visible,
+.cl-cd__row:focus-visible,
+.cl-cd__pick:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.cl-cd__more {
+  padding: 12px 20px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-accent-line);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.cl-cd__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.cl-cd__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+/* ---- one report, one place ---- */
+.cl-cd__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cl-cd__detail > .cl-st-pills {
+  margin-top: 4px;
+}
+.cl-cd__photo {
+  position: relative;
+  margin: 4px -20px 0;
+}
+.cl-cd__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+}
+/* the photo's label in a line under it (dec 13: nothing written over a photo) */
+.cl-cd__photonote {
+  margin: -2px 0 0;
+}
+.cl-cd__ai {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px -20px 0;
+  padding: 12px 20px;
+  background: var(--sv-page);
+}
+.cl-cd__acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.cl-cd__acts .cl-rd__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.cl-cd__acts .cl-rd__btn:disabled {
+  cursor: default;
+}
+.cl-cd__send {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 0;
+}
+.cl-cd__sendbtn {
+  flex: none;
+  width: auto;
+  padding: 0 22px;
+}
+.cl-cd__send .cl-cd__sendbtn {
+  flex: 1 1 auto;
+  width: auto;
+}
+.cl-cd__send .cl-cd__linkbtn {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.cl-cd__sendbtn:disabled {
+  background: var(--sv-page);
+  color: var(--sv-label);
+  cursor: default;
+}
+/* dark: the page behind a disabled send is near black and the label pale, which read as
+   live (dec 13 walk); a dim label says it waits for a line */
+[data-theme='dark'] .cl-cd__sendbtn:disabled {
+  color: var(--stop-40);
+}
+.cl-cd__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+.cl-cd__bar {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 12px;
+}
+.cl-cd__bar b {
+  text-align: right;
+}
+.cl-cd__bartrack {
+  display: block;
+  height: 10px;
+  background: var(--sv-page);
+}
+.cl-cd__barfill {
+  display: block;
+  height: 100%;
+  background: var(--sv-accent);
+}
+.cl-cd__strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+.cl-cd__strip button {
+  flex: none;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.cl-cd__strip img {
+  display: block;
+  width: 84px;
+  height: 64px;
+  object-fit: cover;
+}
+
+/* ---- inside the phone, or a narrow window: the map on top, the list under it ---- */
+.cl-cd--in {
+  height: auto;
+  min-height: 100vh;
+  grid-template-rows: auto auto auto;
+  padding-bottom: 84px;
+}
+.cl-cd--in .cl-cd__top {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 14px 20px 10px;
+}
+.cl-cd--in .cl-cd__when {
+  display: none;
+}
+.cl-cd--in .cl-cd__tabs {
+  padding: 0 12px;
+}
+.cl-cd--in .cl-cd__tab {
+  padding: 8px 10px 10px;
+  font-size: 13px;
+}
+.cl-cd--in .cl-cd__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cl-cd--in .cl-cd__map {
+  order: -1;
+  height: 46vh;
+}
+.cl-cd--in .cl-cd__side {
+  overflow: visible;
+}
+.cl-cd--in .cl-cd__figs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cl-cd--in .cl-cd__figs--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cl-cd--in .cl-cd__pick {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+.cl-cd--in .cl-cd__pick img {
+  width: 96px;
+}
+@media (max-width: 900px) {
+  .cl-cd:not(.cl-cd--in) {
+    height: auto;
+    grid-template-rows: auto auto auto;
+  }
+  .cl-cd:not(.cl-cd--in) .cl-cd__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cl-cd:not(.cl-cd--in) .cl-cd__map {
+    order: -1;
+    height: 50vh;
+  }
+}
+
+/* ---- the phone's features, from the city's side (nov 30) ---- */
+/* riders say it's gone: a row and its close */
+.cl-cd__gone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  background: var(--sv-panel);
+}
+.cl-cd__close {
+  margin-right: 20px;
+  font-size: 12px;
+}
+.cl-cd__note {
+  color: var(--sv-accent-line);
+}
+/* the desks: find, choose several, answer together */
+.cl-cd__find {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  margin: 0 0 12px;
+  padding: 0 12px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-page);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+.cl-cd__find::placeholder {
+  color: var(--sv-label);
+}
+.cl-cd__find:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+}
+.cl-cd__pickline {
+  margin: 10px 0 0;
+}
+.cl-cd__linkbtn {
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-accent-line);
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-cd__done {
+  color: var(--sv-ink);
+}
+.cl-cd__pickrow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  background: var(--sv-panel);
+}
+.cl-cd__pickrow .cl-cd__row {
+  padding-left: 0;
+}
+.cl-cd__pickrow--on,
+.cl-cd__pickrow--on .cl-cd__row {
+  background: var(--sv-page);
+}
+.cl-cd__check {
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--sv-accent);
+  cursor: pointer;
+}
+.cl-cd__bulk {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--sv-ink);
+  color: var(--sv-panel);
+}
+.cl-cd__bulk .cl-st-pill {
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+}
+.cl-cd__bulk .cl-cd__linkbtn {
+  margin-left: auto;
+  color: var(--sv-panel);
+}
+.cl-cd__bulkn {
+  margin-right: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+/* one report: what riders say, and its history */
+.cl-cd__say {
+  margin: 4px 0 0;
+}
+.cl-cd__figs--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 -20px;
+  padding: 12px 20px;
+  background: var(--sv-page);
+}
+.cl-cd__warn {
+  margin-top: 8px;
+  color: var(--sv-accent-line);
+  font-weight: 700;
+}
+.cl-cd__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-cd__step {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 12px;
+}
+.cl-cd__stepdate {
+  color: var(--sv-label);
+}
+.cl-cd__steptext {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cl-cd--in .cl-cd__figs--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---- dec 13, the city walk: links, range, acts that save, the desk's own side ---- */
+.cl-cd__toplink {
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-accent-line);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-cd__toplink:hover,
+.cl-cd__linkbtn:hover {
+  color: var(--sv-ink);
+}
+.cl-cd__toplink:focus-visible,
+.cl-cd__linkbtn:focus-visible,
+.cl-cd__fig--btn:focus-visible,
+.cl-cd__bulkact:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* the time range, at the right of the tabs: it drives the figures, the lists and the map */
+.cl-cd__range {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: 10px;
+  margin-left: auto;
+  padding: 12px 4px 12px 16px;
+  white-space: nowrap;
+}
+.cl-cd__range .cl-opts {
+  flex-wrap: nowrap;
+}
+.cl-cd__range .cl-opt {
+  color: var(--sv-label);
+  font-size: 12px;
+}
+.cl-cd__range .cl-opt[aria-pressed='true'] {
+  color: var(--sv-ink);
+}
+.cl-cd__range .cl-sep {
+  color: var(--sv-label);
+}
+.cl-cd__figsnote {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+}
+.cl-cd__fig--btn {
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-cd__fig--btn .cl-cd__muted {
+  color: var(--sv-accent-line);
+  font-weight: 700;
+}
+.cl-cd__fig--btn:hover .cl-cd__muted {
+  color: var(--sv-ink);
+}
+.cl-cd__mine {
+  margin: 0;
+  padding: 10px 20px;
+  background: var(--sv-panel);
+  font-size: 12px;
+  font-weight: 700;
+}
+.cl-cd__detailtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+}
+.cl-cd__hrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.cl-cd__hrow .cl-cd__tools {
+  font-weight: 400;
+}
+.cl-cd__tools {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.cl-cd__tools .cl-cd__linkbtn {
+  font-size: 12px;
+}
+/* a step already taken: said in a line, not a pressed button */
+.cl-cd__did {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--sv-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cl-cd__did .cl-cd__linkbtn {
+  font-size: 12px;
+}
+.cl-cd__status {
+  margin-top: 4px;
+}
+.cl-cd__status .cl-opt {
+  min-height: 28px;
+  font-size: 13px;
+  color: var(--sv-accent-line);
+  font-weight: 700;
+}
+.cl-cd__status .cl-opt[aria-pressed='true'] {
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cl-cd__status .cl-sep {
+  font-size: 13px;
+  color: var(--sv-label);
+}
+.cl-cd__saved {
+  margin: 0;
+}
+.cl-cd__last {
+  margin: 4px 0 0;
+}
+.cl-cd__area {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+.cl-cd__arealabel {
+  font-size: 12px;
+  font-weight: 700;
+}
+.cl-cd__text {
+  height: auto;
+  margin: 0;
+  padding: 8px 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+/* the city's own side, on the page colour: riders never see it */
+.cl-cd__inside {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px -20px 0;
+  padding: 12px 20px 14px;
+  background: var(--sv-page);
+}
+.cl-cd__inside .cl-cd__text {
+  background: var(--sv-panel);
+}
+.cl-cd__h--top {
+  margin-top: 0;
+}
+.cl-cd__h--acts {
+  margin-top: 12px;
+  margin-bottom: 2px;
+}
+.cl-cd__assign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.cl-cd__assign .cl-opt {
+  color: var(--sv-accent-line);
+  font-weight: 700;
+}
+.cl-cd__assign .cl-opt[aria-pressed='true'] {
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cl-cd__actlinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  margin: 0;
+  font-size: 14px;
+}
+.cl-cd__actlinks > .cl-cd__linkbtn {
+  min-height: 32px;
+  font-size: 14px;
+}
+.cl-cd__dupe {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 20px 10px 36px;
+}
+.cl-cd__more--in {
+  margin: 16px -20px -16px;
+  width: calc(100% + 40px);
+}
+.cl-cd__empty {
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--sv-panel);
+}
+.cl-cd__bulkact {
+  padding: 4px 8px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-cd__bulkact:disabled {
+  background: none;
+  color: var(--sv-label);
+  cursor: default;
+}
+.cl-cd__bulkend {
+  margin-left: auto;
+  background: none;
+  color: var(--sv-panel);
+}
+.cl-cd__bulkline {
+  flex: 1 1 100%;
+  order: 10;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  appearance: none;
+  border: 0;
+  background: var(--sv-panel);
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.cl-cd__bulkline::placeholder {
+  color: var(--sv-label);
+}
+
+/* ---- what to look into (dec 13, anqi): co-look's analysis, one block per suggestion ---- */
+.cl-cd__aitag {
+  align-items: baseline;
+  margin: 6px 0 0;
+}
+.cl-cd__found {
+  margin: 0;
+}
+.cl-cd__sug {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 20px 16px;
+  background: var(--sv-panel);
+  scroll-margin-top: 6px;
+}
+/* the chosen one: a bar down its left edge, like the tab's underline */
+.cl-cd__sug--on {
+  box-shadow: inset 4px 0 0 var(--sv-accent-line); /* brand-ok: the chosen suggestion's edge bar, not a shadow */
+}
+.cl-cd__sughead {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-cd__sughead:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-cd__sugn {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sv-accent-line);
+}
+.cl-cd__sugtext {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cl-cd__sugsay {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.cl-cd__sughead:hover .cl-cd__sugsay,
+.cl-cd__sug--on .cl-cd__sugsay {
+  color: var(--sv-accent-line);
+}
+.cl-cd__sug > .cl-cd__line,
+.cl-cd__sug > .cl-cd__muted,
+.cl-cd__sug > .cl-cd__strip,
+.cl-cd__sug > .cl-cd__actlinks {
+  margin-left: 36px;
+}
+.cl-cd__sug > .cl-cd__muted {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.cl-cd__sug .cl-cd__rows {
+  margin: 0 -20px -16px;
+}
+.cl-cd__sug .cl-cd__h--sm {
+  margin: 8px 0 0;
+}
+/* a report with no photo near it: said in words, in the photo's place */
+.cl-cd__nophoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 72px;
+  height: 56px;
+  padding: 4px;
+  background: var(--sv-page);
+  color: var(--sv-label);
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+}
+
+/* the "where" tile for a report with no photo: the corner's streets from the city plate */
+.cl-cd__where {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--glass-well, var(--stop-100));
+}
+.cl-cd__where-major {
+  stroke: var(--stop-60);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.cl-cd__where-minor {
+  stroke: var(--stop-80);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.cl-cd__where-ring {
+  fill: none;
+  stroke: var(--stop-0);
+  stroke-width: 4;
+}
+.cl-cd__where-dot {
+  fill: var(--stop-0);
+}
+[data-theme='dark'] .cl-cd__where-major {
+  stroke: var(--stop-40);
+}
+[data-theme='dark'] .cl-cd__where-minor {
+  stroke: var(--stop-20);
+}
+[data-theme='dark'] .cl-cd__where-ring {
+  stroke: var(--stop-100);
+}
+[data-theme='dark'] .cl-cd__where-dot {
+  fill: var(--stop-100);
+}

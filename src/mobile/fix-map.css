@@ -1,0 +1,492 @@
+/* ---- the community map, fix round (dec 13, MapPage.tsx and CrowdMap.tsx): the filters
+   as finger-sized rows above the map, a line under the map that names what is open, and
+   the key with its count steps and a scale line ---- */
+
+/* the head: the title, then how far back the map reaches, kept short so the map and its
+   key are in view on a phone */
+.cl-crowd .cl-crowd__head {
+  padding-bottom: 2px;
+}
+.cl-crowd__head .cl-sv-title {
+  margin-bottom: 10px;
+}
+.cl-crowd__head .cl-sv-sub {
+  margin-bottom: 0;
+}
+/* how far back: bold text links, the one in use in ink and underlined */
+.cl-crowd__when {
+  margin: -4px 0 0;
+}
+.cl-crowd__when.cl-opts--row {
+  align-items: center;
+  gap: 0 14px;
+}
+.cl-crowd__when .cl-opt {
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sv-label);
+}
+.cl-crowd__when .cl-opt[aria-pressed='true'] {
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.cl-crowd__when .cl-sep {
+  margin: 0 -7px;
+  font-size: 13px;
+  color: var(--sv-label);
+}
+
+/* the kinds: one row that scrolls sideways, every target a finger tall */
+.cl-crowd .cl-crowd__fams {
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 16px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.cl-crowd .cl-crowd__fams::-webkit-scrollbar {
+  display: none;
+}
+.cl-crowd .cl-crowd__fam {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.cl-crowd .cl-crowd__fam:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* the line under the map: the place that is open, or bare ground */
+.cl-crowd__said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 16px 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sv-ink);
+}
+.cl-crowd__said-name {
+  font-weight: 700;
+}
+.cl-crowd__said-go {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 0 0 12px;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cl-crowd__said-go:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* the key: the count steps, the hoop, the scale line, and the photos' ring */
+.cl-crowd .cl-crowd__keyrow {
+  padding: 2px 16px 14px;
+}
+.cl-bloomkey__scale {
+  flex: none;
+  color: var(--sv-ink, var(--ink));
+}
+.cl-bloomkey__bar {
+  position: relative;
+  display: inline-block;
+  height: 2px;
+  background: var(--sv-ink, var(--ink));
+}
+.cl-bloomkey__bar::before,
+.cl-bloomkey__bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 7px;
+  background: var(--sv-ink, var(--ink));
+}
+.cl-bloomkey__bar::before {
+  left: 0;
+}
+.cl-bloomkey__bar::after {
+  right: 0;
+}
+.cl-crowd__keynote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+}
+
+/* the list: the place that is open, marked at its left */
+.cl-crowd__row {
+  position: relative;
+}
+.cl-crowd__row--sel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--sv-ink);
+}
+.cl-crowd__row-n .ui-strong {
+  font-size: 15px;
+}
+
+/* the sheet: the place's reports the map leaves out */
+.cl-crowd__offhead {
+  margin: 20px 0 2px;
+  color: var(--sv-ink);
+}
+
+/* ---- the bubbles (dec 13, anqi: "add small bubbles. in each bubble, the place in that area
+   that most needs attention"; CrowdMap's Bubbles): small frosted callouts with a tail to
+   their place, of the ride map's photo callouts' family (RideMap.tsx), holding words. the
+   one text the map carries, by her call. the tone is the count step's ink, as a dot by the
+   name: calm the blue of 3 to 5, warm the orange of 6 to 9, hot the hoop of 10 or more ---- */
+.cl-crowd__bub {
+  --bub-bg: color-mix(in srgb, var(--sv-panel, var(--ground)) 84%, transparent); /* brand-ok: anqi's call dec 13, the bubbles are frosted, the map showing through */
+  --bub-ink: var(--bloom-2);
+  position: absolute;
+  z-index: 3;
+  width: 0;
+  height: 0;
+}
+.cl-crowd__bub--warm {
+  --bub-ink: var(--bloom-3);
+}
+.cl-crowd__bub--hot {
+  --bub-ink: var(--bloom-4);
+}
+/* the tail, one wedge from the bubble's near edge to the edge of its place */
+.cl-crowd__bub-tail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.cl-crowd__bub-tail polygon {
+  fill: var(--bub-bg);
+}
+/* the thin edge round body and tail, in the tone's ink */
+.cl-crowd__bub-edge {
+  fill: none;
+  stroke: var(--bub-ink);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.cl-crowd__bub-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 9px 6px 8px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  background: var(--bub-bg);
+  -webkit-backdrop-filter: blur(6px); /* brand-ok: anqi's call dec 13, frosted bubbles over the map */
+  backdrop-filter: blur(6px); /* brand-ok: anqi's call dec 13, frosted bubbles over the map */
+  border-radius: 10px; /* brand-ok: anqi's call dec 13, the bubbles are speech bubbles, like the ride map's callouts */
+  color: var(--sv-ink, var(--ink));
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cl-crowd__bub-box:hover,
+.cl-crowd__bub-box:active {
+  background: var(--sv-panel, var(--ground));
+}
+.cl-crowd__bub-box:hover + .cl-crowd__bub-tail polygon,
+.cl-crowd__bub-box:active + .cl-crowd__bub-tail polygon {
+  fill: var(--sv-panel, var(--ground));
+}
+.cl-crowd__bub-box:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* a real frame from that place, small, only where one was taken there */
+.cl-crowd__bub-ph {
+  flex: none;
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 6px; /* brand-ok: the photo inside the speech bubble, as the ride map's */
+}
+.cl-crowd__bub-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.cl-crowd__bub-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  white-space: nowrap;
+}
+.cl-crowd__bub-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl-crowd__bub-sub {
+  display: flex;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+/* the kind gives way before the count does */
+.cl-crowd__bub-k {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl-crowd__bub-n {
+  flex: none;
+  white-space: pre;
+}
+/* the tone: the count step's ink, as a dot by the name */
+.cl-crowd__bub-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-marker);
+  background: var(--bub-ink);
+}
+/* hot: the hoop itself, a ring */
+.cl-crowd__bub--hot .cl-crowd__bub-dot {
+  width: 9px;
+  height: 9px;
+  background: none;
+  box-shadow: inset 0 0 0 2.5px var(--bub-ink); /* brand-ok: the hoop, as the key draws it */
+}
+
+/* ---- round 2 (dec 14, anqi: "the phone map should be simpler than the pc one ... the small
+   numbers that show how many people report a place are good"): on the phone, a small round
+   badge with its count on each place of 3 or more, as many as fit (CrowdMap's Field). the
+   badge is the core's own ink with the count in the plate's darkest stop, a button with a
+   finger-sized round tap. the ink's canvas takes taps too (CrowdMap's Bloom listens for
+   them), so a phone's fuzzy targeting no longer snaps a tap meant for the core beside a
+   badge onto the badge: the map finds that place by what is drawn under the finger ---- */
+.cl-crowd__map .cl-crowd__bloom {
+  pointer-events: auto;
+}
+.cl-crowd__badge {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-marker);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cl-crowd__badge--2 {
+  --badge-ink: var(--bloom-2);
+}
+.cl-crowd__badge--3,
+.cl-crowd__badge--4 {
+  --badge-ink: var(--bloom-3);
+}
+.cl-crowd__badge-n {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px; /* brand-ok: a round map marker with its count, as the map's dots had (nov 29) */
+  background: var(--badge-ink);
+  box-shadow: 0 0 0 1.5px var(--pan-ground, var(--map-ground)); /* brand-ok: the ground's own colour round a badge, so it lifts off the halftone */
+  color: var(--stop-0);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+/* closer in, the core is wider than the badge: the count sits on the core itself */
+.cl-crowd__badge--in .cl-crowd__badge-n {
+  box-shadow: none;
+}
+.cl-crowd__badge:active .cl-crowd__badge-n {
+  box-shadow: 0 0 0 2px var(--sv-ink, var(--ink)); /* brand-ok: the press, a ring in ink */
+}
+.cl-crowd__badge:focus-visible {
+  outline: none;
+}
+.cl-crowd__badge:focus-visible .cl-crowd__badge-n {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- a place's sheet opens on the riders' photos from there (dec 14, anqi: "tapping one
+   shows the other riders' photos"): a strip that scrolls sideways, each frame with who took
+   it and when under it, never over it ---- */
+.cl-crowd__photos {
+  display: flex;
+  gap: 8px;
+  margin: 0 -20px 14px;
+  padding: 0 20px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.cl-crowd__photos::-webkit-scrollbar {
+  display: none;
+}
+.cl-crowd__photo {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 96px;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--sv-ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.cl-crowd__photo-img {
+  display: block;
+  width: 96px;
+  height: 128px;
+  overflow: hidden;
+  border-radius: 10px; /* brand-ok: anqi dec 13, thumbnails rounded inside the glass cards */
+  background: var(--stop-0);
+}
+.cl-crowd__photo-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cl-crowd__photo-who {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 14px;
+}
+.cl-crowd__photo-name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cl-crowd__photo-date {
+  margin-top: -3px;
+  font-size: 11px;
+  line-height: 14px;
+}
+.cl-crowd__photo:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-crowd__photo:active .cl-crowd__photo-img {
+  outline: 2px solid var(--sv-ink);
+  outline-offset: 2px;
+}
+.cl-crowd__nophotos {
+  margin: 0 0 12px;
+}
+
+/* ---- the kind's drawing at the left of a sheet's rows (dec 14, anqi: "the icons on the
+   left of list rows are too big"): 28 px, level with the row's first line ---- */
+.cl-crowd .cl-pp__row {
+  align-items: start;
+}
+.cl-crowd .cl-pp__row .cl-sv-sheet__picto {
+  width: 28px;
+  height: 28px;
+  margin-top: -5px;
+  border-radius: 7px; /* brand-ok: anqi dec 13, icon tiles rounded inside the glass cards, a step smaller */
+}
+.cl-crowd .cl-pp__row .cl-sv-sheet__picto .cl-m-pict {
+  width: 22px;
+  height: 17px;
+}
+.cl-crowd .cl-pp__row > .cl-st-pill {
+  align-self: center;
+}
+
+/* ---- rides you can tap into (dec 14, anqi: "some rides are hard to tap into") ---- */
+/* a ride's map: the point a photo callout's tail runs to lets a tap through, to the kind's
+   mark under it or to the map, which opens the nearest callout's moment (RideMap.tsx) */
+.cl-sv-bub__dot {
+  pointer-events: none;
+}
+/* the feed: the whole card is the tap, and it shows the press at once, so a tap that has
+   gone in reads as one while the ride opens */
+.cl-sv--feed > .cl-sv-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out;
+}
+.cl-sv--feed > .cl-sv-card:active {
+  transform: scale(0.985);
+}
+.cl-sv--feed > .cl-sv-card * {
+  pointer-events: none;
+}
+
+/* ---- the key (dec 14): each step's swatch is a core with its halftone either side, as the
+   map now prints a place; the hoop is a ring round an orange core ---- */
+.cl-bloomkey__sw {
+  position: relative;
+}
+.cl-bloomkey__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: var(--radius-marker);
+  background: var(--sw);
+  box-shadow: 0 0 0 1px var(--sv-panel, var(--ground)); /* brand-ok: the hair of ground round a core, as the map draws it */
+}
+.cl-bloomkey__ring {
+  background: radial-gradient(circle, var(--bloom-3) 0 2.5px, transparent 3px); /* brand-ok: the orange core inside the hoop, as a key swatch */
+}

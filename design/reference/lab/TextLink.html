@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="../bundle.js"></script><script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "light");</script><meta charset="utf-8"><title>TextLink</title></head>
+<body>
+<div id="root"></div>
+<script>
+var C = window.CoLook, h = React.createElement, S = C.sample;
+function Demo() {
+  return h('div', { className: 'cl-pad cl-stack' },
+    h('div', { className: 'cl-row-inline' },
+      h(C.TextLink, null, 'confirm'), h(C.TextLink, null, 'dismiss as false alert'), h(C.TextLink, null, 'add to report'),
+      h(C.TextLink, { active: true }, 'rides'), h(C.TextLink, { quiet: true }, 'true color'), h(C.TextLink, { disabled: true }, 'send later')),
+    h('p', { className: 'cl-caption' }, 'default · active · quiet · disabled. hover moves to link-hover with a highlight underline.'));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>
+</body>
+</html>

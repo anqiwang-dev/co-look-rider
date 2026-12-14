@@ -1,0 +1,3 @@
+/* inspector: a tonal shift, no border. text tokens re-point to the inspector's own. */
+.cl-inspector { box-sizing: border-box; width: var(--size-inspector); padding: var(--space-5); background: var(--inspector-ground); color: var(--inspector-ink); overflow: auto;
+  --ink: var(--inspector-ink); --ink-body: var(--inspector-ink); --ink-muted: var(--inspector-ink-muted); --link-hover: var(--inspector-ink-muted); }

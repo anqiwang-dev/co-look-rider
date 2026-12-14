@@ -1,0 +1,8 @@
+.cl-hazard { display: flex; flex-direction: column; gap: var(--space-2); }
+.cl-hazard .heading { color: var(--ink); }
+.cl-hazard__place { color: var(--ink-body); margin-top: -4px; }
+.cl-hazard__count { color: var(--ink-body); }
+.cl-hazard__count b { color: var(--ink); }
+.cl-hazard__label { color: var(--ink-muted); margin-top: var(--space-3); }
+.cl-hazard__hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.cl-hazard__hist li { display: grid; grid-template-columns: 96px 1fr; column-gap: var(--space-3); align-items: baseline; color: var(--ink-body); }
