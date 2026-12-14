@@ -1,0 +1,29 @@
+[
+ {
+  "id": "r-2026-11-15-1413",
+  "date": "nov 15, 2026",
+  "label": "putnam avenue at callender street to callender street at putnam avenue",
+  "distanceKm": 1.1,
+  "alerts": 79,
+  "confirms": 0,
+  "plate": "ride-r-2026-11-15-1409"
+ },
+ {
+  "id": "r-2026-11-15-1409",
+  "date": "nov 15, 2026",
+  "label": "hingham street at putnam avenue to putnam avenue at callender street",
+  "distanceKm": 0.9,
+  "alerts": 44,
+  "confirms": 2,
+  "plate": "ride-r-2026-11-15-1409"
+ },
+ {
+  "id": "r-2026-11-09-am",
+  "date": "nov 9, 2026",
+  "label": "recorded location to newbury street at dartmouth street",
+  "distanceKm": 1.8,
+  "alerts": 2,
+  "confirms": 1,
+  "plate": "backbay"
+ }
+]
