@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { HASH_ROUTES, hrefFor, routeOf } from '../lib/hrefFor';
+import { guideFor, type GuideAct } from './guides';
 
 /* the walkthrough beside the devices (dec 14, anqi: "a walkthrough of the main workflow in
    words beside it, that can be clicked, or a 'watch a demo' that plays like a screen
@@ -140,8 +141,48 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
   const first = tourOf(start);
   const [at, setAt] = useState<number | null>(first.at);
   const [playing, setPlaying] = useState(false);
-  const [ptr, setPtr] = useState<{ x: number; y: number; press: boolean } | null>(null);
+  const [ptr, setPtr] = useState<{ x: number; y: number; press: boolean; tip?: string } | null>(null);
   const run = useRef(0);
+  // the screen the device is on, for its guide
+  const [route, setRoute] = useState(start.split(/[?&]tour=/)[0]);
+  const [gAt, setGAt] = useState<number | null>(null);
+  const [gPlaying, setGPlaying] = useState(false);
+  const guide = guideFor(device, route);
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      try {
+        const w = frame.current?.contentWindow;
+        if (w && w.document.querySelector('#root > *')) setRoute(routeOf(w));
+      } catch {
+        /* another origin */
+      }
+    }, 400);
+    return () => window.clearInterval(t);
+  }, [frame]);
+  // a new screen: its own guide, from the top
+  const gKey = guide?.key || '';
+  useEffect(() => {
+    setGAt(null);
+    if (!playing) setPtr(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gKey]);
+  // the pointer left resting on a guide's thing goes when the person scrolls or touches the app
+  const resting = !!ptr && !playing && !gPlaying;
+  useEffect(() => {
+    if (!resting) return;
+    const w = frame.current?.contentWindow;
+    if (!w) return;
+    const clear = () => setPtr(null);
+    const opts = { capture: true, once: true } as const;
+    w.addEventListener('wheel', clear, opts);
+    w.addEventListener('pointerdown', clear, opts);
+    w.addEventListener('touchmove', clear, opts);
+    return () => {
+      w.removeEventListener('wheel', clear, opts);
+      w.removeEventListener('pointerdown', clear, opts);
+      w.removeEventListener('touchmove', clear, opts);
+    };
+  }, [resting, frame]);
 
   const toOther = (n: number, play: boolean) => {
     const s = STEPS[n - 1];
@@ -150,10 +191,12 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
   };
 
   /** point at a control in the device, from the page round it */
-  const pointAt = async (el: HTMLElement, press: boolean) => {
+  const pointAt = async (el: HTMLElement, press: boolean, tip?: string) => {
     const f = frame.current;
     if (!f) return;
-    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    // a tall thing shows its top; anything else comes to the middle
+    const vh = el.ownerDocument.defaultView?.innerHeight || 800;
+    el.scrollIntoView({ block: el.getBoundingClientRect().height > vh * 0.7 ? 'start' : 'center', behavior: 'smooth' });
     // wait for the scroll to come to rest before measuring
     let last = -1;
     for (let i = 0; i < 20; i++) {
@@ -166,15 +209,15 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
     const k = fr.width / (f.offsetWidth || fr.width);
     const r = el.getBoundingClientRect();
     const x = fr.left + (r.left + Math.min(r.width / 2, 120)) * k;
-    const y = fr.top + (r.top + Math.min(r.height / 2, 40)) * k;
-    setPtr({ x, y, press: false });
+    const y = fr.top + Math.max(12, Math.min(r.top + Math.min(r.height / 2, 40), (f.offsetHeight || fr.height) - 12)) * k;
+    setPtr({ x, y, press: false, tip });
     await sleep(700);
     if (press) {
-      setPtr({ x, y, press: true });
+      setPtr({ x, y, press: true, tip });
       await sleep(220);
       el.click();
       await sleep(260);
-      setPtr({ x, y, press: false });
+      setPtr({ x, y, press: false, tip });
     }
   };
 
@@ -201,14 +244,55 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
         }
         continue;
       }
-      await pointAt(el, !!a.press);
+      await pointAt(el, !!a.press, s.title);
       await sleep(a.rest ?? 1000);
     }
     return run.current === me;
   };
 
+  /** one of the guide's things on this screen: point at it, with its line */
+  const guideStep = async (i: number, me: number): Promise<boolean> => {
+    const g = guide;
+    const w = frame.current?.contentWindow;
+    if (!g || !w) return false;
+    setGAt(i);
+    const st = g.steps[i];
+    let shown = false;
+    for (const a of st.acts as GuideAct[]) {
+      if (run.current !== me) return false;
+      const el = await waitFor(() => a.find(w.document), a.optional ? 600 : 2500);
+      if (run.current !== me) return false;
+      if (!el) continue;
+      await pointAt(el, !!a.press, st.tip);
+      shown = true;
+      await sleep(a.rest ?? 300);
+    }
+    return shown && run.current === me;
+  };
+  const showGuide = async (from: number | null) => {
+    if (!guide) return;
+    const me = ++run.current;
+    setPlaying(false);
+    if (from !== null) {
+      setGPlaying(false);
+      await guideStep(from, me);
+      return;
+    }
+    setGPlaying(true);
+    for (let i = 0; i < guide.steps.length; i++) {
+      if (run.current !== me) return;
+      await guideStep(i, me);
+      await sleep(2200);
+    }
+    if (run.current === me) {
+      setGPlaying(false);
+      setPtr(null);
+    }
+  };
+
   const playFrom = async (n: number, auto: boolean) => {
     const me = ++run.current;
+    setGPlaying(false);
     setPlaying(auto);
     for (let k = n; k <= STEPS.length; k++) {
       if (run.current !== me) return;
@@ -229,6 +313,7 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
   const stop = () => {
     run.current++;
     setPlaying(false);
+    setGPlaying(false);
     setPtr(null);
   };
 
@@ -241,11 +326,56 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const guideEl = guide ? (
+    <section className={`pl-guide pl-guide--${layout}`} aria-label={`a guide to this screen: ${guide.name}`}>
+      <div className="pl-guide__head">
+        <span className="pl-guide__name">
+          <span className="pl-lbl">this screen</span>
+          <span className="pl-guide__title">{guide.name}</span>
+        </span>
+        {gPlaying ? (
+          <button type="button" className="pl-btn2 pl-btn--s" onClick={stop}>
+            stop
+          </button>
+        ) : (
+          <button type="button" className="pl-btn2 pl-btn--s pl-guide__show" onClick={() => showGuide(null)}>
+            <svg width="9" height="11" viewBox="0 0 10 12" aria-hidden>
+              <path d="M1 1 L9 6 L1 11 Z" />
+            </svg>
+            show me
+          </button>
+        )}
+      </div>
+      {layout === 'column' ? <p className="pl-cap pl-guide__line">{guide.line}</p> : null}
+      <ol className="pl-guide__steps">
+        {guide.steps.map((g, i) => (
+          <li key={guide.key + i}>
+            <button type="button" className={`pl-guide__step${gAt === i ? ' pl-guide__step--on' : ''}`} onClick={() => showGuide(i)}>
+              <span className="pl-guide__n">{'abc'[i]}</span>
+              <span className="pl-guide__text">
+                <span className="pl-guide__t">{g.title}</span>
+                {layout === 'column' ? <span className="pl-cap">{g.tip}</span> : null}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ) : null;
+
+  const tipAt = ptr?.tip
+    ? {
+        left: Math.max(12, Math.min(ptr.x - 24, window.innerWidth - 272)),
+        top: ptr.y + 26 + 70 > window.innerHeight ? ptr.y - 26 - 56 : ptr.y + 26,
+      }
+    : null;
+
   return (
     <>
+      {layout === 'column' ? guideEl : null}
       <div className={`pl-tour pl-tour--${layout}`}>
         <div className="pl-tour__head">
-          <span className="pl-lbl">how it works</span>
+          <span className="pl-lbl">the whole story</span>
           {playing ? (
             <button type="button" className="pl-btn2 pl-btn--s" onClick={stop}>
               stop
@@ -266,7 +396,7 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
                 <span className="pl-tour__n">{i + 1}</span>
                 <span className="pl-tour__text">
                   <span className="pl-tour__title">{layout === 'row' ? s.short : s.title}</span>
-                  {layout === 'column' ? <span className="pl-cap">{s.line}</span> : null}
+                  {layout === 'column' && at === i + 1 ? <span className="pl-cap">{s.line}</span> : null}
                 </span>
                 <span className="pl-tour__dev">{s.device === 'phone' ? 'phone' : 'desk'}</span>
               </button>
@@ -274,7 +404,13 @@ export function Tour({ device, frame, start, layout }: { device: Device; frame: 
           ))}
         </ol>
       </div>
+      {layout === 'row' ? guideEl : null}
       {ptr ? <span className={`pl-pointer${ptr.press ? ' pl-pointer--press' : ''}`} style={{ left: ptr.x, top: ptr.y }} aria-hidden /> : null}
+      {ptr?.tip && tipAt ? (
+        <span className="pl-pointip" style={tipAt} role="status">
+          {ptr.tip}
+        </span>
+      ) : null}
     </>
   );
 }

@@ -2261,7 +2261,6 @@ button.pl-city__place {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px 8px;
-  margin: 18px 0 6px;
 }
 .pl-mdcase__cell {
   display: flex;
@@ -2274,8 +2273,8 @@ button.pl-city__place {
   cursor: pointer;
   transition: transform 0.18s ease;
 }
-.pl-mdcase__cell:hover {
-  transform: translateY(-2px) rotate(-2deg);
+.pl-mdcase__cell:hover .pl-mdcase__name {
+  color: var(--pl-accent-deep);
 }
 .pl-mdcase__name {
   font-size: 12.5px;
@@ -2384,4 +2383,84 @@ button.pl-city__place {
 }
 .cl-crowd__sw--layout {
   --fam-mark: var(--pl-fam-layout);
+}
+
+/* ---- the medals hung again (dec 15): two wide straps, a medal that turns ---- */
+.pl-mdcase {
+  margin: 16px 0 6px;
+}
+.pl-mdcase__cell {
+  gap: 4px;
+}
+/* the names on one line across a row, whatever each medal's height */
+.pl-mdcase__cell .pl-mdcase__name {
+  margin-top: auto;
+}
+.pl-mdhang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: pl-md-sway 4.6s ease-in-out infinite;
+}
+.pl-ribbon {
+  display: block;
+  position: relative;
+  z-index: 0;
+}
+.pl-mdhang .pl-spin,
+.pl-mdbig .pl-spin {
+  z-index: 1;
+}
+@keyframes pl-md-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+.pl-spin {
+  display: inline-block;
+  position: relative;
+  perspective: 700px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.pl-spin:active {
+  cursor: grabbing;
+}
+.pl-spin__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.pl-spin__slice,
+.pl-spin__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.pl-spin__face {
+  backface-visibility: hidden;
+}
+.pl-spin__slice svg,
+.pl-spin__face svg {
+  display: block;
+}
+.cl-sv .cl-md-sheet__art.pl-mdbig,
+.pl-mdbig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pl-spin__hint {
+  text-align: center;
+  margin: -4px 0 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-mdhang {
+    animation: none;
+  }
 }

@@ -201,7 +201,7 @@ export const DESIGNS: Record<string, Design> = {
 DESIGNS.candy = DESIGNS['step-10'];
 
 /** one medal, drawn on a 120 square */
-export function MedalBadge({ id, size = 96, locked = false }: { id: string; size?: number; locked?: boolean }) {
+export function MedalBadge({ id, size = 96, locked = false, flat = false }: { id: string; size?: number; locked?: boolean; flat?: boolean }) {
   const uid = useId().replace(/:/g, '');
   const d = DESIGNS[id] || DESIGNS['step-100'];
   const path = d.shape === 'bike' ? '' : SHAPE[d.shape];
@@ -225,14 +225,14 @@ export function MedalBadge({ id, size = 96, locked = false }: { id: string; size
       </defs>
       {d.shape === 'bike' ? (
         <g style={{ fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }}>
-          {!locked ? <path d={BIKE} transform="translate(0 4)" className="pl-medal__shadow pl-medal__shadow--line" strokeWidth={21} /> : null}
+          {!locked && !flat ? <path d={BIKE} transform="translate(0 4)" className="pl-medal__shadow pl-medal__shadow--line" strokeWidth={21} /> : null}
           <path d={BIKE} stroke={`url(#m${uid})`} strokeWidth={21} />
           <path d={BIKE} stroke={`url(#e${uid})`} strokeWidth={12} />
           <path d={BIKE} stroke={CREAM} strokeOpacity={locked ? 0 : 0.35} strokeWidth={3} transform="translate(-1.5 -1.5)" /> {/* brand-ok: anqi dec 14, the glint on the bike medal */}
         </g>
       ) : null}
       {/* its shadow on the page */}
-      {!locked && path ? <path d={path} transform="translate(0 4)" className="pl-medal__shadow" /> : null}
+      {!locked && !flat && path ? <path d={path} transform="translate(0 4)" className="pl-medal__shadow" /> : null}
       {/* the metal rim and the enamel */}
       {path ? (
         <>
@@ -251,6 +251,88 @@ export function MedalBadge({ id, size = 96, locked = false }: { id: string; size
         {/* a glint of light across the top */}
         {!locked && path ? <ellipse cx={34} cy={18} rx={70} ry={26} transform="rotate(-24 34 18)" fill={CREAM} opacity={0.22} /> : null}
       </g>
+    </svg>
+  );
+}
+
+/* ---------------- hung and turned (dec 15, anqi: "奖牌我还是想有两根棍子挂在上面那种，或者就是整个可以rotate") ----------------
+   the medals hang again from the wall's two wooden rods, each on a short ribbon of two straps
+   in its own colours, and each can be turned: dragged round, or spun with a tap in the big
+   view. a turned medal has a back, the silhouette in plain metal with its name struck into
+   it, and an edge between the two, so it reads as a thing with thickness, not a card. */
+
+/** the colours of a medal, for its ribbon and back */
+export function medalColours(id: string, locked = false) {
+  const d = DESIGNS[id] || DESIGNS['step-100'];
+  return { metal: METAL[locked ? 'locked' : d.metal], enamel: ENAMEL[locked ? 'locked' : d.enamel], shape: d.shape };
+}
+
+/** a slice of the medal's edge: its silhouette in the metal's dark */
+export function MedalEdge({ id, size, locked = false }: { id: string; size: number; locked?: boolean }) {
+  const { metal, shape } = medalColours(id, locked);
+  return (
+    <svg viewBox="0 0 120 124" width={size} height={(size * 124) / 120} aria-hidden className="pl-medal">
+      {shape === 'bike' ? <path d={BIKE} fill="none" stroke={metal[2]} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" /> : <path d={SHAPE[shape]} fill={metal[2]} stroke={metal[2]} strokeWidth={7} strokeLinejoin="round" />}
+    </svg>
+  );
+}
+
+/** the back: the silhouette, mirrored, in plain metal, the name struck in */
+export function MedalBack({ id, size, locked = false, lines }: { id: string; size: number; locked?: boolean; lines: string[] }) {
+  const uid = useId().replace(/:/g, '');
+  const { metal, shape } = medalColours(id, locked);
+  const ink = locked ? LOCKED_INK : metal[2];
+  return (
+    <svg viewBox="0 0 120 124" width={size} height={(size * 124) / 120} aria-hidden className="pl-medal">
+      <defs>
+        <linearGradient id={`b${uid}`} x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={metal[0]} />
+          <stop offset="0.5" stopColor={metal[1]} />
+          <stop offset="1" stopColor={metal[2]} />
+        </linearGradient>
+      </defs>
+      <g transform="translate(120 0) scale(-1 1)">
+        {shape === 'bike' ? (
+          <path d={BIKE} fill="none" stroke={`url(#b${uid})`} strokeWidth={21} strokeLinecap="round" strokeLinejoin="round" />
+        ) : (
+          <path d={SHAPE[shape]} fill={`url(#b${uid})`} stroke={metal[2]} strokeWidth={8} strokeLinejoin="round" />
+        )}
+      </g>
+      {shape === 'bike' ? null : (
+        <g style={{ fill: ink, fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
+          {lines.slice(0, 3).map((t, i) => (
+            <text key={i} x={60} y={62 + (i - (Math.min(lines.length, 3) - 1) / 2) * 15} textAnchor="middle" style={{ fontSize: i === 0 ? 12 : 9.5, fontWeight: i === 0 ? 700 : 400 }}>
+              {t}
+            </text>
+          ))}
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** how far down the medal's outline is at its middle, on the 120 square: the straps end
+ *  behind it there, whatever the shape */
+const TOP: Record<ShapeName, number> = {
+  bubble: 14, bell: 9, megaphone: 30, shield: 9, diamond: 7, lane: 7, houses: 40, pin: 7, heart: 30, cone: 8, bridge: 47,
+  pennant: 30, tree: 6, moon: 9, octagon: 7, hexagon: 7, pentagon: 7, gear: 5, burst: 4, sun: 3, star: 3, wheel: 7, laurel: 7, bike: 46,
+};
+export const hangTop = (id: string) => TOP[(DESIGNS[id] || DESIGNS['step-100']).shape] ?? 8;
+
+/** the ribbon (dec 15, anqi's picture of the old medals): two wide straps, one in the
+ *  enamel, one in the metal, coming down in a v and tucked behind the medal's top */
+export function MedalRibbon({ id, locked = false, w }: { id: string; locked?: boolean; w: number }) {
+  const { metal, enamel } = medalColours(id, locked);
+  const W = 40;
+  const H = 40;
+  // a strap: its top edge level, slanting in to the middle, running on behind the medal
+  const strap = (xTop: number, xBot: number) => `M${xTop - 6.5} 0H${xTop + 6.5}L${xBot + 6.5} ${H}H${xBot - 6.5}Z`;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width={w} height={(w * H) / W} aria-hidden className="pl-ribbon">
+      <path d={strap(10, 23)} fill={locked ? enamel[1] : enamel[1]} />
+      <path d={strap(30, 17)} fill={locked ? metal[1] : metal[1]} />
+      {/* a crease where the straps turn, a little darker */}
+      <path d={strap(30, 17)} fill="none" stroke={metal[2]} strokeOpacity={0.35} strokeWidth={0.8} /> {/* brand-ok: the edge of a ribbon */}
     </svg>
   );
 }

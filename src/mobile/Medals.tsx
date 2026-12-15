@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '../lib/util';
-import { MedalBadge } from '../pl/MedalBadge';
+import { MedalBadge, MedalRibbon, hangTop } from '../pl/MedalBadge';
+import { SpinMedal } from '../pl/SpinMedal';
 import { PER, STEPS, progressOf } from './points';
 
 /* medals on the me tab (anqi's call, nov 29), after codoon, which gives every race its own
@@ -191,6 +192,19 @@ function stepState(m: StepMedal, points: number, nextAt: number | null): MedalSt
 
 const stepStatus = (s: MedalState) => (s.earned ? 'earned' : s.progress || 'not yet');
 
+/** what is struck into a medal's back: its name, in lines that fit, then earned or not */
+function backLines(m: Medal, s: MedalState): string[] {
+  const out: string[] = [];
+  for (const w of m.name.split(' ')) {
+    const last = out[out.length - 1];
+    if (last && (last + ' ' + w).length <= 12) out[out.length - 1] = last + ' ' + w;
+    else out.push(w);
+  }
+  return [...out.slice(0, 2), s.earned ? (s.earned === 'earned' ? 'earned' : `earned ${s.earned}`) : 'not yet'];
+}
+
+
+
 /** the shelf on the me tab (dec 14): the count, the points bar toward the next medal, and a
  *  wall of only what is earned and the next one or two, on the two wooden rods. "see all
  *  20" opens every medal, with how each is earned */
@@ -230,10 +244,15 @@ export function MedalShelf({ facts, points }: { facts: MedalFacts; points: Medal
       <div className="cl-md-bar" role="img" aria-label={pr.next ? `${points.points} of ${pr.next.at} points to the next medal, ${pr.next.medal}` : `${points.points} points: every medal earned`}>
         <span className="cl-md-bar__fill" style={{ width: `${Math.round(pr.frac * 100)}%` }} />
       </div>
+      {/* dec 15 (anqi: "奖牌我还是想有两根棍子挂在上面那种", and a picture of the old ones):
+          each medal on two wide straps again, tucked behind its top; drag one to turn it */}
       <div className="pl-mdcase">
-        {wall.map(({ medal: m, state: s }) => (
+        {wall.map(({ medal: m, state: s }, i) => (
           <button key={m.id} type="button" className={cx('pl-mdcase__cell', !s.earned && 'pl-mdcase__cell--locked')} onClick={() => setOpen(m.id)} aria-haspopup="dialog" aria-label={`${m.name}, ${s.earned ? 'earned' : 'not yet'}`}>
-            <MedalArt medal={m} size={68} locked={!s.earned} />
+            <span className="pl-mdhang" style={{ animationDelay: `${-i * 1.4}s` }}>
+              <MedalRibbon id={m.id} locked={!s.earned} w={44} />
+              <SpinMedal id={m.id} size={64} locked={!s.earned} lines={backLines(m, s)} className="pl-mdhang__medal" style={{ marginTop: -Math.round((hangTop(m.id) * 64) / 120 + 10) }} />
+            </span>
             <span className="pl-mdcase__name">{m.name}</span>
           </button>
         ))}
@@ -318,9 +337,11 @@ function MedalSheet({ medal, state, status, onClose }: { medal: Medal; state: Me
           </button>
         </p>
         <section className="cl-sv-panel cl-md-sheet__body">
-          <span className={cx('cl-md-sheet__art', !earned && 'cl-md-sheet__art--locked')}>
-            <MedalArt medal={medal} size={132} locked={!earned} />
+          <span className={cx('cl-md-sheet__art pl-mdbig', !earned && 'cl-md-sheet__art--locked')}>
+            <MedalRibbon id={medal.id} locked={!earned} w={92} />
+            <SpinMedal id={medal.id} size={140} locked={!earned} lines={backLines(medal, state)} spinOnTap spinOnShow={earned} className="pl-mdbig__medal" style={{ marginTop: -Math.round((hangTop(medal.id) * 140) / 120 + 20) }} />
           </span>
+          <p className="cl-sv-label pl-spin__hint">drag it round, or tap to spin it</p>
           <p className="heading cl-md-sheet__name">{medal.name}</p>
           <p className={cx('cl-md-sheet__status', earned && 'cl-md-sheet__status--earned')}>{status}</p>
           <p className="cl-md-how">{medal.how}</p>

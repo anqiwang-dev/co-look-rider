@@ -102,7 +102,7 @@ export function PhoneStage({ start }: { start: string }) {
       </div>
       <div className="pl-stage__cap pl-stage__cap--tour">
         <p className="pl-h2">co-look for riders</p>
-        <p className="pl-cap">the rider’s app · click any step, or watch a demo</p>
+        <p className="pl-cap">the rider’s app · a guide for each screen, or the whole story as a demo</p>
         <Tour device="phone" frame={frame} start={start} layout="column" />
         <p className="pl-stage__links">
           <button type="button" className="pl-link" onClick={() => go('/city')}>
@@ -139,7 +139,7 @@ const MDH = LID_H + BASE_H;
 
 export function MacStage({ start }: { start: string }) {
   usePlateFollow();
-  const s = useFit(MDW, MDH + 70, { x: 48, y: 24 });
+  const s = useFit(MDW, MDH + 124, { x: 48, y: 24 });
   const [src] = useState(() => hrefFor(start));
   const frame = useRef<HTMLIFrameElement>(null);
   const [addr, setAddr] = useState(start);
