@@ -1,8 +1,7 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react';
 import type { City } from '../data/types';
 import { PanMap, S_MAX, type Box, type PanMapHandle } from '../mobile/PanMap';
-import { Picto } from '../mobile/HazardPicker';
-import { Bubble } from './Bubble';
+import { Bubble, Sketch } from './Bubble';
 import './pl.css';
 
 /* the community map, simpler (dec 14, anqi: "the map is broken up", "too many words",
@@ -151,7 +150,7 @@ export function PlaceThumb({ photo, tag, size = 56 }: { photo?: string; tag?: st
   if (photo) return <img className="pl-ph pl-thumb" src={photo} alt="" loading="lazy" style={{ width: size, height: size }} />;
   return (
     <span className="pl-thumb pl-thumb--none" style={{ width: size, height: size }} aria-hidden>
-      <Picto tag={tag || 'other'} />
+      <Sketch tag={tag || 'other'} />
     </span>
   );
 }

@@ -210,7 +210,7 @@ export function MePage() {
           clear ground (dec 14, anqi: the real render, not a line drawing) */}
       <section className="cl-sv-panel cl-me-unitp">
         <button type="button" className="cl-me-unit" onClick={() => navigate(setupLeft ? '/m/unit?from=/m/me#set-up' : '/m/unit?from=/m/me')}>
-          <img className="cl-me-unit__render" src="/device/unit-v14-thumb.webp" alt="" />
+          <img className="cl-me-unit__render" src="/device/unit-thumb-clean.webp" alt="" />
           <span className="cl-me-unit__text">
             <span className="ui-strong">your unit</span>
             {setupLeft ? (

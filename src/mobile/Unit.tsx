@@ -1,15 +1,13 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './unit-line.css';
 import { useLocation } from 'react-router-dom';
 import { cx } from '../lib/util';
 import { TextLink } from '../components/TextLink';
 import { useRideIndex, type RideEntry } from './store';
 import { SETUP_STEPS, setSetupDone, useSetup, type SetupStep } from './settings';
-import type { UnitSpot } from './UnitModel';
 import './fix-me.css';
 
 // three.js and the model load only here, in their own chunk
-const UnitModel = lazy(() => import('./UnitModel'));
 
 /* your unit: the device page, reached from the line mark at the top and from the unit card
    on the me tab. dec 13 (anqi): the team's blender renders in place of the sketches (front
@@ -44,44 +42,15 @@ export function lastRideOff(index: RideEntry[] | null): string | null {
   return last.date.replace(/,?\s*\d{4}$/, '');
 }
 
-/** where WebGL can run; where it cannot, the stills of the same model stand in */
-function canGl(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
-
-/** the unit in 3d: it turns slowly; a tap on it, or on "take it apart", moves each part out
- *  along anqi's manifest, and once apart the parts carry the numbers of the list below.
- *  until the model is in (and where WebGL cannot run) two stills of the same model stand
- *  in, together and apart, rendered from it on a clear ground */
-function Unit3D() {
-  const [open, setOpen] = useState(false);
-  const [state, setState] = useState<'loading' | 'ready' | 'failed'>(() => (canGl() ? 'loading' : 'failed'));
-  const toggle = () => setOpen((o) => !o);
+/** the unit on the bar, the clean render (dec 14, late, anqi: "don't use this, use the clean
+ *  model on the handlebar"): the 3d model is gone from here; the inside is the team's own
+ *  exploded render further down, which "see inside" scrolls to */
+function UnitHero() {
   return (
-    <div className={cx('cl-un3d', open && 'cl-un3d--open', state === 'ready' && 'cl-un3d--ready')}>
-      <div className="cl-un3d__box">
-        {state !== 'ready' ? (
-          <button type="button" className="cl-un3d__stills" onClick={toggle} aria-pressed={open} aria-label={open ? 'the unit taken apart. tap to put it back together' : 'the unit. tap to take it apart'}>
-            <img className="cl-un3d__still cl-un3d__still--shut" src={DEVICE + 'unit-v14-shut.webp'} alt="" />
-            <img className="cl-un3d__still cl-un3d__still--open" src={DEVICE + 'unit-v14-open.webp'} alt="" />
-          </button>
-        ) : null}
-        {state !== 'failed' ? (
-          <Suspense fallback={null}>
-            <UnitModel src={DEVICE + 'unit-v14.gltf.json'} open={open} spots={SPOTS_3D} onToggle={toggle} onReady={() => setState('ready')} onFail={() => setState('failed')} />
-          </Suspense>
-        ) : null}
-      </div>
+    <div className="pl-unithero">
+      <img src={DEVICE + 'unit-on-bar-hero.webp'} alt="the co-look unit in its blue aluminium case, strapped to a handlebar" width={1100} height={408} />
       <p className="cl-un3d__acts">
-        <TextLink onClick={toggle} aria-pressed={open}>
-          {open ? 'put it back together' : 'take it apart'}
-        </TextLink>
-        <span className="cl-sv-label">{open ? (state === 'ready' ? 'the numbers match the parts list below' : 'the parts are listed below') : 'or tap the unit'}</span>
+        <TextLink onClick={() => document.getElementById('inside')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>see inside</TextLink>
       </p>
     </div>
   );
@@ -246,23 +215,6 @@ const SPOTS: [number, number, number][] = [
   [9, 92, 870],
 ];
 
-/* the same numbers on the 3d model, by the node names in enclosure/v14_parts_manifest.json:
-   4 sits on the gps board and on its antenna, 8 on the lid and on the body, 9 on the
-   buzzers and on their driver board (the uln2803a) */
-const SPOTS_3D: UnitSpot[] = [
-  { n: 1, parts: ['rplidar_c1'] },
-  { n: 2, parts: ['ai_camera'] },
-  { n: 3, parts: ['raspberry_pi_5'] },
-  { n: 4, parts: ['gps_board'] },
-  { n: 4, parts: ['gps_antenna'] },
-  { n: 5, parts: ['bno085_imu'] },
-  { n: 6, parts: ['button_1', 'button_2'] },
-  { n: 7, parts: ['c1_usb_board'] },
-  { n: 8, parts: ['lid'] },
-  { n: 8, parts: ['tub_feet'] },
-  { n: 9, parts: ['coin_buzzer_1', 'coin_buzzer_2'] },
-  { n: 9, parts: ['uln2803a'] },
-];
 
 function ExplodedLine() {
   return (
@@ -298,8 +250,7 @@ export function Unit() {
       <section className="cl-sv-panel cl-sv-head">
         <h1 className="heading cl-sv-title">your unit</h1>
         <p className="cl-sv-label">one case on the bar: 15 by 8 cm, the lidar on top, the camera to the front, two buttons on the back toward you.</p>
-        <Unit3D />
-        <p className="cl-sv-label cl-un-versions">the case design (v14) as the team modelled it, in the blue aluminium skin of the team&apos;s render.</p>
+        <UnitHero />
       </section>
 
       {/* what the phone knows of the unit, as garmin's device page opens */}
@@ -325,8 +276,7 @@ export function Unit() {
 
       <section className="cl-sv-panel">
         <p className="subheading cl-sv-h2">on the bike</p>
-        <img className="cl-un-onbar" src={DEVICE + 'unit-on-bar.webp'} alt="the unit on a handlebar, held by two rubber straps" width={760} height={285} />
-        <p className="cl-sv-label cl-un-caption">below, the unit as you see it from the saddle: the bar across, the case on it, its two buttons on the back.</p>
+        <p className="cl-sv-label cl-un-caption">the unit as you see it from the saddle: the bar across, the case on it, its two buttons on the back.</p>
         <ol className="cl-un-steps">
           <Step n={1} button="left" act="start" side="l">
             hold the left button a second and a half: it starts recording.
@@ -341,7 +291,7 @@ export function Unit() {
         <p className="cl-sv-label">no screen and no sound: the unit’s page on your phone shows “rec” while it records. buzzers that warn you are planned, and are not in the unit yet.</p>
       </section>
 
-      <section className="cl-sv-panel">
+      <section className="cl-sv-panel" id="inside">
         <p className="subheading cl-sv-h2">inside</p>
         <ExplodedLine />
         <ol className="cl-un-parts cl-un-parts--num">

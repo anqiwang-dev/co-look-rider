@@ -19,7 +19,6 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0",
-    "roughjs": "^4.6.6",
     "three": "^0.187.0"
   },
   "devDependencies": {

@@ -9,23 +9,21 @@
   /* the ink and its greys, drawn from co-look's navy and indigo, not neutral grey (anqi, dec 14
      evening: "not black and white; keep our blue and purple") */
   --pl-ink: var(--stop-0);
-  --pl-body: #3a3d6b; /* brand-ok: anqi dec 14, navy-indigo body text, between stop 0 and stop 40 */
-  --pl-muted: #676c99; /* brand-ok: anqi dec 14, a lilac slate for labels */
-  --pl-faint: #9ea3c7; /* brand-ok: anqi dec 14, quiet labels and empty glyphs, lilac */
-  --pl-line: #c7cbe8; /* brand-ok: anqi dec 14, outlines of controls, lilac */
-  --pl-rule: #e1e4f4; /* brand-ok: anqi dec 14, rules, a lilac hairline */
-  --pl-fill: #eaedfa; /* brand-ok: anqi dec 14, tags, light lilac */
-  --pl-well: #f2f4fc; /* brand-ok: anqi dec 14, wells, the lightest lilac */
+  --pl-body: #3b3f5c; /* brand-ok: anqi dec 14 late, body text, a quieter navy (the older, cleaner screens) */
+  --pl-muted: #6d7288; /* brand-ok: anqi dec 14 late, labels, a cool slate */
+  --pl-faint: #a4a9ba; /* brand-ok: anqi dec 14 late, quiet labels, cool grey */
+  --pl-line: #d5d9e3; /* brand-ok: anqi dec 14 late, outlines of controls, cool grey */
+  --pl-rule: #e9ecf2; /* brand-ok: anqi dec 14 late, rules, a cool hairline */
+  --pl-fill: #f0f2f7; /* brand-ok: anqi dec 14 late, tags, a cool grey */
+  --pl-well: #f5f7fa; /* brand-ok: anqi dec 14 late, wells, the lightest grey */
   --pl-paper: #ffffff; /* brand-ok: anqi dec 14, the cards */
   /* the page under the cards: v37's ground, cool near-white with blue washes and a little lilac */
-  --pl-ground: #eef6fd; /* brand-ok: anqi dec 14, v37's cool near-white ground (stop 100 with a touch of stop 80) */
-  --pl-field:
-    radial-gradient(75% 45% at 0% 0%, #8bcbf638, transparent 72%), /* brand-ok: anqi dec 14, a faint blue wash, as in v37 */
-    radial-gradient(60% 50% at 100% 55%, #c9c0f238, transparent 74%), /* brand-ok: anqi dec 14, a little lilac in the page, as in v37 */
-    radial-gradient(80% 40% at 15% 100%, #8bcbf624, transparent 72%); /* brand-ok: anqi dec 14, a faint blue wash, as in v37 */
+  --pl-ground: #f6f8fb; /* brand-ok: anqi dec 14 late, a plain cool near-white ground, as on the older screens */
+  /* dec 14 late (anqi: "the older interface is cleaner"): no washes on the page */
+  --pl-field: none;
   --pl-accent: var(--stop-40);
   --pl-accent-deep: var(--stop-20);
-  --pl-accent-wash: #e6e9fa; /* brand-ok: anqi dec 14, a chosen row, indigo at 12 percent */
+  --pl-accent-wash: #eceffa; /* brand-ok: anqi dec 14 late, a chosen row, a light indigo */
   --pl-primary: var(--stop-40);
   --pl-primary-press: var(--stop-20);
   --pl-primary-ink: var(--stop-100);
@@ -47,14 +45,21 @@
   /* the street plate, one look on every map (dec 14, late, anqi: "fix the river colour, some
      are fragmented"): the river a clear soft blue, the parks a lilac tint that never reads
      as water, the streets and buildings quiet */
-  --pl-map-ground: #f6f8fd; /* brand-ok: anqi dec 14, the plate's ground */
-  --pl-map-outside: #eceff8; /* brand-ok: anqi dec 14, past the city line, a quiet lilac grey */
+  --pl-map-ground: #f8f9fb; /* brand-ok: anqi dec 14 late, the plate's ground */
+  --pl-map-outside: #eef0f4; /* brand-ok: anqi dec 14 late, past the city line, a quiet grey */
   --pl-map-water: #c6dcf5; /* brand-ok: anqi dec 14, one blue for the river and the ponds */
-  --pl-map-park: #e9ecf8; /* brand-ok: anqi dec 14, parks, a lilac tint */
-  --pl-map-street: #d9deec; /* brand-ok: anqi dec 14, streets and bridges */
-  --pl-map-figure: #e6e9f3; /* brand-ok: anqi dec 14, buildings */
-  --pl-sketch: #2f73c0; /* brand-ok: anqi dec 14, the blue of her line drawings, for the kinds' sketches */
-  --pl-sketch-wash: #eef3fd; /* brand-ok: anqi dec 14, the paper under a sketch */
+  --pl-map-park: #eceff3; /* brand-ok: anqi dec 14 late, parks, a cool tint */
+  --pl-map-street: #dde1e8; /* brand-ok: anqi dec 14 late, streets and bridges */
+  --pl-map-figure: #e7e9ee; /* brand-ok: anqi dec 14 late, buildings */
+  /* the four families, colour coded (dec 14, late, anqi: "colour code this page"): who fixes
+     it, as on the city's map; checked for colour blind readers (city.css) */
+  --pl-fam-surface: #e69f00; /* brand-ok: hazard family colour, validated for colour blindness */
+  --pl-fam-blocked: #c2338c; /* brand-ok: hazard family colour, validated for colour blindness */
+  --pl-fam-passing: #0072b2; /* brand-ok: hazard family colour, validated for colour blindness */
+  --pl-fam-layout: #009e73; /* brand-ok: hazard family colour, validated for colour blindness */
+  --pl-fam-other: var(--stop-40);
+  --pl-sketch: #1f77b4; /* brand-ok: anqi dec 14 late, the blue of the final deck's hand drawings */
+  --pl-sketch-wash: #ffffff; /* brand-ok: anqi dec 14 late, the drawings sit on white, as in the deck */
 }
 
 /* the dark plate, after the palantir version's dark skin: blueprint's dark greys, the same
