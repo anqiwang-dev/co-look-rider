@@ -1,14 +1,15 @@
 import { useId, type ReactNode } from 'react';
 
-/* the medals, dec 14 late (anqi: "make the medals more creative, not all this blue; each a
-   little different, not even round: a bike's silhouette, or something else"). after apple's
-   activity awards and strava's trophies: each medal is die-cut to its own silhouette (a
-   speech bubble, a bell, a bike, a spanner, a road sign, a chainring, a shield, a nut, a
-   lane, a row of houses, a map pin, a heart, a bridge, a laurel, the moon, the sun ...),
-   rimmed in its own metal (gold, silver, rose gold, bronze), filled with its own enamel, a
-   raised motif in cream on top and a glint of light across it. a medal not yet earned is
-   the same silhouette pressed in pale lilac, no metal, no enamel. the medals are the one
-   place colours outside the six stops are allowed (anqi's call, nov 29), each marked. */
+/* the medals, dec 15 (anqi: "我觉得那个奖牌其实还是就是真正的那个奖牌形状，然后上面有那个小车要好点。
+   现在有点儿太乱七八糟了 ... 可以有一些不一样吧，但是它的整体大概的那个形状和大小应该还是比较一致").
+   back to real medals: every one a round disc of the same size, the co-look bike raised in
+   cream at its middle. they differ in what a medal can differ in and stay one family: the
+   metal of the rim (gold, silver, rose gold, bronze) and how it is struck (plain, beaded,
+   scalloped, milled), the enamel's colour, a pattern in the enamel (candy stripes, rays,
+   snow, confetti, a skyline, the river, the streets), and for the counting ones their
+   number under the bike. a medal not yet earned is the same disc pressed in pale lilac.
+   the die-cut medals of dec 14 are kept in m/retired. the medals are the one place
+   colours outside the six stops are allowed (anqi's call, nov 29), each marked. */
 
 const METAL: Record<string, [string, string, string]> = {
   gold: ['#fff1b8', '#e7b53c', '#a8740f'], // brand-ok: medal metal
@@ -40,247 +41,239 @@ const ENAMEL: Record<string, [string, string]> = {
 const CREAM = '#fffaf0'; // brand-ok: a medal's raised motif
 const LOCKED_INK = '#c4c8df'; // brand-ok: a locked medal's motif
 
-/* ---------------- silhouettes, on a 120 square, about 100 across ---------------- */
+
+/* ---------------- the disc, on a 120 square ---------------- */
+
+const CX = 60;
+const CY = 62;
+const R = 51; // the rim's middle
+const RE = 44; // the enamel
 
 const f = (n: number) => n.toFixed(1);
-const poly = (pts: [number, number][]) => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z';
-const ngon = (n: number, r: number, rot = -90, cx = 60, cy = 60) => poly(Array.from({ length: n }, (_, i) => [cx + r * Math.cos(((rot + (i * 360) / n) * Math.PI) / 180), cy + r * Math.sin(((rot + (i * 360) / n) * Math.PI) / 180)] as [number, number]));
-const star = (n: number, r1: number, r2: number, rot = -90, cx = 60, cy = 60) =>
-  poly(Array.from({ length: n * 2 }, (_, i) => {
-    const a = ((rot + (i * 180) / n) * Math.PI) / 180;
+const ring = (n: number, r1: number, r2: number) =>
+  'M' +
+  Array.from({ length: n * 2 }, (_, i) => {
+    const a = (i * Math.PI) / n - Math.PI / 2;
     const r = i % 2 ? r2 : r1;
-    return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as [number, number];
-  }));
-const circle = (r: number, cx = 60, cy = 60) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-const rrect = (x: number, y: number, w: number, h: number, r: number) => `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+    return `${f(CX + r * Math.cos(a))} ${f(CY + r * Math.sin(a))}`;
+  }).join('L') +
+  'Z';
+/** a scalloped edge: bumps round the disc */
+const scallop = (n: number, r: number, bump: number) => {
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a0 = (i * 2 * Math.PI) / n - Math.PI / 2;
+    const a1 = ((i + 1) * 2 * Math.PI) / n - Math.PI / 2;
+    const am = (a0 + a1) / 2;
+    const p0 = [CX + r * Math.cos(a0), CY + r * Math.sin(a0)];
+    const pm = [CX + (r + bump * 2) * Math.cos(am), CY + (r + bump * 2) * Math.sin(am)];
+    const p1 = [CX + r * Math.cos(a1), CY + r * Math.sin(a1)];
+    d += (i ? '' : `M${f(p0[0])} ${f(p0[1])}`) + `Q${f(pm[0])} ${f(pm[1])} ${f(p1[0])} ${f(p1[1])}`;
+  }
+  return d + 'Z';
+};
+const disc = (r: number) => `M${CX - r} ${CY}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 
-const SHAPE = {
-  bubble: 'M24 14H96Q110 14 110 28V70Q110 84 96 84H56L34 104L38 84H24Q10 84 10 70V28Q10 14 24 14Z',
-  bell: 'M60 8Q66 8 66 14V17Q90 22 92 52L94 78Q96 86 106 92V98H14V92Q24 86 26 78L28 52Q30 22 54 17V14Q54 8 60 8ZM48 102H72Q70 114 60 114Q50 114 48 102Z',
-  megaphone: 'M14 46Q14 40 20 40H40L92 14Q102 10 102 22V98Q102 110 92 106L40 80H36L42 104Q43 110 37 110H30Q26 110 25 106L18 80Q14 80 14 74Z',
-  shield: 'M60 8L104 22V56Q104 92 60 114Q16 92 16 56V22Z',
-  diamond: 'M60 6Q64 6 67 9L111 53Q114 56 114 60Q114 64 111 67L67 111Q64 114 60 114Q56 114 53 111L9 67Q6 64 6 60Q6 56 9 53L53 9Q56 6 60 6Z',
-  lane: rrect(28, 6, 64, 108, 14),
-  houses: 'M8 112V58L30 36L52 58V48L74 26L96 48V40H104V56L112 64V112Z',
-  pin: 'M60 6Q98 6 98 44Q98 72 60 114Q22 72 22 44Q22 6 60 6Z',
-  heart: 'M60 108Q12 74 10 44Q10 16 36 14Q52 14 60 30Q68 14 84 14Q110 16 110 44Q108 74 60 108Z',
-  cone: 'M60 6Q66 6 68 12L100 98H108Q112 98 112 104V110Q112 114 108 114H12Q8 114 8 110V104Q8 98 12 98H20L52 12Q54 6 60 6Z',
-  bridge: 'M6 54Q6 46 14 46H106Q114 46 114 54V104Q114 110 108 110H92Q86 110 86 104Q86 74 60 74Q34 74 34 104Q34 110 28 110H12Q6 110 6 104Z',
-  pennant: 'M18 8Q24 8 24 14V18L108 46Q112 48 108 50L24 80V108Q24 114 18 114Q12 114 12 108V14Q12 8 18 8Z',
-  tree: 'M60 4L86 38H76L100 68H88L112 100H68V116H52V100H8L32 68H20L44 38H34Z',
-  moon: 'M78 8Q46 14 42 52Q40 90 76 108Q72 112 60 112Q14 110 10 60Q12 10 60 8Q70 8 78 8Z',
-  octagon: ngon(8, 54, -67.5),
-  hexagon: ngon(6, 54, -90),
-  pentagon: 'M60 6L112 44Q114 46 113 49L94 108Q93 112 89 112H31Q27 112 26 108L7 49Q6 46 8 44Z',
-  gear: star(16, 56, 47, -90),
-  burst: star(12, 57, 40, -90),
-  sun: star(14, 58, 44, -90),
-  star: star(5, 58, 27, -90),
-  wheel: circle(54),
-  laurel: circle(54),
+type Rim = 'plain' | 'beads' | 'scallop' | 'milled';
+/** the outline of a medal, whatever its rim: all the same size */
+const OUTLINE: Record<Rim, string> = {
+  plain: disc(R + 4),
+  beads: disc(R + 4),
+  scallop: scallop(24, R + 1.5, 1.6),
+  milled: ring(40, R + 5, R + 2.6),
 };
 
-type ShapeName = keyof typeof SHAPE | 'bike';
+/* ---------------- what is on the enamel ---------------- */
 
-/** the one medal cut to a line, not a shape: a bike, drawn as its own frame and wheels */
-const BIKE = 'M10 78a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M66 78a22 22 0 1 0 44 0a22 22 0 1 0 -44 0M32 78L50 46H80L88 78M50 46L60 78L80 46M60 78L45 32M37 32H55M80 46L76 31H88';
-
-/* ---------------- motifs: raised in cream on the enamel ---------------- */
-
-const num = (t: string, size = 34, y = 72) => (
-  <text x={60} y={y} textAnchor="middle" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: size, letterSpacing: '-0.04em' }}>
+const stroke = (d: string, w = 4) => <path d={d} style={{ fill: 'none', strokeWidth: w, strokeLinecap: 'round', strokeLinejoin: 'round' }} />;
+/** the co-look bike, raised in cream: wheels 12 across at 1, the frame between */
+const bike = (cy: number, s = 0.78, w = 4.6) => {
+  const x = CX - 23 * s;
+  return (
+    <g transform={`translate(${f(x)} ${f(cy + 6 * s)}) scale(${s})`}>
+      {stroke('M-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0', w / s)}
+      {stroke('M34 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0', w / s)}
+      {stroke('M0 0L16 -20H38L46 0M16 -20L24 0L38 -20M24 0L12 -28M6 -28H18M38 -20L35 -30H42', w / s)}
+      {/* the unit on the bar */}
+      <rect x={37} y={-36} width={9} height={6} rx={1.5} />
+    </g>
+  );
+};
+const num = (t: string, y = 93, size = 16.5) => (
+  <text x={CX} y={y} textAnchor="middle" style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: size, letterSpacing: '-0.02em' }}>
     {t}
   </text>
 );
-const stroke = (d: string, w = 7) => <path d={d} style={{ fill: 'none', strokeWidth: w, strokeLinecap: 'round', strokeLinejoin: 'round' }} />;
-const bikeMotif = (x: number, y: number, s: number, w = 6) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {stroke('M-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0', w / s)}
-    {stroke('M34 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0', w / s)}
-    {stroke('M0 0L16 -20H38L46 0M16 -20L24 0L38 -20M24 0L12 -28M6 -28H18M38 -20L35 -30H42', w / s)}
-  </g>
-);
+
+type Pattern = 'none' | 'stripes' | 'rays' | 'snow' | 'confetti' | 'skyline' | 'river' | 'streets' | 'lane' | 'stars' | 'spokes' | 'laurel' | 'chevrons' | 'waves' | 'heart' | 'plane' | 'check';
+
+/** a pattern in the enamel, in the enamel's own light or dark, under the bike */
+function pattern(p: Pattern, light: string, dark: string): ReactNode {
+  const L = { fill: light, stroke: light };
+  const D = { fill: dark, stroke: dark };
+  switch (p) {
+    case 'stripes':
+      return <g style={{ ...L, opacity: 0.55 }}>{[-60, -36, -12, 12, 36, 60].map((x) => <path key={x} d={`M${CX + x - 40} ${CY + 50}L${CX + x + 10} ${CY - 50}H${CX + x + 22}L${CX + x - 28} ${CY + 50}Z`} style={{ stroke: 'none' }} />)}</g>; // brand-ok: candy stripes in the enamel's light
+    case 'rays':
+      return <g style={{ ...L, opacity: 0.4 }}>{Array.from({ length: 16 }, (_, i) => { const a = (i * Math.PI) / 8; const b = a + Math.PI / 16; return <path key={i} d={`M${CX} ${CY}L${f(CX + 60 * Math.cos(a))} ${f(CY + 60 * Math.sin(a))}L${f(CX + 60 * Math.cos(b))} ${f(CY + 60 * Math.sin(b))}Z`} style={{ stroke: 'none' }} />; })}</g>; // brand-ok: rays in the enamel's light
+    case 'snow':
+      return <g style={{ ...L, strokeWidth: 1.6, strokeLinecap: 'round' }}>{[[34, 36, 5], [84, 32, 4], [92, 54, 3], [30, 58, 3.4], [62, 28, 3]].map(([x, y, r], i) => <path key={i} d={`M${x - r} ${y}H${x + r}M${x} ${y - r}V${y + r}M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x - r * 0.7} ${y + r * 0.7}L${x + r * 0.7} ${y - r * 0.7}`} style={{ fill: 'none' }} />)}</g>;
+    case 'confetti':
+      return <g>{[[32, 34, 0], [50, 26, 1], [78, 30, 0], [90, 46, 1], [28, 52, 1], [86, 82, 0], [34, 86, 0], [64, 30, 0]].map(([x, y, k], i) => <rect key={i} x={x} y={y} width={5} height={2.6} rx={1} transform={`rotate(${i * 37} ${x} ${y})`} style={k ? L : { fill: CREAM }} />)}</g>;
+    case 'skyline':
+      return <g style={{ ...D, opacity: 0.55, stroke: 'none' }}>{/* brand-ok: a skyline in the enamel's dark */}<path d="M16 106V84H26V74H36V88H44V68H54V82H64V72H72V60H82V80H92V70H104V106Z" /></g>;
+    case 'river':
+      return <g style={{ ...L, fill: 'none', strokeWidth: 3, strokeLinecap: 'round', opacity: 0.7 }}>{/* brand-ok: the river in the enamel's light */}{stroke('M18 96Q30 90 42 96T66 96T90 96T114 96', 3)}{stroke('M24 104Q36 98 48 104T72 104T96 104', 3)}</g>;
+    case 'streets':
+      return <g style={{ ...L, fill: 'none', strokeWidth: 2, opacity: 0.5 }}>{/* brand-ok: the streets in the enamel's light */}<path d="M14 40L106 28M14 70L106 58M14 96L106 86M36 14L44 110M70 14L76 110" /></g>;
+    case 'lane':
+      return <g style={{ ...L, fill: 'none', strokeWidth: 3, opacity: 0.6 }}>{/* brand-ok: lane lines in the enamel's light */}<path d="M36 16V108M84 16V108" strokeDasharray="9 7" /></g>;
+    case 'stars':
+      return <g style={{ fill: CREAM, stroke: CREAM, opacity: 0.85 }}>{/* brand-ok: night lights on the enamel */}{[[34, 38, 3], [84, 34, 2.4], [90, 60, 1.8], [28, 62, 1.8], [62, 26, 2]].map(([x, y, r], i) => <path key={i} d={`M${x} ${y - r * 2}L${x + r * 0.5} ${y - r * 0.5}L${x + r * 2} ${y}L${x + r * 0.5} ${y + r * 0.5}L${x} ${y + r * 2}L${x - r * 0.5} ${y + r * 0.5}L${x - r * 2} ${y}L${x - r * 0.5} ${y - r * 0.5}Z`} style={{ stroke: 'none' }} />)}<path d="M86 22A14 14 0 1 0 100 40A11 11 0 1 1 86 22Z" style={{ stroke: 'none' }} /></g>;
+    case 'spokes':
+      return <g style={{ ...L, fill: 'none', strokeWidth: 1.6, opacity: 0.45 }}>{/* brand-ok: a wheel's spokes in the enamel's light */}<circle cx={CX} cy={CY} r={38} /><path d="M60 24V100M22 62H98M33 35L87 89M87 35L33 89" /></g>;
+    case 'laurel':
+      return <g style={{ ...L, opacity: 0.75 }}>{/* brand-ok: the laurel in the enamel's light */}{[0, 1, 2, 3, 4, 5].map((i) => { const l = ((128 + i * 17) * Math.PI) / 180; const r = ((52 - i * 17) * Math.PI) / 180; const at = (a: number) => [CX + 36 * Math.cos(a), CY + 36 * Math.sin(a)]; const [lx, ly] = at(l); const [rx, ry] = at(r); return <g key={i} style={{ stroke: 'none' }}><ellipse cx={lx} cy={ly} rx={2.8} ry={6} transform={`rotate(${128 + i * 17 + 20} ${lx} ${ly})`} /><ellipse cx={rx} cy={ry} rx={2.8} ry={6} transform={`rotate(${52 - i * 17 - 20} ${rx} ${ry})`} /></g>; })}</g>;
+    case 'chevrons':
+      return <g style={{ ...L, fill: 'none', strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round', opacity: 0.55 }}>{/* brand-ok: chevrons in the enamel's light */}<path d="M42 30L60 40L78 30M42 92L60 102L78 92" /></g>;
+    case 'waves':
+      return <g style={{ fill: 'none', stroke: CREAM, strokeWidth: 3, strokeLinecap: 'round' }}><path d="M84 28Q90 34 84 40M92 22Q102 34 92 46" /></g>;
+    case 'heart':
+      return <path d="M60 40Q52 32 47 34Q42 37 45 43Q49 49 60 56Q71 49 75 43Q78 37 73 34Q68 32 60 40Z" transform="translate(0 -14) scale(1) " style={{ fill: CREAM }} />;
+    case 'plane':
+      return <path d="M76 26L98 18L92 40L86 34L82 40L81 33Z" style={{ fill: CREAM }} />;
+    case 'check':
+      return <g style={{ fill: 'none', stroke: CREAM, strokeWidth: 4, strokeLinecap: 'round', strokeLinejoin: 'round' }}><path d="M80 32L86 38L98 24" /></g>;
+    default:
+      return null;
+  }
+}
 
 interface Design {
-  shape: ShapeName;
   metal: keyof typeof METAL;
   enamel: keyof typeof ENAMEL;
-  motif: () => ReactNode;
+  rim: Rim;
+  pattern: Pattern;
+  /** the number under the bike, for the counting ones */
+  n?: string;
 }
 
 export const DESIGNS: Record<string, Design> = {
-  // first report: a speech bubble with a paper plane, the first word to the city
-  'step-10': { shape: 'bubble', metal: 'gold', enamel: 'coral', motif: () => <path d="M30 52L88 30L74 72L58 60L52 74L50 56Z" /> },
-  // three reports: a bell
-  'step-30': { shape: 'bell', metal: 'gold', enamel: 'sun', motif: () => num('3', 38, 80) },
-  // heard: a megaphone, the city heard you
-  'step-60': { shape: 'megaphone', metal: 'silver', enamel: 'lilac', motif: () => <g>{stroke('M56 46Q64 60 56 74', 6)}{stroke('M68 38Q82 60 68 82', 6)}</g> },
-  // regular: a wheel and its spokes
-  'step-100': {
-    shape: 'wheel',
-    metal: 'silver',
-    enamel: 'sky',
-    motif: () => (
-      <g>
-        {stroke('M60 14V106M14 60H106M27 27L93 93M93 27L27 93', 3.5)}
-        <circle cx={60} cy={60} r={11} />
-      </g>
-    ),
-  },
-  // ten reports: a bike
-  'step-150': { shape: 'bike', metal: 'gold', enamel: 'mint', motif: () => null },
-  // acted on: a spanner on a pentagon
-  'step-210': { shape: 'pentagon', metal: 'silver', enamel: 'tangerine', motif: () => <path d="M78 24Q92 22 98 34L86 44L90 52L98 50Q100 64 88 70Q80 74 72 70L42 100Q36 106 30 100Q24 94 30 88L60 58Q56 50 60 42Q66 26 78 24Z" /> },
-  // street keeper: the yellow road sign with a bike on it
-  'step-280': { shape: 'diamond', metal: 'silver', enamel: 'sun', motif: () => bikeMotif(36, 70, 0.82, 6) },
-  // twenty-five: a chainring
-  'step-360': { shape: 'gear', metal: 'rose', enamel: 'rose', motif: () => num('25', 36) },
-  // block captain: a shield with chevrons
-  'step-450': { shape: 'shield', metal: 'gold', enamel: 'indigo', motif: () => <g>{stroke('M38 46L60 60L82 46', 9)}{stroke('M38 66L60 80L82 66', 9)}</g> },
-  // fifty: a nut
-  'step-550': { shape: 'hexagon', metal: 'silver', enamel: 'teal', motif: () => num('50', 34) },
-  // corridor: a painted bike lane with its arrow
-  'step-660': {
-    shape: 'lane',
-    metal: 'silver',
-    enamel: 'lane',
-    motif: () => (
-      <g>
-        {bikeMotif(38, 58, 0.72, 5.5)}
-        {stroke('M60 96V72M50 82L60 72L70 82', 6)}
-      </g>
-    ),
-  },
-  // neighbourhood: a row of houses
-  'step-780': { shape: 'houses', metal: 'bronze', enamel: 'terracotta', motif: () => <g><rect x={22} y={74} width={14} height={20} rx={2} /><rect x={66} y={64} width={14} height={30} rx={2} /><rect x={86} y={80} width={14} height={14} rx={2} /></g> },
-  // seventy-five: an octagon
-  'step-910': { shape: 'octagon', metal: 'silver', enamel: 'coral', motif: () => num('75', 36) },
-  // hundred: a burst of gold
-  'step-1050': { shape: 'burst', metal: 'gold', enamel: 'sun', motif: () => num('100', 28, 70) },
-  // district: a map pin
-  'step-1200': { shape: 'pin', metal: 'rose', enamel: 'lilac', motif: () => <g><circle cx={60} cy={44} r={14} />{stroke('M36 76Q60 66 84 76', 5)}</g> },
-  // city voice: a heart with a voice
-  'step-1400': { shape: 'heart', metal: 'gold', enamel: 'rose', motif: () => <g>{stroke('M46 50Q52 60 46 70', 5.5)}{stroke('M60 44Q70 60 60 76', 5.5)}{stroke('M74 50Q80 60 74 70', 5.5)}</g> },
-  // two hundred: a cone
-  'step-1650': { shape: 'cone', metal: 'silver', enamel: 'tangerine', motif: () => <g>{stroke('M44 52H76', 8)}{stroke('M36 76H84', 8)}</g> },
-  // planner's friend: a pentagon with a pencil and a ruler
-  'step-1950': { shape: 'octagon', metal: 'gold', enamel: 'sky', motif: () => <g>{stroke('M32 84L84 32', 9)}{stroke('M30 86L26 94L34 90', 4)}{stroke('M44 96H96M52 96V90M62 96V88M72 96V90M82 96V88', 3.5)}</g> },
-  // river to river: a bridge over water
-  'step-2300': { shape: 'bridge', metal: 'silver', enamel: 'azure', motif: () => <g>{stroke('M18 60H102', 4)}{stroke('M40 96Q48 90 56 96T72 96T88 96', 4)}</g> },
-  // cambridge: the laurel
-  'step-2700': {
-    shape: 'laurel',
-    metal: 'gold',
-    enamel: 'indigo',
-    motif: () => (
-      <g>
-        {num('C', 38, 74)}
-        {[0, 1, 2, 3, 4, 5].map((i) => {
-          const l = ((118 + i * 19) * Math.PI) / 180;
-          const r = ((62 - i * 19) * Math.PI) / 180;
-          const at = (a: number) => [60 + 40 * Math.cos(a), 62 + 40 * Math.sin(a)];
-          const [lx, ly] = at(l);
-          const [rx, ry] = at(r);
-          return (
-            <g key={i}>
-              <ellipse cx={lx} cy={ly} rx={3.6} ry={7.5} transform={`rotate(${118 + i * 19 + 20} ${lx} ${ly})`} />
-              <ellipse cx={rx} cy={ry} rx={3.6} ry={7.5} transform={`rotate(${62 - i * 19 - 20} ${rx} ${ry})`} />
-            </g>
-          );
-        })}
-      </g>
-    ),
-  },
+  'step-10': { metal: 'silver', enamel: 'rose', rim: 'plain', pattern: 'stripes' }, // first report: anqi's candy medal
+  'step-30': { metal: 'gold', enamel: 'sun', rim: 'beads', pattern: 'none', n: '3' },
+  'step-60': { metal: 'silver', enamel: 'lilac', rim: 'plain', pattern: 'waves' }, // heard
+  'step-100': { metal: 'silver', enamel: 'sky', rim: 'plain', pattern: 'spokes' }, // regular
+  'step-150': { metal: 'gold', enamel: 'mint', rim: 'beads', pattern: 'none', n: '10' },
+  'step-210': { metal: 'silver', enamel: 'tangerine', rim: 'scallop', pattern: 'check' }, // acted on
+  'step-280': { metal: 'silver', enamel: 'sun', rim: 'plain', pattern: 'lane' }, // street keeper
+  'step-360': { metal: 'rose', enamel: 'rose', rim: 'milled', pattern: 'none', n: '25' },
+  'step-450': { metal: 'gold', enamel: 'indigo', rim: 'scallop', pattern: 'chevrons' }, // block captain
+  'step-550': { metal: 'silver', enamel: 'teal', rim: 'milled', pattern: 'none', n: '50' },
+  'step-660': { metal: 'silver', enamel: 'lane', rim: 'plain', pattern: 'lane' }, // corridor
+  'step-780': { metal: 'bronze', enamel: 'terracotta', rim: 'plain', pattern: 'skyline' }, // neighbourhood
+  'step-910': { metal: 'silver', enamel: 'coral', rim: 'beads', pattern: 'none', n: '75' },
+  'step-1050': { metal: 'gold', enamel: 'sun', rim: 'scallop', pattern: 'rays', n: '100' },
+  'step-1200': { metal: 'rose', enamel: 'lilac', rim: 'plain', pattern: 'streets' }, // district
+  'step-1400': { metal: 'gold', enamel: 'rose', rim: 'beads', pattern: 'heart' }, // city voice
+  'step-1650': { metal: 'silver', enamel: 'tangerine', rim: 'milled', pattern: 'none', n: '200' },
+  'step-1950': { metal: 'gold', enamel: 'sky', rim: 'plain', pattern: 'streets' }, // planner's friend
+  'step-2300': { metal: 'silver', enamel: 'azure', rim: 'plain', pattern: 'river' }, // river to river
+  'step-2700': { metal: 'gold', enamel: 'indigo', rim: 'scallop', pattern: 'laurel' }, // cambridge
   // the days
-  first: { shape: 'pennant', metal: 'gold', enamel: 'indigo', motif: () => num('1st', 22, 56) },
-  christmas: { shape: 'tree', metal: 'gold', enamel: 'forest', motif: () => <g><circle cx={52} cy={46} r={4} /><circle cx={68} cy={62} r={4} /><circle cx={46} cy={78} r={4} /><circle cx={76} cy={88} r={4} /><circle cx={60} cy={92} r={4} /></g> },
-  newyear: { shape: 'burst', metal: 'gold', enamel: 'magenta', motif: () => num('1.1', 24, 68) },
-  night: { shape: 'moon', metal: 'silver', enamel: 'night', motif: () => <g><path d={star(4, 9, 3, -90, 32, 52)} /><path d={star(4, 6, 2, -90, 28, 76)} /><circle cx={50} cy={92} r={3} /></g> },
-  work: { shape: 'sun', metal: 'gold', enamel: 'tangerine', motif: () => bikeMotif(36, 72, 0.82, 6) },
+  first: { metal: 'gold', enamel: 'indigo', rim: 'plain', pattern: 'none', n: '1st' },
+  candy: { metal: 'silver', enamel: 'rose', rim: 'plain', pattern: 'stripes' },
+  christmas: { metal: 'gold', enamel: 'forest', rim: 'beads', pattern: 'snow' },
+  newyear: { metal: 'gold', enamel: 'magenta', rim: 'beads', pattern: 'confetti' },
+  night: { metal: 'silver', enamel: 'night', rim: 'plain', pattern: 'stars' },
+  work: { metal: 'gold', enamel: 'tangerine', rim: 'plain', pattern: 'skyline' },
 };
-DESIGNS.candy = DESIGNS['step-10'];
+
+const designOf = (id: string) => DESIGNS[id] || DESIGNS['step-100'];
 
 /** one medal, drawn on a 120 square */
 export function MedalBadge({ id, size = 96, locked = false, flat = false }: { id: string; size?: number; locked?: boolean; flat?: boolean }) {
   const uid = useId().replace(/:/g, '');
-  const d = DESIGNS[id] || DESIGNS['step-100'];
-  const path = d.shape === 'bike' ? '' : SHAPE[d.shape];
+  const d = designOf(id);
   const metal = METAL[locked ? 'locked' : d.metal];
   const enamel = ENAMEL[locked ? 'locked' : d.enamel];
+  const out = OUTLINE[d.rim];
+  const ink = locked ? LOCKED_INK : CREAM;
+  const by = d.n ? 56 : 62;
   return (
     <svg viewBox="0 0 120 124" width={size} height={(size * 124) / 120} aria-hidden className="pl-medal">
       <defs>
-        <linearGradient id={`m${uid}`} {...(d.shape === 'bike' ? { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 20, x2: 120, y2: 104 } : { x1: 0, y1: 0, x2: 1, y2: 1 })}>
+        <linearGradient id={`m${uid}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={metal[0]} />
           <stop offset="0.45" stopColor={metal[1]} />
           <stop offset="1" stopColor={metal[2]} />
         </linearGradient>
-        <linearGradient id={`e${uid}`} {...(d.shape === 'bike' ? { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 20, x2: 0, y2: 104 } : { x1: 0, y1: 0, x2: 0, y2: 1 })}>
+        <linearGradient id={`e${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={enamel[0]} />
           <stop offset="1" stopColor={enamel[1]} />
         </linearGradient>
         <clipPath id={`c${uid}`}>
-          <path d={path} />
+          <path d={disc(RE)} />
         </clipPath>
       </defs>
-      {d.shape === 'bike' ? (
-        <g style={{ fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }}>
-          {!locked && !flat ? <path d={BIKE} transform="translate(0 4)" className="pl-medal__shadow pl-medal__shadow--line" strokeWidth={21} /> : null}
-          <path d={BIKE} stroke={`url(#m${uid})`} strokeWidth={21} />
-          <path d={BIKE} stroke={`url(#e${uid})`} strokeWidth={12} />
-          <path d={BIKE} stroke={CREAM} strokeOpacity={locked ? 0 : 0.35} strokeWidth={3} transform="translate(-1.5 -1.5)" /> {/* brand-ok: anqi dec 14, the glint on the bike medal */}
+      {!locked && !flat ? <path d={out} transform="translate(0 3)" className="pl-medal__shadow" /> : null}
+      {/* the metal, its rim struck its own way */}
+      <path d={out} fill={`url(#m${uid})`} />
+      <path d={out} fill="none" stroke={metal[2]} strokeOpacity={0.5} strokeWidth={1} /> {/* brand-ok: the edge of the metal */}
+      {d.rim === 'beads' ? (
+        <g fill={metal[0]}>
+          {Array.from({ length: 28 }, (_, i) => {
+            const a = (i * 2 * Math.PI) / 28;
+            return <circle key={i} cx={f(CX + (R - 0.5) * Math.cos(a))} cy={f(CY + (R - 0.5) * Math.sin(a))} r={1.5} />;
+          })}
         </g>
       ) : null}
-      {/* its shadow on the page */}
-      {!locked && !flat && path ? <path d={path} transform="translate(0 4)" className="pl-medal__shadow" /> : null}
-      {/* the metal rim and the enamel */}
-      {path ? (
-        <>
-          <path d={path} fill={`url(#e${uid})`} stroke={`url(#m${uid})`} strokeWidth={8} strokeLinejoin="round" />
-          <path d={path} fill="none" stroke={metal[2]} strokeOpacity={locked ? 0.5 : 0.55} strokeWidth={1.2} strokeLinejoin="round" /> {/* brand-ok: anqi dec 14, the edge of the metal rim */}
-        </>
-      ) : null}
-      {/* the motif, raised: its edge in the enamel's dark, then cream */}
-      <g clipPath={path ? `url(#c${uid})` : undefined}>
+      {/* the enamel, sunk in the metal */}
+      <path d={disc(RE + 1.4)} fill={metal[2]} opacity={0.55} /> {/* brand-ok: the step down into the enamel */}
+      <path d={disc(RE)} fill={`url(#e${uid})`} />
+      <g clipPath={`url(#c${uid})`}>
+        {locked ? null : pattern(d.pattern, enamel[0], enamel[1])}
+        {/* the bike, raised: its edge in the enamel's dark, then cream */}
         {!locked ? (
-          <g transform="translate(1.4 1.8)" style={{ fill: enamel[1], stroke: enamel[1], opacity: 0.7 }}> {/* brand-ok: anqi dec 14, the light and depth of an enamel medal */}
-            {d.motif()}
+          <g transform="translate(1 1.4)" style={{ fill: enamel[1], stroke: enamel[1], opacity: 0.8 }}> {/* brand-ok: the depth of a raised motif */}
+            {bike(by)}
+            {d.n ? num(d.n) : null}
           </g>
         ) : null}
-        <g style={{ fill: locked ? LOCKED_INK : CREAM, stroke: locked ? LOCKED_INK : CREAM }}>{d.motif()}</g>
-        {/* a glint of light across the top */}
-        {!locked && path ? <ellipse cx={34} cy={18} rx={70} ry={26} transform="rotate(-24 34 18)" fill={CREAM} opacity={0.22} /> : null}
+        <g style={{ fill: ink, stroke: ink }}>
+          {bike(by)}
+          {d.n ? <g style={{ stroke: 'none' }}>{num(d.n)}</g> : null}
+        </g>
+        {/* a glint across the top */}
+        {!locked ? <ellipse cx={40} cy={26} rx={60} ry={22} transform="rotate(-24 40 26)" fill={CREAM} opacity={0.18} /> : null}
       </g>
     </svg>
   );
 }
 
-/* ---------------- hung and turned (dec 15, anqi: "奖牌我还是想有两根棍子挂在上面那种，或者就是整个可以rotate") ----------------
-   the medals hang again from the wall's two wooden rods, each on a short ribbon of two straps
-   in its own colours, and each can be turned: dragged round, or spun with a tap in the big
-   view. a turned medal has a back, the silhouette in plain metal with its name struck into
-   it, and an edge between the two, so it reads as a thing with thickness, not a card. */
+/* ---------------- hung and turned (dec 15) ----------------
+   each medal hangs on two wide straps, one in its enamel, one in its metal, and turns when
+   dragged: a back in plain metal with its name struck in, and an edge between. */
 
 /** the colours of a medal, for its ribbon and back */
 export function medalColours(id: string, locked = false) {
-  const d = DESIGNS[id] || DESIGNS['step-100'];
-  return { metal: METAL[locked ? 'locked' : d.metal], enamel: ENAMEL[locked ? 'locked' : d.enamel], shape: d.shape };
+  const d = designOf(id);
+  return { metal: METAL[locked ? 'locked' : d.metal], enamel: ENAMEL[locked ? 'locked' : d.enamel], rim: d.rim };
 }
 
-/** a slice of the medal's edge: its silhouette in the metal's dark */
+/** a slice of the medal's edge */
 export function MedalEdge({ id, size, locked = false }: { id: string; size: number; locked?: boolean }) {
-  const { metal, shape } = medalColours(id, locked);
+  const { metal, rim } = medalColours(id, locked);
   return (
     <svg viewBox="0 0 120 124" width={size} height={(size * 124) / 120} aria-hidden className="pl-medal">
-      {shape === 'bike' ? <path d={BIKE} fill="none" stroke={metal[2]} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" /> : <path d={SHAPE[shape]} fill={metal[2]} stroke={metal[2]} strokeWidth={7} strokeLinejoin="round" />}
+      <path d={OUTLINE[rim]} fill={metal[2]} />
     </svg>
   );
 }
 
-/** the back: the silhouette, mirrored, in plain metal, the name struck in */
+/** the back: the same disc in plain metal, the name struck in */
 export function MedalBack({ id, size, locked = false, lines }: { id: string; size: number; locked?: boolean; lines: string[] }) {
   const uid = useId().replace(/:/g, '');
-  const { metal, shape } = medalColours(id, locked);
+  const { metal, rim } = medalColours(id, locked);
   const ink = locked ? LOCKED_INK : metal[2];
   return (
     <svg viewBox="0 0 120 124" width={size} height={(size * 124) / 120} aria-hidden className="pl-medal">
@@ -291,47 +284,33 @@ export function MedalBack({ id, size, locked = false, lines }: { id: string; siz
           <stop offset="1" stopColor={metal[2]} />
         </linearGradient>
       </defs>
-      <g transform="translate(120 0) scale(-1 1)">
-        {shape === 'bike' ? (
-          <path d={BIKE} fill="none" stroke={`url(#b${uid})`} strokeWidth={21} strokeLinecap="round" strokeLinejoin="round" />
-        ) : (
-          <path d={SHAPE[shape]} fill={`url(#b${uid})`} stroke={metal[2]} strokeWidth={8} strokeLinejoin="round" />
-        )}
+      <path d={OUTLINE[rim]} fill={`url(#b${uid})`} stroke={metal[2]} strokeWidth={1} />
+      <circle cx={CX} cy={CY} r={RE} fill="none" stroke={ink} strokeOpacity={0.45} strokeWidth={1} /> {/* brand-ok: a line struck round the back */}
+      <g style={{ fill: ink, fontFamily: 'var(--font-sans)' }}>
+        {lines.slice(0, 3).map((t, i) => (
+          <text key={i} x={CX} y={CY + 4 + (i - (Math.min(lines.length, 3) - 1) / 2) * 15} textAnchor="middle" style={{ fontSize: i === 0 ? 12 : 9.5, fontWeight: i === 0 ? 700 : 400 }}>
+            {t}
+          </text>
+        ))}
       </g>
-      {shape === 'bike' ? null : (
-        <g style={{ fill: ink, fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
-          {lines.slice(0, 3).map((t, i) => (
-            <text key={i} x={60} y={62 + (i - (Math.min(lines.length, 3) - 1) / 2) * 15} textAnchor="middle" style={{ fontSize: i === 0 ? 12 : 9.5, fontWeight: i === 0 ? 700 : 400 }}>
-              {t}
-            </text>
-          ))}
-        </g>
-      )}
     </svg>
   );
 }
 
-/** how far down the medal's outline is at its middle, on the 120 square: the straps end
- *  behind it there, whatever the shape */
-const TOP: Record<ShapeName, number> = {
-  bubble: 14, bell: 9, megaphone: 30, shield: 9, diamond: 7, lane: 7, houses: 40, pin: 7, heart: 30, cone: 8, bridge: 47,
-  pennant: 30, tree: 6, moon: 9, octagon: 7, hexagon: 7, pentagon: 7, gear: 5, burst: 4, sun: 3, star: 3, wheel: 7, laurel: 7, bike: 46,
-};
-export const hangTop = (id: string) => TOP[(DESIGNS[id] || DESIGNS['step-100']).shape] ?? 8;
+/** where the straps end behind the medal: its top, the same for every one */
+export const hangTop = (_id: string) => CY - R - 3;
 
-/** the ribbon (dec 15, anqi's picture of the old medals): two wide straps, one in the
- *  enamel, one in the metal, coming down in a v and tucked behind the medal's top */
+/** the ribbon (anqi's picture of the old medals): two wide straps, one in the enamel, one
+ *  in the metal, coming down in a v and tucked behind the medal's top */
 export function MedalRibbon({ id, locked = false, w }: { id: string; locked?: boolean; w: number }) {
   const { metal, enamel } = medalColours(id, locked);
   const W = 40;
   const H = 40;
-  // a strap: its top edge level, slanting in to the middle, running on behind the medal
   const strap = (xTop: number, xBot: number) => `M${xTop - 6.5} 0H${xTop + 6.5}L${xBot + 6.5} ${H}H${xBot - 6.5}Z`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width={w} height={(w * H) / W} aria-hidden className="pl-ribbon">
-      <path d={strap(10, 23)} fill={locked ? enamel[1] : enamel[1]} />
-      <path d={strap(30, 17)} fill={locked ? metal[1] : metal[1]} />
-      {/* a crease where the straps turn, a little darker */}
+      <path d={strap(10, 23)} fill={enamel[1]} />
+      <path d={strap(30, 17)} fill={metal[1]} />
       <path d={strap(30, 17)} fill="none" stroke={metal[2]} strokeOpacity={0.35} strokeWidth={0.8} /> {/* brand-ok: the edge of a ribbon */}
     </svg>
   );
