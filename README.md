@@ -1,6 +1,6 @@
 # co-look for riders
 
-harvard gsd mde studio, fall 2026. co-look is a handlebar lidar and camera unit for cyclists, a phone app that turns what it records into reports, and a desk where the city weighs them.
+harvard mde studio, fall 2026. co-look is a handlebar lidar and camera unit for cyclists, a phone app that turns what it records into reports, and a desk where the city weighs them.
 
 this repository is **the phone app a rider uses after a ride**.
 

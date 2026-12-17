@@ -1,6 +1,6 @@
 # co-look
 
-desktop web app for cyclists who record rides with a handlebar lidar + camera unit, review and tag the moments the unit fired, and turn shared hazards into formal reports to boston city offices. harvard gsd mde studio project. desktop first (1440 reference); mobile later.
+desktop web app for cyclists who record rides with a handlebar lidar + camera unit, review and tag the moments the unit fired, and turn shared hazards into formal reports to boston city offices. harvard mde studio project. desktop first (1440 reference); mobile later.
 
 ## read first, in this order
 

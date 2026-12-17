@@ -50,7 +50,7 @@ async function fetchOsm() {
     try {
       const res = await fetch(url, {
         method: 'POST',
-        headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'co-look-studio/0.1 (harvard gsd mde studio project)' },
+        headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'co-look-studio/0.1 (harvard mde studio project)' },
         body: 'data=' + encodeURIComponent(query),
         signal: AbortSignal.timeout(150000),
       });

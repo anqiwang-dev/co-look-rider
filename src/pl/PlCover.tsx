@@ -18,7 +18,7 @@ export function PlCover() {
   return (
     <div className="pl pl-cover">
       <p className="pl-row pl-cap">
-        <Mark /> a studio prototype, harvard gsd
+        <Mark /> a studio prototype, harvard mde studio
       </p>
       <div className="pl-cover__hero">
         <div>

@@ -21,7 +21,7 @@ export function ReportDetail() {
   const [recipient, setRecipient] = useState(report.recipient);
   const [subject, setSubject] = useState(`${report.tag}, ${report.place}`);
   const [body, setBody] = useState(
-    `to ${report.recipient}.\n\nsince august, ${report.confirmations} separate rider confirmations have recorded a recurring ${report.tag} at ${report.place}. the attached packet holds camera stills, the lidar geometry of the obstruction and the confirmation record. we ask that the location be inspected and corrected.\n\nthis draft was prepared from fixture data for a harvard gsd studio project and has not been sent to any city office.`,
+    `to ${report.recipient}.\n\nsince august, ${report.confirmations} separate rider confirmations have recorded a recurring ${report.tag} at ${report.place}. the attached packet holds camera stills, the lidar geometry of the obstruction and the confirmation record. we ask that the location be inspected and corrected.\n\nthis draft was prepared from fixture data for a harvard mde studio project and has not been sent to any city office.`,
   );
   const [exported, setExported] = useState(false);
 
@@ -32,7 +32,7 @@ export function ReportDetail() {
         {
           type: 'Feature',
           geometry: { type: 'Point', coordinates: [sampleHazard.lon ?? -71.088, sampleHazard.lat ?? 42.3502] },
-          properties: { tag: report.tag, place: report.place, confirmations: report.confirmations, note: 'fixture data, harvard gsd studio project' },
+          properties: { tag: report.tag, place: report.place, confirmations: report.confirmations, note: 'fixture data, harvard mde studio project' },
         },
       ],
     };

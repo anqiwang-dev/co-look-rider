@@ -1,7 +1,7 @@
 # co-look: desktop web app design brief
 
 **cyclist based oncoming lidar obstacle and overwatch kit**
-harvard gsd mde studio project. desktop web app first; mobile later.
+harvard mde studio project. desktop web app first; mobile later.
 
 ---
 
